@@ -35,6 +35,7 @@
                 :prefix license:)
   #:use-module (myguix build-system binary)
   #:use-module (myguix build-system chromium-binary)
+  #:use-module ((myguix packages nvidia) #:select (mesa-for-nvda))
   #:use-module ((myguix licenses)
                 :prefix license:)
   #:use-module (ice-9 match))
@@ -291,6 +292,9 @@ communities and friends.")
                 (string-join (append bundled-rpaths
                                      (input-library-directories))
                              ":"))
+              (define glx-dispatcher
+                (string-append (assoc-ref outputs "out")
+                               "/lib/Webex/lib/libGLX.so.0"))
               (define (command-output . command)
                 (let* ((port (apply open-pipe* OPEN_READ command))
                        (output (read-string port)))
@@ -305,12 +309,25 @@ communities and friends.")
               (define (patch-rpath file)
                 (when (elf-file? file)
                   (let* ((old-rpath (current-rpath file))
+                         (library-path
+                          (if (string=? file glx-dispatcher)
+                              (string-append runtime-rpath
+                                             ":" #$(file-append mesa-for-nvda "/lib")
+                                             ":/run/current-system/profile/lib")
+                              runtime-rpath))
                          (new-rpath
                           (if (string-null? old-rpath)
-                              runtime-rpath
-                              (string-append old-rpath ":" runtime-rpath))))
+                              library-path
+                              (string-append old-rpath ":" library-path))))
                     (format #t "Patching Webex ELF RPATH: ~a~%" file)
                     (invoke "patchelf" "--set-rpath" new-rpath file))))
+              ;; GLVND dlopens its vendor drivers using its own search path.
+              ;; Keep Mesa reachable and allow the active system's NVIDIA
+              ;; driver without relying on Webex preserving the wrapper env.
+              (copy-file (string-append (assoc-ref inputs "libglvnd")
+                                        "/lib/libGLX.so.0")
+                         glx-dispatcher)
+              (chmod glx-dispatcher #o644)
               (for-each patch-rpath
                         (find-files (string-append (assoc-ref outputs "out")
                                                    "/lib/Webex")))))
