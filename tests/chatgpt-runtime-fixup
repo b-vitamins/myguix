@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Exercise downloaded-runtime retry behavior without touching user caches."""
+
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+source = (Path(__file__).resolve().parent.parent / "myguix/packages/aux-files/"
+          "chatgpt-desktop/runtime-fixup.py")
+spec = importlib.util.spec_from_file_location("runtime_fixup", source)
+fixup = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fixup)
+
+
+class RuntimeFixupTests(unittest.TestCase):
+    def test_failed_fixup_is_retried_before_recording_success(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "bundle"
+            root.mkdir()
+            (root / "runtime.json").write_text(json.dumps({"bundleVersion": "test-1"}))
+            guix = Path(temporary) / "cache/guix-runtime"
+            stamp = root / ".guix-patched"
+            with patch.object(fixup, "guix_directory", return_value=str(guix)), \
+                    patch.object(fixup, "refresh_links") as refresh, \
+                    patch.object(fixup, "patch_bundle", side_effect=[1, 0]) as bundle:
+                self.assertEqual(fixup.main(str(root)), 1)
+                self.assertFalse(stamp.exists())
+                self.assertEqual(fixup.main(str(root)), 0)
+                self.assertEqual(stamp.read_text(), f"test-1\n{fixup.FORMAT}\n")
+                self.assertEqual(fixup.main(str(root)), 0)
+                self.assertEqual(bundle.call_count, 2)
+                self.assertEqual(refresh.call_count, 3)
+
+    def test_failed_upgrade_keeps_the_previous_success_stamp(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "bundle"
+            root.mkdir()
+            (root / "runtime.json").write_text(json.dumps({"bundleVersion": "test-2"}))
+            stamp = root / ".guix-patched"
+            previous = f"test-1\n{fixup.FORMAT}\n"
+            stamp.write_text(previous)
+            with patch.object(fixup, "guix_directory",
+                              return_value=str(Path(temporary) / "cache/guix-runtime")), \
+                    patch.object(fixup, "refresh_links"), \
+                    patch.object(fixup, "patch_bundle", return_value=1):
+                self.assertEqual(fixup.main(str(root)), 1)
+                self.assertEqual(stamp.read_text(), previous)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

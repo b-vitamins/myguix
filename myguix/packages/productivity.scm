@@ -274,7 +274,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                                      "0wzdxxdzw2hhcrvny3rmay7711m8l0mgj7bs1k6j6771bn0a2fqr")))))
     (package
       (name "google-antigravity")
-      (version "2.33.0")
+      (version "2.36.0")
       (source
        (origin
          (method url-fetch)
@@ -288,7 +288,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                  "https://storage.googleapis.com/antigravity-public/"
                  "antigravity-hub/"
                  version
-                 "-4731201358004224/"
+                 "-5596661662220288/"
                  arch
                  "/Antigravity.tar.gz")))
          (file-name (string-append name "-" version ".tar.gz"))
@@ -296,9 +296,9 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
           (base32 (match (or (%current-target-system)
                              (%current-system))
                     ("x86_64-linux"
-                     "0l2hafldhb03cpc9dvga80riavmjqlri2wv0i0lgbcf656r8fcx7")
+                     "1dlgc1f2bkp0949jaqaiqr3vqv7bysp9vpvm55zhn33nivq1ir3g")
                     ("aarch64-linux"
-                     "04v0r9kwxw6lxhx5v4i0ld3igviw0v11k5rydrvcy0r4hgcincpv")
+                     "0gyq01b0wlcw7vs10d5v6yqmd7m49jzb2a5av8f5kl6vfw52ycic")
                     (_ "0000000000000000000000000000000000000000000000000000"))))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
@@ -467,10 +467,10 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
       (license (license:nonfree "https://antigravity.google/terms")))))
 
 (define-public google-antigravity-ide
-  (let ((build "4507555968450560"))
+  (let ((build "6733682917113856"))
     (package
       (name "google-antigravity-ide")
-      (version "2.7.0")
+      (version "2.8.0")
       (source
        (origin
          (method url-fetch)
@@ -488,9 +488,9 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
           (base32 (match (or (%current-target-system)
                              (%current-system))
                     ("x86_64-linux"
-                     "0pbsdy9rb4slpiwa2rfzpa77c0rj3wxp8jr58s44krf345jshq4k")
+                     "1mwphprn33cks2rxhi4svdc58c76gf7qp5dg05hv8p18mfx3dakv")
                     ("aarch64-linux"
-                     "1fsy78f5g9xwfbax6pdqnwb8nyk27wz31zyg58x3v3202n497hbh")
+                     "1wprzhrrkyiaj2dignbdy8ybh46bhpgg92j7ly07ln060gj5ry6q")
                     (_ "0000000000000000000000000000000000000000000000000000"))))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
@@ -579,7 +579,7 @@ projects in it.")
 (define-public chatgpt-desktop
   (package
     (name "chatgpt-desktop")
-    (version "26.1111.71704")
+    (version "26.1120.50957")
     (source
      (origin
        (method url-fetch)
@@ -601,9 +601,9 @@ projects in it.")
         (base32 (match (or (%current-target-system)
                            (%current-system))
                   ("x86_64-linux"
-                   "1906z2my4835p39vswv5qvb1jk4a2wlirfljzcd7wpw3gk3zgvh1")
+                   "1lk4wskg1cqrmvnyjadm7cj2hxv3j1j60ajqskahy1ynjvgkiaz8")
                   ("aarch64-linux"
-                   "0h7ph13pl2nh0pqx4a3pssdx8my577vswq6pg8sps4lr3zp0smgh")
+                   "129xc1lmm2a37875aa43jyd6is7hg8h28nc82kswa6yj2fddn6ni")
                   (_ "0000000000000000000000000000000000000000000000000000"))))))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
@@ -862,13 +862,15 @@ projects in it.")
               (define helper-paths
                 (cond
                  ((string=? system "x86_64-linux")
-                  '("resources/cua_node/bin/node"
+                  '("resources/node"
+                    "resources/cua_node/bin/node"
                     "resources/cua_node/lib/node_modules/.bin/sky_linux_x64"
                     "resources/cua_node/lib/node_modules/@oai/cua/bin/linux/sky_linux_x64"
                     "resources/cua_node/lib/node_modules/@oai/sky/bin/linux/sky_linux_x64"
                     "resources/plugins/openai-bundled/plugins/chrome/extension-host/linux/x64/extension-host"))
                  ((string=? system "aarch64-linux")
-                  '("resources/cua_node/bin/node"
+                  '("resources/node"
+                    "resources/cua_node/bin/node"
                     "resources/cua_node/lib/node_modules/.bin/sky_linux_arm64"
                     "resources/cua_node/lib/node_modules/@oai/cua/bin/linux/sky_linux_arm64"
                     "resources/cua_node/lib/node_modules/@oai/sky/bin/linux/sky_linux_arm64"
@@ -881,6 +883,14 @@ projects in it.")
                                  "/lib/chatgpt/"
                                  path)))
                helper-paths)))
+          (add-after 'patch-helper-executables 'check-helper-nodes
+            (lambda* (#:key outputs #:allow-other-keys)
+              (for-each
+               (lambda (node)
+                 (invoke (string-append (assoc-ref outputs "out")
+                                        "/lib/chatgpt/resources/" node)
+                         "--version"))
+               '("node" "cua_node/bin/node"))))
           (add-before 'install-wrapper 'install-entrypoint
             (lambda* (#:key inputs #:allow-other-keys)
               (define (input-library-directories)
@@ -1065,7 +1075,7 @@ ChatGPT, including local Codex integration for software development workflows.")
 (define-public claude-desktop
   (package
     (name "claude-desktop")
-    (version "5.11492.5")
+    (version "6.28899.6")
     (source
      (origin
        (method url-fetch)
@@ -1086,9 +1096,9 @@ ChatGPT, including local Codex integration for software development workflows.")
         (base32 (match (or (%current-target-system)
                            (%current-system))
                   ("x86_64-linux"
-                   "1kv42lhfii4ib5adszfkygkq1vbz0zv09qyvyx0bfl740yr0hqmr")
+                   "1y4ccfqabk6lzlgs92kqz89anxb5qa4rnbnm8fb18w35v00icf3y")
                   ("aarch64-linux"
-                   "0sjsbxvxnb0ww6xhyfhkrvsayspfz8630ixnwss6xfcn1ykxhv7y")
+                   "05apr1m4bwbs6xvf994scyn2aqqib7yq50ylav3aqv2533921713")
                   (_ "0000000000000000000000000000000000000000000000000000"))))))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
@@ -1275,7 +1285,7 @@ additionally needs QEMU in @env{PATH} and access to @file{/dev/kvm}.")
 (define-public zotero
   (package
     (name "zotero")
-    (version "9.0.1")
+    (version "10.0.8")
     (source
      (origin
        ;; Can switch to git-fetch from Github too!
@@ -1283,7 +1293,7 @@ additionally needs QEMU in @env{PATH} and access to @file{/dev/kvm}.")
        (uri (string-append "https://download.zotero.org/client/release/"
                            version "/Zotero-" version "_linux-x86_64.tar.xz"))
        (sha256
-        (base32 "1m2yg4r5ipx8sm6cf6i43cz0c3xvrsaf2ip1hasc5ykh8as7pw5q"))
+        (base32 "0aq3q4r2maghhdjmgcq149brf87pmjjas30fj43mbrjxkzacy157"))
        (snippet #~(begin
                     (use-modules (guix build utils))
                     ;; Disable Zotero's automatic update feature.

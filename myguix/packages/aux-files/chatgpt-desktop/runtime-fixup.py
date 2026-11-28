@@ -224,7 +224,8 @@ def main(root):
         if read(stamp) == expected:
             return 0
         failures = patch_bundle(root, guix)
-        write(stamp, expected)
+        if not failures:
+            write(stamp, expected)
     return 1 if failures else 0
 
 
