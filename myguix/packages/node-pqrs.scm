@@ -19206,6 +19206,7 @@ characters using Unicode emoji modifier bases.")
                  (assoc-set! pkg-meta "files" #("bin/codex.js" "vendor"))))))
           (add-after 'add-platform-vendor 'patch-voice-host-elf
             (lambda _
+              (use-modules (ice-9 popen) (ice-9 textual-ports))
               (define glibc-lib #$(file-append glibc "/lib"))
               (define (voice-rpath-entries file)
                 (cond
@@ -19218,11 +19219,11 @@ characters using Unicode emoji modifier bases.")
                  (else
                   '("$ORIGIN"))))
               (define (patch-voice-rpath file)
-                (let* ((rpath (string-trim-right
-                               (with-output-to-string
-                                 (lambda _
-                                   (invoke "patchelf" "--print-rpath" file)))
-                               #\newline))
+                (let* ((port (open-pipe* OPEN_READ "patchelf"
+                                        "--print-rpath" file))
+                       (rpath (string-trim-right (get-string-all port)
+                                                 #\newline))
+                       (status (close-pipe port))
                        (new-rpath (string-join
                                    (append (if (string-null? rpath)
                                                '()
@@ -19230,12 +19231,14 @@ characters using Unicode emoji modifier bases.")
                                            (voice-rpath-entries file)
                                            (list glibc-lib))
                                    ":")))
+                  (unless (zero? status)
+                    (error "failed to read Codex voice RUNPATH" file))
                   (invoke "patchelf" "--set-rpath" new-rpath file)))
               (for-each (lambda (file)
                           (patch-voice-rpath file)
                           (when (string=? (basename file) "codex-voice-host")
                             (invoke "patchelf" "--set-interpreter"
-                                    #$(glibc-dynamic-linker)
+                                    #$(file-append glibc (glibc-dynamic-linker))
                                     file)))
                         (filter (lambda (file)
                                   (string-contains file
@@ -19286,8 +19289,23 @@ characters using Unicode emoji modifier bases.")
                  metadata))))
           (add-after 'replace-vendored-ripgrep 'check-installed-codex
             (lambda* (#:key outputs #:allow-other-keys)
-              (let ((out (assoc-ref outputs "out")))
+              (use-modules (ice-9 popen) (ice-9 textual-ports))
+              (let ((out (assoc-ref outputs "out"))
+                    (interpreter #$(file-append glibc (glibc-dynamic-linker))))
                 (invoke (string-append out "/bin/codex") "--version")
+                (for-each
+                 (lambda (host)
+                   (let* ((port (open-pipe* OPEN_READ "patchelf"
+                                            "--print-interpreter" host))
+                          (actual (string-trim-right (get-string-all port)
+                                                      #\newline))
+                          (status (close-pipe port)))
+                     (unless (and (zero? status) (string=? actual interpreter))
+                       (error "incorrect Codex voice host interpreter" actual))
+                     (invoke interpreter "--list" host)))
+                 (find-files (string-append out
+                                            "/lib/node_modules/@openai/codex/vendor")
+                             "^codex-voice-host$"))
                 (for-each
                  (lambda (metadata)
                    (invoke (string-append (dirname metadata) "/codex-path/rg")
