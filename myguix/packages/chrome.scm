@@ -195,17 +195,17 @@
 ;; TODO: write a nice importer for this in Scheme.
 
 (define-public google-chrome-stable
-  (make-google-chrome "stable" "157.0.8103.78"
-                      "06vvhsj7mrwacfq8vr02vm20y9ssdanmlb30k1vnhvy9nlv0cx2d"))
+  (make-google-chrome "stable" "158.0.8127.88"
+                      "0fx0bl1r7b9ygzxnsb250r4h310zv6mgcm6pl49pzjx803dv4mm6"))
 
 (define-public google-chrome-beta
-  (make-google-chrome "beta" "159.0.8154.6"
-                      "0j2mijlv0v48x5bmcycf8va90pqa2my8si5iq0jvlib2nz9xjw74"))
+  (make-google-chrome "beta" "159.0.8154.33"
+                      "1bhbbbla2rssbwi31zybj2y2vsd9d381b4bbk3kay47m8p59midz"))
 
 (define-public google-chrome-unstable
-  (make-google-chrome "unstable" "160.0.8157.0"
-                      "0wmvwkqn68b98lmrsw460wdzqn0czd9rkmw264bnj7afq0wvg600"))
+  (make-google-chrome "unstable" "160.0.8171.0"
+                      "1iaadkk6n451k1iahj10xa2p9p318hkq79fz6jvw4x10gy0p6gbg"))
 
 (define-public google-chrome-canary
-  (make-google-chrome "canary" "160.0.8162.0"
-                      "19qxq6i80r1h1m5gr3kr212ki87yabq9cl438i0axys01m700c6q"))
+  (make-google-chrome "canary" "160.0.8188.0"
+                      "1jabkq4lb34ln30c0qk3j8i0nk1ar5gam2kl40h6hczd668wr33j"))
