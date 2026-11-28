@@ -208,9 +208,6 @@ some freedo package or an output of package-version procedure."
   (let ((freedo (%gnu-linux-package 'linux-libre-7.2)))
     (and freedo (corrupt-linux freedo))))
 
-(define-public linux-7.1
-  (corrupt-linux linux-libre-7.1))
-
 (define-public linux-6.18
   (corrupt-linux linux-libre-6.18
                  #:extra-patches
