@@ -3,6 +3,7 @@
   #:use-module (gnu home services shepherd)
   #:use-module (gnu services)
   #:use-module (gnu services configuration)
+  #:use-module (gnu packages guile)
   #:use-module (guix gexp)
   #:use-module (myguix packages node-pqrs)
   #:export (openclaw-gateway-configuration
@@ -141,14 +142,72 @@ left alone.")
     (boolean #t)
     "Whether Shepherd should respawn the gateway when it exits unexpectedly.")
   (stop-grace-period
-    (openclaw-non-negative-integer 30)
-    "Seconds to wait for clean shutdown before Shepherd sends SIGKILL."))
+    (openclaw-non-negative-integer 330)
+    "Seconds to wait for clean shutdown before Shepherd sends SIGKILL.
+The default matches OpenClaw's service shutdown and drain budget."))
 
 (define (openclaw-shepherd-service-name config)
   (let ((provision (openclaw-gateway-configuration-provision config)))
     (if (pair? provision)
         (symbol->string (car provision))
         "openclaw-gateway")))
+
+(define (openclaw-gateway-command config)
+  "Return the unexpanded, literal gateway argument list for CONFIG."
+  #~(append
+     (list #$(file-append (openclaw-gateway-configuration-package config)
+                         "/bin/openclaw")
+           "gateway" "run"
+           "--port" #$(number->string
+                       (openclaw-gateway-configuration-port config))
+           "--bind" #$(openclaw-gateway-configuration-bind config)
+           "--auth" #$(openclaw-gateway-configuration-auth-mode config)
+           "--tailscale" #$(openclaw-gateway-configuration-tailscale-mode config)
+           "--ws-log" #$(openclaw-gateway-configuration-ws-log config))
+     '#$(let ((password (openclaw-gateway-configuration-password-file config)))
+          (if password (list "--password-file" password) '()))
+     '#$(if (openclaw-gateway-configuration-tailscale-reset-on-exit? config)
+            '("--tailscale-reset-on-exit") '())
+     '#$(if (openclaw-gateway-configuration-force? config) '("--force") '())
+     '#$(if (openclaw-gateway-configuration-verbose? config) '("--verbose") '())
+     '#$(openclaw-gateway-configuration-extra-options config)))
+
+(define (openclaw-path-argument-indexes config)
+  ;; The fixed gateway arguments occupy 0..12; the password follows its flag.
+  (if (openclaw-gateway-configuration-password-file config) '(14) '()))
+
+(define (openclaw-launch-file config)
+  "Describe the Home-owned command without copying secret environment values."
+  (computed-file
+   "openclaw-shepherd-launch.json"
+   (with-extensions (list guile-json-4)
+     #~(begin
+         (use-modules (json))
+         (call-with-output-file #$output
+           (lambda (port)
+             (scm->json
+              `((version . 1)
+                (serviceName . #$(openclaw-shepherd-service-name config))
+                (programArguments . ,(list->vector
+                                      #$(openclaw-gateway-command config)))
+                (pathArgumentIndexes .
+                 ,(list->vector '#$(openclaw-path-argument-indexes config)))
+                (environment .
+                 ((OPENCLAW_STATE_DIR .
+                   #$(openclaw-gateway-configuration-state-directory config))
+                  (OPENCLAW_CONFIG_PATH .
+                   #$(openclaw-gateway-configuration-config-file config))
+                  (OPENCLAW_WORKSPACE_DIR .
+                   #$(openclaw-gateway-configuration-workspace-directory config))
+                  (OPENCLAW_GATEWAY_PORT .
+                   #$(number->string
+                      (openclaw-gateway-configuration-port config)))
+                  (OPENCLAW_GATEWAY_SERVICE_MANAGER . "guix-home-shepherd")
+                  (OPENCLAW_GATEWAY_SHEPHERD_SERVICE .
+                   #$(openclaw-shepherd-service-name config))
+                  (OPENCLAW_SERVICE_MARKER . "openclaw")
+                  (OPENCLAW_SERVICE_KIND . "gateway"))))
+              port)))))))
 
 (define (openclaw-core-environment-variables config)
   "Return the shell-visible OpenClaw environment for CONFIG."
@@ -162,7 +221,8 @@ left alone.")
        ,(openclaw-gateway-configuration-workspace-directory config))
       ("OPENCLAW_GATEWAY_PORT" . ,port)
       ("OPENCLAW_GATEWAY_SERVICE_MANAGER" . "guix-home-shepherd")
-      ("OPENCLAW_GATEWAY_SHEPHERD_SERVICE" . ,service-name))))
+      ("OPENCLAW_GATEWAY_SHEPHERD_SERVICE" . ,service-name)
+      ("OPENCLAW_GATEWAY_SHEPHERD_LAUNCH_FILE" . ,(openclaw-launch-file config)))))
 
 (define (openclaw-profile-service config)
   (list (openclaw-gateway-configuration-package config)))
@@ -334,8 +394,7 @@ left alone.")
 
 (define (openclaw-shepherd-service config)
   "Return a Shepherd service running the OpenClaw gateway in the foreground."
-  (let ((package (openclaw-gateway-configuration-package config))
-        (provision (openclaw-gateway-configuration-provision config))
+  (let ((provision (openclaw-gateway-configuration-provision config))
         (requirement (openclaw-gateway-configuration-requirement config))
         (auto-start? (openclaw-gateway-configuration-auto-start? config))
         (state-directory
@@ -346,19 +405,6 @@ left alone.")
          (openclaw-gateway-configuration-workspace-directory config))
         (log-file (openclaw-gateway-configuration-log-file config))
         (port (openclaw-gateway-configuration-port config))
-        (bind (openclaw-gateway-configuration-bind config))
-        (auth-mode (openclaw-gateway-configuration-auth-mode config))
-        (password-file
-         (openclaw-gateway-configuration-password-file config))
-        (tailscale-mode
-         (openclaw-gateway-configuration-tailscale-mode config))
-        (tailscale-reset-on-exit?
-         (openclaw-gateway-configuration-tailscale-reset-on-exit? config))
-        (ws-log (openclaw-gateway-configuration-ws-log config))
-        (force? (openclaw-gateway-configuration-force? config))
-        (verbose? (openclaw-gateway-configuration-verbose? config))
-        (extra-options
-         (openclaw-gateway-configuration-extra-options config))
         (environment-variables
          (openclaw-gateway-configuration-environment-variables config))
         (respawn? (openclaw-gateway-configuration-respawn? config))
@@ -443,8 +489,6 @@ left alone.")
                       (config-file (expand-path #$config-file))
                       (workspace-directory (expand-path #$workspace-directory))
                       (log-file (expand-path #$log-file))
-                      (password-file
-                       #$(and password-file #~(expand-path #$password-file)))
                       (environment-variable-name
                        (lambda (entry)
                          (let ((separator (string-index entry #\=)))
@@ -467,6 +511,8 @@ left alone.")
                         "OPENCLAW_GATEWAY_SERVICE_MANAGER=guix-home-shepherd"
                         (string-append "OPENCLAW_GATEWAY_SHEPHERD_SERVICE="
                                        #$service-name)
+                        (string-append "OPENCLAW_GATEWAY_SHEPHERD_LAUNCH_FILE="
+                                       #$(openclaw-launch-file config))
                         "OPENCLAW_SERVICE_MARKER=openclaw"
                         "OPENCLAW_SERVICE_KIND=gateway"))
                       (core-environment-variable-names
@@ -519,23 +565,16 @@ left alone.")
                                           (cons entry result))))))
                         override-environment-variables))
                       (command
-                       (append
-                        (list #$(file-append package "/bin/openclaw")
-                              "gateway" "run"
-                              "--port" #$(number->string port)
-                              "--bind" #$bind
-                              "--auth" #$auth-mode
-                              "--tailscale" #$tailscale-mode
-                              "--ws-log" #$ws-log)
-                        (if password-file
-                            (list "--password-file" password-file)
-                            '())
-                        (if #$tailscale-reset-on-exit?
-                            '("--tailscale-reset-on-exit")
-                            '())
-                        (if #$force? '("--force") '())
-                        (if #$verbose? '("--verbose") '())
-                        '#$extra-options)))
+                       (let loop ((arguments #$(openclaw-gateway-command config))
+                                  (index 0))
+                         (if (null? arguments)
+                             '()
+                             (cons (if (memv index
+                                             '#$(openclaw-path-argument-indexes
+                                                 config))
+                                       (expand-path (car arguments))
+                                       (car arguments))
+                                   (loop (cdr arguments) (+ index 1)))))))
                  (mkdir-p state-directory)
                  (mkdir-p (parent-directory config-file))
                  (mkdir-p workspace-directory)
@@ -590,7 +629,7 @@ left alone.")
           (extra-options '())
           (environment-variables '())
           (respawn? #t)
-          (stop-grace-period 30))
+          (stop-grace-period 330))
   "Convenience constructor for `home-openclaw-gateway-service-type'."
   (service home-openclaw-gateway-service-type
            (openclaw-gateway-configuration
