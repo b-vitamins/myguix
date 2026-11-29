@@ -1,0 +1,122 @@
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; Run with: guix repl -L . tests/oci-shepherd [fixture-directory]
+
+(use-modules (gnu services)
+             ((gnu services containers) #:prefix upstream:)
+             (gnu services shepherd)
+             (guix gexp)
+             (guix monads)
+             (guix store)
+             (myguix services containers)
+             (ice-9 match)
+             (ice-9 pretty-print)
+             (srfi srfi-1)
+             (srfi srfi-64))
+
+(define runner (test-runner-simple))
+(test-runner-current runner)
+(define wrap (@@ (myguix services containers) fork-oci-shepherd-actions))
+(define shepherd-service-actions
+  (@@ (gnu services shepherd) shepherd-service-actions))
+(define fixture-directory
+  (match (cdr (command-line)) (() #f) ((directory) (canonicalize-path directory))))
+
+(define (root-extension type)
+  (find (lambda (extension)
+          (eq? (service-extension-target extension) shepherd-root-service-type))
+        (service-type-extensions type)))
+
+(with-store store
+  (define (sexp expression)
+    (lowered-gexp-sexp (run-with-store store (lower-gexp expression))))
+  (define (run-action expression)
+    (let ((calls '()))
+      (define module (make-module))
+      (module-use! module (resolve-interface '(guile)))
+      (module-define! module 'exec-command
+                      (lambda args (error "Supervisor would be replaced")))
+      (module-define! module 'fork+exec-command
+                      (lambda args (set! calls (cons args calls)) 12345))
+      ((eval (sexp expression) module) #t)
+      calls))
+
+  (test-begin "oci-shepherd")
+  (let* ((config (upstream:oci-configuration
+                  (containers
+                   (list (upstream:oci-container-configuration
+                           (provision "oci-regression")
+                           (image "example.invalid/regression:1"))))))
+         (upstream-services ((service-extension-compute
+                              (root-extension upstream:oci-service-type)) config))
+         (fixed-services ((service-extension-compute
+                           (root-extension oci-service-type)) config))
+         (select (lambda (services)
+                   (find (lambda (service)
+                           (memq 'oci-regression (shepherd-service-provision service)))
+                         services)))
+         (original (select upstream-services))
+         (fixed (select fixed-services)))
+    (test-assert "container service exists" (and original fixed))
+    (test-equal "service requirements preserved"
+      (shepherd-service-requirement original) (shepherd-service-requirement fixed))
+    (test-equal "start constructor unchanged"
+      (sexp (shepherd-service-start original)) (sexp (shepherd-service-start fixed)))
+    (test-equal "stop uses a child, not exec in supervisor" 1
+      (length (run-action (shepherd-service-stop fixed))))
+    (let ((pull (find (lambda (action) (eq? (shepherd-action-name action) 'pull))
+                      (shepherd-service-actions fixed))))
+      (test-equal "pull uses a child, not exec in supervisor" 1
+        (length (run-action (shepherd-action-procedure pull)))))
+    (test-equal "same number of OCI services"
+      (length upstream-services) (length fixed-services)))
+
+  (when fixture-directory
+    (let* ((marker (string-append fixture-directory "/helper-pids"))
+           (worker (string-append fixture-directory "/worker-pid"))
+           (start-command
+            (list "/run/current-system/profile/bin/sh" "-c"
+                  "printf '%s\\n' \"$$\" > \"$1\"; exec sleep 120"
+                  "oci-worker" worker))
+           (command (list "/run/current-system/profile/bin/sh" "-c"
+                          "printf '%s\\n' \"$$\" >> \"$1\"; exit \"$2\""
+                          "oci-fixture" marker "0"))
+           (stop-command
+            (list "/run/current-system/profile/bin/sh" "-c"
+                  "printf '%s\\n' \"$$\" >> \"$1\"; kill -TERM \"$(cat \"$2\")\""
+                  "oci-stop" marker worker))
+           (stop #~(lambda _
+                     (exec-command '#$stop-command #:create-session? #f)))
+           (pull #~(lambda _
+                     (exec-command '#$command #:create-session? #f)))
+           (original (shepherd-service
+                       (provision '(oci-probe))
+                       (start #~(make-forkexec-constructor '#$start-command))
+                       (stop stop)
+                       (actions
+                        (list (shepherd-action
+                                (name 'pull)
+                                (documentation "Fixture pull")
+                                (procedure pull))))))
+           (fixed (wrap original)))
+      (for-each
+       (lambda (item)
+         (let ((start-expression (sexp (shepherd-service-start (cdr item))))
+               (stop-expression (sexp (shepherd-service-stop (cdr item))))
+               (pull-expression
+                (sexp (shepherd-action-procedure
+                       (car (shepherd-service-actions (cdr item)))))))
+           (call-with-output-file (string-append fixture-directory "/" (car item) ".scm")
+             (lambda (port)
+               (pretty-print '(use-modules (shepherd service)) port)
+               (pretty-print
+                `(register-services
+                  (list (service '(oci-probe)
+                                 #:start ,start-expression
+                                 #:stop ,stop-expression
+                                 #:actions
+                                 (list (action 'pull ,pull-expression "Fixture pull")))))
+                port)
+               (pretty-print '(start-service (lookup-service 'oci-probe)) port)))))
+       (list (cons "unsafe" original) (cons "fixed" fixed)))))
+  (test-end "oci-shepherd"))
+(exit (if (zero? (test-runner-fail-count runner)) 0 1))

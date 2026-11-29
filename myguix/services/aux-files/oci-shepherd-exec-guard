@@ -1,0 +1,20 @@
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; Loaded explicitly in Shepherd, not as a channel module.
+
+(let* ((module (resolve-module '(shepherd service)))
+       (marker '%myguix-oci-exec-supervisor)
+       (supervisor (getpid)))
+  (if (module-defined? module marker)
+      (unless (= supervisor (module-ref module marker))
+        (error "Unexpected OCI exec guard owner"))
+      (let ((original (module-ref module 'exec-command))
+            (spawn (module-ref module 'fork+exec-command)))
+        (module-define! module marker supervisor)
+        (module-set! module 'exec-command
+                     (lambda arguments
+                       ;; fork+exec-command invokes exec-command in its child.
+                       (if (= (getpid) supervisor)
+                           (apply spawn arguments)
+                           (apply original arguments))))))
+  (format #t "OCI exec guard active in Shepherd PID ~a.~%" supervisor)
+  #t)

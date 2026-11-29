@@ -1,10 +1,12 @@
 (define-module (myguix services oci-containers)
   #:use-module (gnu)
-  #:use-module (gnu services containers)
+  #:use-module ((gnu services containers) #:hide (oci-service-type))
+  #:use-module (myguix services containers)
   #:use-module (ice-9 rdelim)
   #:use-module (rnrs files)
   #:use-module (rnrs io simple)
   #:use-module (srfi srfi-13)
+  #:re-export-and-replace (oci-service-type)
   #:export (read-secret oci-cassandra-container
                         oci-clickhouse-container
                         oci-embeddings-container
