@@ -3715,6 +3715,13 @@ PyTorch when needed.
 Note: This package provides NVIDIA GPU support.")
     (license license:bsd-3)))
 
+(define-public python-av-cuda
+  (package
+    (inherit python-av)
+    (name "python-av-cuda")
+    (inputs (modify-inputs (package-inputs python-av)
+              (replace "ffmpeg" ffmpeg-nvidia)))))
+
 (define-public python-torchvision-cuda
   (package
     (name "python-torchvision-cuda")
@@ -4587,6 +4594,7 @@ recommendations.")
                                         file))) so-files))))))))
     (inputs (modify-inputs (package-inputs python-torchcodec)
               (append cuda-toolkit)
+              (replace "ffmpeg" ffmpeg-nvidia)
               (replace "python-pytorch" python-pytorch-cuda)))
     (propagated-inputs (modify-inputs (package-propagated-inputs
                                        python-torchcodec)

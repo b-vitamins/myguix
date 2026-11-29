@@ -522,6 +522,8 @@
 
 (define %ml-packages-cuda
   (list nccl
+        ;; PyAV can load FFmpeg before TorchCodec through TorchVision.
+        python-av-cuda
         python-pytorch-cuda
         python-torchvision-cuda
         python-jax-cuda
