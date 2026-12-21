@@ -26,13 +26,12 @@
   #:use-module (guix packages)
   #:use-module (guix build-system gnu)
   #:use-module (myguix build-system chromium-binary)
-  #:use-module (myguix licenses)
-  #:use-module (ice-9 string-fun))
+  #:use-module (myguix licenses))
 
 (define-public (make-google-chrome repo version hash)
-  (let* ((name (string-append "google-chrome-" repo))
-         (appname (if (string=? repo "stable") "chrome"
-                      (string-replace-substring name "google-" ""))))
+  (let ((name (string-append "google-chrome-" repo))
+        (appname (if (string=? repo "stable") "chrome"
+                     (string-append "chrome-" repo))))
     (package
       (name name)
       (version version)
@@ -97,9 +96,8 @@
                       "--ozone-platform-hint=auto "
                       "--enable-features=WebRTCPipeWireCapturer "
                       "\"$@\"")))
-                  (substitute* (string-append usr/share
-                                              "/applications/google-"
-                                              #$appname ".desktop")
+                  (substitute* (find-files (string-append usr/share "/applications")
+                                           "\\.desktop$")
                     (("^Exec=[^ ]*")
                      (string-append "Exec=" exe))
                     (("^Exec=[^ ]*$")
@@ -195,8 +193,8 @@
 ;; TODO: write a nice importer for this in Scheme.
 
 (define-public google-chrome-stable
-  (make-google-chrome "stable" "158.0.8127.88"
-                      "0fx0bl1r7b9ygzxnsb250r4h310zv6mgcm6pl49pzjx803dv4mm6"))
+  (make-google-chrome "stable" "159.0.8154.112"
+                      "116yrvl8pz5yr4w1c09wd40dbbffydxdapfb71hiwnmlsz8mq521"))
 
 (define-public google-chrome-beta
   (make-google-chrome "beta" "159.0.8154.33"
