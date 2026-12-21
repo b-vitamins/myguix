@@ -197,13 +197,13 @@
                       "116yrvl8pz5yr4w1c09wd40dbbffydxdapfb71hiwnmlsz8mq521"))
 
 (define-public google-chrome-beta
-  (make-google-chrome "beta" "159.0.8154.33"
-                      "1bhbbbla2rssbwi31zybj2y2vsd9d381b4bbk3kay47m8p59midz"))
+  (make-google-chrome "beta" "161.0.8219.4"
+                      "0r49bk37qzmp1xb4i6kbwprxbdsv9hny6fj2bm771sn414sfl1fl"))
 
 (define-public google-chrome-unstable
-  (make-google-chrome "unstable" "160.0.8171.0"
-                      "1iaadkk6n451k1iahj10xa2p9p318hkq79fz6jvw4x10gy0p6gbg"))
+  (make-google-chrome "unstable" "162.0.8222.0"
+                      "1n1pgp937nwida4siba3qx6nwm37s8wrqjd7ncckgynmslmyp4yp"))
 
 (define-public google-chrome-canary
-  (make-google-chrome "canary" "160.0.8188.0"
-                      "1jabkq4lb34ln30c0qk3j8i0nk1ar5gam2kl40h6hczd668wr33j"))
+  (make-google-chrome "canary" "162.0.8229.0"
+                      "03n5s6s8d3bp2lpbivdjni7fwv5vz7fr0zzcxh04a5hd8br6ch4n"))
