@@ -1,0 +1,31 @@
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; Run with: guix repl -L . tests/binary-deb-unpack
+
+(use-modules (guix build utils)
+             ((guix utils) #:select (call-with-temporary-directory))
+             ((myguix build binary-build-system) #:select (%standard-phases))
+             (ice-9 textual-ports))
+
+(define (check-deb control data)
+  (call-with-temporary-directory
+   (lambda (dir)
+     (with-directory-excursion dir
+       (mkdir "src")
+       (call-with-output-file "debian-binary" (lambda (p) (display "2.0\n" p)))
+       (call-with-output-file "control" (lambda (p) (display "Package: test\n" p)))
+       (call-with-output-file "payload" (lambda (p) (display "installed\n" p)))
+       (invoke "tar" "caf" control "control")
+       (invoke "tar" "caf" data "payload")
+       (invoke "ar" "rc" "src/fixture.deb" "debian-binary" control data)
+       (with-directory-excursion "src"
+         ((assoc-ref %standard-phases 'binary-unpack))
+         (unless (and (equal? (find-files dir "fixture\\.deb$") '())
+                      (equal? (map basename (find-files ".")) '("payload"))
+                      (string=? (call-with-input-file "payload" get-string-all)
+                                "installed\n"))
+           (error "Unexpected Debian payload" control data (find-files ".")))))
+     (format #t "PASS: ~a and ~a~%" control data))))
+
+(for-each check-deb
+          '("control.tar.gz" "control.tar.xz" "control.tar.bz2")
+          '("data.tar.bz2" "data.tar.gz" "data.tar.xz"))

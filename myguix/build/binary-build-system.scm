@@ -140,10 +140,11 @@ The inputs are optional when the file is an executable."
   (invoke "ar" "x" deb-file)
   (let ((data-file (find file-exists?
                          (list "data.tar.xz" "data.tar.gz" "data.tar.bz2"))))
+    ;; Discard the control member before the payload populates this directory.
+    (for-each delete-file (find-files "." "^control\\.tar(\\..+)?$"))
     (invoke "tar" "xvf" data-file)
     (invoke "rm"
             "-rfv"
-            "control.tar.gz"
             data-file
             deb-file
             "debian-binary")))
