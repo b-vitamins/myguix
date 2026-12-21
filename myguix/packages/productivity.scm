@@ -576,35 +576,32 @@ Studio Code.  It complements the Antigravity agent manager, which opens
 projects in it.")
       (license (license:nonfree "https://antigravity.google/terms")))))
 
+;; Selecting the origin at module load time would make "guix build -s"
+;; download the archive for the machine running Guix.
+(define (desktop-deb-source name version prefix amd64-hash arm64-hash)
+  (let-system system
+    (define (deb arch hash)
+      (origin
+        (method url-fetch)
+        (uri (string-append prefix version "_" arch ".deb"))
+        (file-name (string-append name "-" version ".deb"))
+        (sha256 hash)))
+    (match system
+      ("x86_64-linux" (deb "amd64" amd64-hash))
+      ("aarch64-linux" (deb "arm64" arm64-hash))
+      (_ (error "unsupported desktop architecture" system)))))
+
 (define-public chatgpt-desktop
   (package
     (name "chatgpt-desktop")
-    (version "26.1120.50957")
+    (version "26.1215.41732")
     (source
-     (origin
-       (method url-fetch)
-       (uri (let* ((system (or (%current-target-system)
-                               (%current-system)))
-                   (arch (match system
-                           ("x86_64-linux" "amd64")
-                           ("aarch64-linux" "arm64")
-                           (_ "unsupported"))))
-              (string-append
-               "https://persistent.oaistatic.com/codex-app-prod/linux/deb/"
-               "pool/main/c/chatgpt/chatgpt_"
-               version
-               "_"
-               arch
-               ".deb")))
-       (file-name (string-append name "-" version ".deb"))
-       (sha256
-        (base32 (match (or (%current-target-system)
-                           (%current-system))
-                  ("x86_64-linux"
-                   "1lk4wskg1cqrmvnyjadm7cj2hxv3j1j60ajqskahy1ynjvgkiaz8")
-                  ("aarch64-linux"
-                   "129xc1lmm2a37875aa43jyd6is7hg8h28nc82kswa6yj2fddn6ni")
-                  (_ "0000000000000000000000000000000000000000000000000000"))))))
+     (desktop-deb-source
+      name version
+      (string-append "https://persistent.oaistatic.com/codex-app-prod/linux/deb/"
+                     "pool/main/c/chatgpt/chatgpt_")
+      (base32 "188v0h0i3c9q0n75s0f20srnimww2hkg5lbq83rji0n4rk3r1x1m")
+      (base32 "14qw5bacighz9xw0pv41mr81qldw91b43ykz38p88145gsjd79mb")))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
@@ -701,8 +698,10 @@ projects in it.")
                 (invoke python asar-tool "extract" asar tree)
                 (let* ((main (find-files tree "^early-bootstrap.*\\.js$"))
                        (startup (filter (contains? "runtimeRoot:") main))
-                       (sources (filter (contains? "\"/bin/cat\"") main))
                        (host-sources (find-files tree "\\.js$"))
+                       (cats (filter (contains? "\"/bin/cat\"") host-sources))
+                       (cat-shells (filter (contains? "'/bin/cat >")
+                                           host-sources))
                        (heads (filter (contains? "\"/usr/bin/head\"")
                                       host-sources))
                        (gits (filter (contains? "\"/usr/bin/git\"")
@@ -714,12 +713,15 @@ projects in it.")
                   (ensure-patched startup #f "__guixFixupRuntime")
                   ;; Guix System has no /bin/cat, /usr/bin/head or
                   ;; /usr/bin/git; let PATH, local or remote, resolve them.
-                  (substitute* sources
-                    (("\\[\"/bin/cat\",") "[\"cat\",")
-                    (("'/bin/cat >") "'cat >"))
-                  (ensure-patched sources "\"/bin/cat\"" "[\"cat\",")
-                  (ensure-patched sources "'/bin/cat >" "'cat >")
                   ;; Some releases no longer contain these absolute paths.
+                  (unless (null? cats)
+                    (substitute* cats
+                      (("\\[\"/bin/cat\",") "[\"cat\","))
+                    (ensure-patched cats "\"/bin/cat\"" "[\"cat\","))
+                  (unless (null? cat-shells)
+                    (substitute* cat-shells
+                      (("'/bin/cat >") "'cat >"))
+                    (ensure-patched cat-shells "'/bin/cat >" "'cat >"))
                   (substitute* heads
                     (("\"/usr/bin/head\"") "\"head\""))
                   (substitute* gits
@@ -730,7 +732,7 @@ projects in it.")
                     (ensure-patched gits "\"/usr/bin/git\"" "\"git\""))
                   (for-each (lambda (file)
                               (invoke node "--check" file))
-                            (append startup sources heads gits)))
+                            (append startup cats cat-shells heads gits)))
                 (invoke python asar-tool "pack" asar tree)
                 (delete-file-recursively tree))))
           (add-after 'strip 'patch-native-node-modules
@@ -1075,31 +1077,14 @@ ChatGPT, including local Codex integration for software development workflows.")
 (define-public claude-desktop
   (package
     (name "claude-desktop")
-    (version "6.28899.6")
+    (version "19.39161.4")
     (source
-     (origin
-       (method url-fetch)
-       (uri (let ((arch (match (or (%current-target-system)
-                                   (%current-system))
-                          ("x86_64-linux" "amd64")
-                          ("aarch64-linux" "arm64")
-                          (_ "unsupported"))))
-              (string-append
-               "https://downloads.claude.ai/claude-desktop/apt/stable/"
-               "pool/main/c/claude-desktop/claude-desktop_"
-               version
-               "_"
-               arch
-               ".deb")))
-       (file-name (string-append name "-" version ".deb"))
-       (sha256
-        (base32 (match (or (%current-target-system)
-                           (%current-system))
-                  ("x86_64-linux"
-                   "1y4ccfqabk6lzlgs92kqz89anxb5qa4rnbnm8fb18w35v00icf3y")
-                  ("aarch64-linux"
-                   "05apr1m4bwbs6xvf994scyn2aqqib7yq50ylav3aqv2533921713")
-                  (_ "0000000000000000000000000000000000000000000000000000"))))))
+     (desktop-deb-source
+      name version
+      (string-append "https://downloads.claude.ai/claude-desktop/apt/stable/"
+                     "pool/main/c/claude-desktop/claude-desktop_")
+      (base32 "19c6lsjains6yfab7fkqzfczrhkizq707vx64nqcgyys7h9irmnx")
+      (base32 "1xcwsjqv16z49rz5qzcl02v528d95ycfifgyymqjbrfr6f8qk3ps")))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
@@ -1217,9 +1202,15 @@ ChatGPT, including local Codex integration for software development workflows.")
                 (substitute* "usr/share/applications/com.anthropic.Claude.desktop"
                   (("^Exec=claude-desktop")
                    (string-append "Exec=" exe)))
-                (substitute* (string-append provider "/searchProvider.js")
-                  (("const EXECUTABLE = \"claude-desktop\";")
-                   (string-append "const EXECUTABLE = \"" exe "\";")))
+                ;; The minified provider uses separate variables for its
+                ;; executable and its identically named themed icon.
+                (let ((patched? #f))
+                  (substitute* (string-append provider "/searchProvider.js")
+                    (("\\.spawn_async\\(null,\\[[A-Za-z_$]+,")
+                     (set! patched? #t)
+                     (string-append ".spawn_async(null,[\"" exe "\",")))
+                  (unless patched?
+                    (error "failed to patch GNOME search provider launcher")))
                 (substitute* (string-append
                               provider
                               "/com.anthropic.Claude.SearchProvider.service")
