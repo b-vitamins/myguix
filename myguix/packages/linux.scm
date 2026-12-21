@@ -200,38 +200,37 @@ some freedo package or an output of package-version procedure."
                                    name)))
     (and variable (variable-ref variable))))
 
-(define-public linux-7.3
-  (let ((freedo (%gnu-linux-package 'linux-libre-7.3)))
-    (and freedo (corrupt-linux freedo))))
-
-(define-public linux-7.2
-  (let ((freedo (%gnu-linux-package 'linux-libre-7.2)))
-    (and freedo (corrupt-linux freedo))))
-
-(define-public linux-6.18
-  (corrupt-linux linux-libre-6.18
-                 #:extra-patches
-                 (list
-                  (search-patch
-                   "linux-6.18-amdgpu-fix-gem-open-eviction-fence-order.patch"))))
-
-(define-public linux-6.12
-  (corrupt-linux linux-libre-6.12))
-
-(define-public linux-6.6
-  (let ((freedo (%gnu-linux-package 'linux-libre-6.6)))
-    (and freedo (corrupt-linux freedo))))
-
-(define-public linux-6.1
-  (let ((freedo (%gnu-linux-package 'linux-libre-6.1)))
-    (and freedo (corrupt-linux freedo))))
+(define (myguix-linux base)
+  (if (eq? base (%gnu-linux-package 'linux-libre-6.18))
+      (corrupt-linux base
+                     #:extra-patches
+                     (list (search-patch
+                            "linux-6.18-amdgpu-fix-gem-open-eviction-fence-order.patch")))
+      (corrupt-linux base)))
 
 (define-public linux
-  (or linux-7.3 linux-7.2))
+  (myguix-linux linux-libre))
 
 ;; linux-lts points to the *newest* released long-term support version.
 (define-public linux-lts
-  linux-6.18)
+  (if (eq? linux-libre-lts linux-libre)
+      linux
+      (myguix-linux linux-libre-lts)))
+
+;; Older Guix revisions may still provide series retired from current Guix.
+(define (versioned-linux name)
+  (let ((base (%gnu-linux-package name)))
+    (cond ((not base) #f)
+          ((eq? base linux-libre) linux)
+          ((eq? base linux-libre-lts) linux-lts)
+          (else (myguix-linux base)))))
+
+(define-public linux-7.3  (versioned-linux 'linux-libre-7.3))
+(define-public linux-7.2  (versioned-linux 'linux-libre-7.2))
+(define-public linux-6.18 (versioned-linux 'linux-libre-6.18))
+(define-public linux-6.12 (versioned-linux 'linux-libre-6.12))
+(define-public linux-6.6  (versioned-linux 'linux-libre-6.6))
+(define-public linux-6.1  (versioned-linux 'linux-libre-6.1))
 
 (define-public linux-arm64-generic
   (corrupt-linux linux-libre-arm64-generic
