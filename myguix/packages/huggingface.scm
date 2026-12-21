@@ -66,14 +66,25 @@
         '())))
 
 (define python-pytest-vcr-fixed
-  (package
-    (inherit python-pytest-vcr)
-    (source
-     (origin
-       (inherit (package-source python-pytest-vcr))
-       (patches
-        (append (origin-patches (package-source python-pytest-vcr))
-                (myguix-patches "pytest-vcr-record-mode-values.patch")))))))
+  ;; Guix removed this leaf in 7122a7ed944.  Our hub tests still use it.
+  (let ((commit "4d6c7b3e379a6a7cba0b8f9d20b704dc976e9f05"))
+    (package
+      (name "python-pytest-vcr")
+      (version (git-version "1.0.2" "1" commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference (url "https://github.com/ktosiek/pytest-vcr")
+                                    (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256 (base32 "1yk988zi0la6zpcm3fff0mxf942di2jiymrfqas19nyngj5ygaqs"))
+                (patches (myguix-patches "pytest-vcr-record-mode-values.patch"))))
+      (build-system pyproject-build-system)
+      (native-inputs (list python-urllib3 python-setuptools python-wheel))
+      (propagated-inputs (list python-pytest python-vcrpy))
+      (home-page "https://github.com/ktosiek/pytest-vcr")
+      (synopsis "Plugin for managing VCR.py cassettes")
+      (description "This pytest plugin records and replays HTTP interactions for tests.")
+      (license license:expat))))
 
 (define-public python-huggingface-hub
   (package

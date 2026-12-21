@@ -219,10 +219,12 @@ some freedo package or an output of package-version procedure."
   (corrupt-linux linux-libre-6.12))
 
 (define-public linux-6.6
-  (corrupt-linux linux-libre-6.6))
+  (let ((freedo (%gnu-linux-package 'linux-libre-6.6)))
+    (and freedo (corrupt-linux freedo))))
 
 (define-public linux-6.1
-  (corrupt-linux linux-libre-6.1))
+  (let ((freedo (%gnu-linux-package 'linux-libre-6.1)))
+    (and freedo (corrupt-linux freedo))))
 
 (define-public linux
   (or linux-7.3 linux-7.2))
