@@ -1276,7 +1276,7 @@ additionally needs QEMU in @env{PATH} and access to @file{/dev/kvm}.")
 (define-public zotero
   (package
     (name "zotero")
-    (version "10.0.8")
+    (version "10.0.11")
     (source
      (origin
        ;; Can switch to git-fetch from Github too!
@@ -1284,7 +1284,7 @@ additionally needs QEMU in @env{PATH} and access to @file{/dev/kvm}.")
        (uri (string-append "https://download.zotero.org/client/release/"
                            version "/Zotero-" version "_linux-x86_64.tar.xz"))
        (sha256
-        (base32 "0aq3q4r2maghhdjmgcq149brf87pmjjas30fj43mbrjxkzacy157"))
+        (base32 "0xywn8h66s1yrphsmwhn5ndka4h0lvs5gxp3i0nnsckgirnp11jy"))
        (snippet #~(begin
                     (use-modules (guix build utils))
                     ;; Disable Zotero's automatic update feature.
