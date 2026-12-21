@@ -465,10 +465,10 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
       (license (license:nonfree "https://antigravity.google/terms")))))
 
 (define-public google-antigravity-ide
-  (let ((build "6733682917113856"))
+  (let ((build "5643617398816768"))
     (package
       (name "google-antigravity-ide")
-      (version "2.8.0")
+      (version "2.10.0")
       (source
        (origin
          (method url-fetch)
@@ -486,9 +486,9 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
           (base32 (match (or (%current-target-system)
                              (%current-system))
                     ("x86_64-linux"
-                     "1mwphprn33cks2rxhi4svdc58c76gf7qp5dg05hv8p18mfx3dakv")
+                     "17fh4k42zvb7m4chb0hwkpmk2l3xwpfv89b830cplbil58v60pgr")
                     ("aarch64-linux"
-                     "1wprzhrrkyiaj2dignbdy8ybh46bhpgg92j7ly07ln060gj5ry6q")
+                     "18v6c2h4hvz5vq7vi2j2c6yiv36vl6vz0dh8dl9438vqw5p2wl3q")
                     (_ "0000000000000000000000000000000000000000000000000000"))))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
