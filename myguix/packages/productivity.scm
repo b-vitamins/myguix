@@ -272,7 +272,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                                      "0wzdxxdzw2hhcrvny3rmay7711m8l0mgj7bs1k6j6771bn0a2fqr")))))
     (package
       (name "google-antigravity")
-      (version "2.36.0")
+      (version "2.42.0")
       (source
        (origin
          (method url-fetch)
@@ -286,7 +286,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                  "https://storage.googleapis.com/antigravity-public/"
                  "antigravity-hub/"
                  version
-                 "-5596661662220288/"
+                 "-6194469217894400/"
                  arch
                  "/Antigravity.tar.gz")))
          (file-name (string-append name "-" version ".tar.gz"))
@@ -294,9 +294,9 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
           (base32 (match (or (%current-target-system)
                              (%current-system))
                     ("x86_64-linux"
-                     "1dlgc1f2bkp0949jaqaiqr3vqv7bysp9vpvm55zhn33nivq1ir3g")
+                     "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx")
                     ("aarch64-linux"
-                     "0gyq01b0wlcw7vs10d5v6yqmd7m49jzb2a5av8f5kl6vfw52ycic")
+                     "0xciv14xan28zs1fy3fpwc9ms5yr196rdw40y1fmpidfpnxhh4hc")
                     (_ "0000000000000000000000000000000000000000000000000000"))))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
@@ -312,7 +312,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                          ("nss" "/lib/nss"))))
             (map (lambda (file)
                    (list file rpath))
-                 '("antigravity" "chrome-sandbox"
+                 '("antigravity-app" "chrome-sandbox"
                    "chrome_crashpad_handler"
                    "libffmpeg.so"
                    "libvk_swiftshader.so"
@@ -411,7 +411,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                 (let* ((bin (string-append #$output "/bin"))
                        (exe (string-append bin "/antigravity"))
                        (target (string-append #$output
-                                "/share/antigravity/antigravity")))
+                                "/share/antigravity/antigravity-app")))
                   (mkdir-p bin)
                   (with-output-to-file exe
                     (lambda _
@@ -439,7 +439,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                                            #:categories '("Development" "IDE")
                                            #:terminal #f
                                            #:startup-notify #t
-                                           #:startup-w-m-class "Antigravity"
+                                           #:startup-w-m-class "antigravity-app"
                                            #:mime-type
                                            "x-scheme-handler/antigravity"))))
             (add-after 'install-wrapper 'configure-runtime-wrapper
@@ -455,7 +455,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                     "\n"
                     "exec \""
                     #$output
-                    "/share/antigravity/antigravity\" \"$@\""))) #t)))))
+                    "/share/antigravity/antigravity-app\" \"$@\""))) #t)))))
       (native-inputs (list python-minimal))
       (inputs (list node))
       (home-page "https://antigravity.google")
