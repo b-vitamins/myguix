@@ -93,19 +93,19 @@
 ;; Update this id with every firefox update to its release date.
 ;; It's used for cache validation and therefore can lead to strange bugs.
 (define %firefox-esr-build-id
-  "20261117185949")
+  "20261208033551")
 
 (define-public firefox-esr
   (package
     (name "firefox-esr")
-    (version "153.8.0esr")
+    (version "153.9.0esr")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://archive.mozilla.org/pub/firefox/releases/"
              version "/source/firefox-" version ".source.tar.xz"))
        (sha256
-        (base32 "11gcsi9i3i78bl351nigmhrivc0q2396fcpcwig84c5fph5mwkc2"))
+        (base32 "0mpx0ixkkig0avfl5vp37pnglp9jfc99x81h0vvimvn1lgk6xz6x"))
        (patches (myguix-patches
                  "firefox-add-store-to-rdd-allowlist.patch"
                  "firefox-compare-paths.patch"
@@ -571,27 +571,30 @@ Release (ESR) version.")
 ;; Update this id with every firefox update to its release date.
 ;; It's used for cache validation and therefore can lead to strange bugs.
 (define %firefox-build-id
-  "20261118180411")
+  "20261215003857")
 
 (define-public firefox
   (package
     (inherit firefox-esr)
     (name "firefox")
-    (version "161.0")
+    (version "162.0.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://archive.mozilla.org/pub/firefox/releases/"
              version "/source/firefox-" version ".source.tar.xz"))
        (sha256
-        (base32 "0nka563cp1g2vi9yq472q93ijak7p0zb7r2wj2y6cqnwwh8xwjf6"))
+        (base32 "0vy712hqicyxsmawwcahnrcskz9rjxvxa8xkn8dxspmhmm1xvl3z"))
        (patches (myguix-patches
                  "firefox-add-store-to-rdd-allowlist.patch"
                  "firefox-compare-paths.patch"
                  "firefox-restore-desktop-files.patch"
                  "firefox-use-system-wide-dir.patch"))
        (modules '((guix build utils)))
-       (snippet #~(delete-file-recursively "testing/web-platform"))))
+       (snippet #~(begin
+                    (substitute* "testing/moz.build"
+                      (("    \"web-platform/python.toml\",") ""))
+                    (delete-file-recursively "testing/web-platform")))))
     (arguments
      (substitute-keyword-arguments (package-arguments firefox-esr)
        ((#:phases phases)
