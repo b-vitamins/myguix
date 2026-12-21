@@ -18908,14 +18908,14 @@ characters using Unicode emoji modifier bases.")
 (define-public node-openai-codex
   (package
     (name "node-openai-codex")
-    (version "0.172.0")
+    (version "0.179.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://registry.npmjs.org/@openai/codex/-/codex-"
              version ".tgz"))
        (sha256
-        (base32 "0ybyipg2barzm32drnq6w3pq8kyjsya4m9rrphjjd7z1am0pnxs0"))))
+        (base32 "0qw3cfmw1ddd6ny5hdjk3l14jlxlswxr2ik6n3d7qvirhacr8k2x"))))
     (build-system node-build-system)
     (native-inputs
      (list `("patchelf" ,patchelf)
@@ -18945,9 +18945,9 @@ characters using Unicode emoji modifier bases.")
                                     (%current-system))))
                     (cond
                      ((string=? system "x86_64-linux")
-                      "19s11pv69mcg68krc9jnb3n0z24i9zw2mmxq91d79iwqp9fyx9a8")
+                      "0428iv8cak3ahna835b9d302a8fgyx520swkhxl1gxjcxjj4c26k")
                      ((string=? system "aarch64-linux")
-                      "0alaj8wzvhc1sscij0k2zjyvvsy828ci8yhkd9qfc2i0nsjkjvs2")
+                      "0cy20xij493q69a7gvzmbf42wawrss2axh668wgqa27i4s6jywca")
                      (else
                       (error "unsupported system for node-openai-codex"
                              system))))))))))
@@ -19123,7 +19123,7 @@ characters using Unicode emoji modifier bases.")
 (define-public node-anthropic-ai-claude-code
   (package
     (name "node-anthropic-ai-claude-code")
-    (version "2.1.332")
+    (version "2.1.353")
     (source
      (origin
        (method url-fetch)
@@ -19141,9 +19141,9 @@ characters using Unicode emoji modifier bases.")
          (let ((system (or (%current-target-system) (%current-system))))
            (cond
             ((string=? system "x86_64-linux")
-             "1waam39qfx5rncmlkwai0v705iq7zj0r3ppqrx13gsdyw3qz528w")
+              "11vykv3vgkzcq5lg08qibmqwpykcqhqsnn41mazzbmlcriaqr62z")
             ((string=? system "aarch64-linux")
-             "0dn2bjgmvs3r5bnksww4k7b20zk124nn19h6ysa10h9g37qia6hp")
+              "0aifhlcbvwvan0i91608xm2kgawbz78fglrw499ym1lncblw4ghj")
             (else (error "unsupported system for Claude Code" system))))))))
     (build-system copy-build-system)
     (arguments
