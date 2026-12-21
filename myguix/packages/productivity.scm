@@ -56,7 +56,7 @@
 (define-public anytype
   (package
     (name "anytype")
-    (version "0.57.7")
+    (version "0.58.0")
     (source
      (origin
        (method url-fetch)
@@ -65,7 +65,7 @@
              "_" version "_amd64.deb"))
        (file-name (string-append "anytype-" version ".deb"))
        (sha256
-        (base32 "0jlqk8x264jah6n8g63kb6pq1vz8kjznk1ds75kw31nmc89q1g0n"))))
+        (base32 "1x2v47i2xfzg93ddsj5haxi3qj5nvv1mlmvlshnl3sb0bshas3y2"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -77,9 +77,7 @@
                (string-append "opt/Anytype/" file))
              '("anytype" "chrome-sandbox"
                "chrome_crashpad_handler"
-               "libEGL.so"
                "libffmpeg.so"
-               "libGLESv2.so"
                "libvk_swiftshader.so"
                "libvulkan.so.1"
                "resources/app.asar.unpacked/node_modules/keytar/build/Release/keytar.node"))
