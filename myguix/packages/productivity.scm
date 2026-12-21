@@ -155,31 +155,22 @@ synchronization.")
     (name "obsidian")
     (version "1.15.1")
     (source
-     (origin
-       (method url-fetch)
-       (uri (string-append
-             "https://github.com/obsidianmd/obsidian-releases/releases/download/"
-             "v"
-             version
-             "/obsidian-"
-             version
-             (match (or (%current-target-system)
-                        (%current-system))
-               ("x86_64-linux" "") ;x86_64 does not have any special indication
-               ("aarch64-linux" "-arm64")
-               ;; We should provide a default case.
-               (_ "unsupported"))
-             ".tar.gz"))
-       (file-name (string-append "obsidian-" version ".tar.gz"))
-       (sha256
-        (base32 (match (or (%current-target-system)
-                           (%current-system))
-                  ("x86_64-linux"
-                   "06c5xghfrki6879scvf6pjh8f6n00vn0z3c0glq6dwzc6l34y1q9")
-                  ("aarch64-linux"
-                   "0w2f5c3ssj694n66zrn20bm6f8dnf9ji4mbnds9w8c16gvjikhmc")
-                  ;; We need a valid base case for base32
-                  (_ "0000000000000000000000000000000000000000000000000000"))))))
+     (let-system system
+       (define (archive suffix hash)
+         (origin
+           (method url-fetch)
+           (uri (string-append
+                 "https://github.com/obsidianmd/obsidian-releases/releases/"
+                 "download/v" version "/obsidian-" version suffix ".tar.gz"))
+           (file-name (string-append name "-" version ".tar.gz"))
+           (sha256 (base32 hash))))
+       (match system
+         ("x86_64-linux"
+          (archive ""
+                   "06c5xghfrki6879scvf6pjh8f6n00vn0z3c0glq6dwzc6l34y1q9"))
+         ("aarch64-linux"
+          (archive "-arm64"
+                   "0w2f5c3ssj694n66zrn20bm6f8dnf9ji4mbnds9w8c16gvjikhmc")))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -274,30 +265,23 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
       (name "google-antigravity")
       (version "2.42.0")
       (source
-       (origin
-         (method url-fetch)
-         (uri (let* ((system (or (%current-target-system)
-                                 (%current-system)))
-                     (arch (match system
-                             ("x86_64-linux" "linux-x64")
-                             ("aarch64-linux" "linux-arm")
-                             (_ "unsupported"))))
-                (string-append
-                 "https://storage.googleapis.com/antigravity-public/"
-                 "antigravity-hub/"
-                 version
-                 "-6194469217894400/"
-                 arch
-                 "/Antigravity.tar.gz")))
-         (file-name (string-append name "-" version ".tar.gz"))
-         (sha256
-          (base32 (match (or (%current-target-system)
-                             (%current-system))
-                    ("x86_64-linux"
-                     "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx")
-                    ("aarch64-linux"
-                     "0xciv14xan28zs1fy3fpwc9ms5yr196rdw40y1fmpidfpnxhh4hc")
-                    (_ "0000000000000000000000000000000000000000000000000000"))))))
+       (let-system system
+         (define (archive platform hash)
+           (origin
+             (method url-fetch)
+             (uri (string-append
+                   "https://storage.googleapis.com/antigravity-public/"
+                   "antigravity-hub/" version "-6194469217894400/"
+                   platform "/Antigravity.tar.gz"))
+             (file-name (string-append name "-" version ".tar.gz"))
+             (sha256 (base32 hash))))
+         (match system
+           ("x86_64-linux"
+            (archive "linux-x64"
+                     "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx"))
+           ("aarch64-linux"
+            (archive "linux-arm"
+                     "0xciv14xan28zs1fy3fpwc9ms5yr196rdw40y1fmpidfpnxhh4hc")))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
       (arguments
@@ -470,26 +454,23 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
       (name "google-antigravity-ide")
       (version "2.10.0")
       (source
-       (origin
-         (method url-fetch)
-         (uri (string-append
-               "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/"
-               "stable/" version "-" build "/"
-               (match (or (%current-target-system)
-                          (%current-system))
-                 ("x86_64-linux" "linux-x64")
-                 ("aarch64-linux" "linux-arm")
-                 (_ "unsupported"))
-               "/Antigravity%20IDE.tar.gz"))
-         (file-name (string-append name "-" version ".tar.gz"))
-         (sha256
-          (base32 (match (or (%current-target-system)
-                             (%current-system))
-                    ("x86_64-linux"
-                     "17fh4k42zvb7m4chb0hwkpmk2l3xwpfv89b830cplbil58v60pgr")
-                    ("aarch64-linux"
-                     "18v6c2h4hvz5vq7vi2j2c6yiv36vl6vz0dh8dl9438vqw5p2wl3q")
-                    (_ "0000000000000000000000000000000000000000000000000000"))))))
+       (let-system system
+         (define (archive platform hash)
+           (origin
+             (method url-fetch)
+             (uri (string-append
+                   "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/"
+                   "stable/" version "-" build "/" platform
+                   "/Antigravity%20IDE.tar.gz"))
+             (file-name (string-append name "-" version ".tar.gz"))
+             (sha256 (base32 hash))))
+         (match system
+           ("x86_64-linux"
+            (archive "linux-x64"
+                     "17fh4k42zvb7m4chb0hwkpmk2l3xwpfv89b830cplbil58v60pgr"))
+           ("aarch64-linux"
+            (archive "linux-arm"
+                     "18v6c2h4hvz5vq7vi2j2c6yiv36vl6vz0dh8dl9438vqw5p2wl3q")))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
       (arguments
