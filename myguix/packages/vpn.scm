@@ -17,7 +17,7 @@
 (define-public tailscale
   (package
     (name "tailscale")
-    (version "1.104.7")
+    (version "1.106.6")
     (source
      (origin
        (method url-fetch)
@@ -35,9 +35,9 @@
         (base32 (match (or (%current-target-system)
                            (%current-system))
                   ("x86_64-linux"
-                   "0v6iv1y2n1fdiw2yzc6z3np0l42scf0c46g8ny8jakx6fkzr6rp5")
+                   "1drff0xkqh45n36qrm4dg7fhif38cs633p3bvxcpfl7y1xg3z4f5")
                   ("aarch64-linux"
-                   "11440rwkn578a7mpa1fnpalmhlvc06sdfhzrc6w2icqh0drd5gnn")
+                   "0a0cxm9pilsbm2xl0w89w6wxhi31k1p9j3h384ia07n54x8w5b3n")
                   (_ "0000000000000000000000000000000000000000000000000000"))))))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system gnu-build-system)
