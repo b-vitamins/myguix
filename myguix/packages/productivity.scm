@@ -573,14 +573,14 @@ projects in it.")
 (define-public chatgpt-desktop
   (package
     (name "chatgpt-desktop")
-    (version "26.1215.41732")
+    (version "26.1215.61830")
     (source
      (desktop-deb-source
       name version
       (string-append "https://persistent.oaistatic.com/codex-app-prod/linux/deb/"
                      "pool/main/c/chatgpt/chatgpt_")
-      (base32 "188v0h0i3c9q0n75s0f20srnimww2hkg5lbq83rji0n4rk3r1x1m")
-      (base32 "14qw5bacighz9xw0pv41mr81qldw91b43ykz38p88145gsjd79mb")))
+      (base32 "1z7sxkqmymqv5z2s58mpgjb7zj5h9mfxfb9z966irx48v98gipqf")
+      (base32 "0gnix6a9f1x4aps8481nypy9b9d1xhk0acbd4m665x6lf4b8s61w")))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
@@ -1056,14 +1056,14 @@ ChatGPT, including local Codex integration for software development workflows.")
 (define-public claude-desktop
   (package
     (name "claude-desktop")
-    (version "19.39161.4")
+    (version "19.39161.7")
     (source
      (desktop-deb-source
       name version
       (string-append "https://downloads.claude.ai/claude-desktop/apt/stable/"
                      "pool/main/c/claude-desktop/claude-desktop_")
-      (base32 "19c6lsjains6yfab7fkqzfczrhkizq707vx64nqcgyys7h9irmnx")
-      (base32 "1xcwsjqv16z49rz5qzcl02v528d95ycfifgyymqjbrfr6f8qk3ps")))
+      (base32 "1fkd1irq6s2j6c7x30l3yz0jymxhms7nss0wcdprgqhlp5ykcvp1")
+      (base32 "1isask3knxrd15mm3mrygmhsxrmgm427vqhi73mlyrm0bpdn7j3b")))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
