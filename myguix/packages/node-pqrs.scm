@@ -19123,7 +19123,7 @@ characters using Unicode emoji modifier bases.")
 (define-public node-anthropic-ai-claude-code
   (package
     (name "node-anthropic-ai-claude-code")
-    (version "2.1.353")
+    (version "2.1.355")
     (source
      (origin
        (method url-fetch)
@@ -19141,9 +19141,9 @@ characters using Unicode emoji modifier bases.")
          (let ((system (or (%current-target-system) (%current-system))))
            (cond
             ((string=? system "x86_64-linux")
-              "11vykv3vgkzcq5lg08qibmqwpykcqhqsnn41mazzbmlcriaqr62z")
+              "07w35xilf6a4m3mkxn5q18cc1kc5l4yfq9bkz6iwdwkl3cd945xi")
             ((string=? system "aarch64-linux")
-              "0aifhlcbvwvan0i91608xm2kgawbz78fglrw499ym1lncblw4ghj")
+              "1qpl7sxhmsbb2fb65cy92bjqhbwk7zxabfjwlkzajxaa89i77rga")
             (else (error "unsupported system for Claude Code" system))))))))
     (build-system copy-build-system)
     (arguments
