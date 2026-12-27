@@ -1,7 +1,6 @@
 (define-module (myguix packages node-pqrs)
   #:use-module ((guix licenses)
                 #:prefix license:)
-  #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module ((gnu packages bootstrap)
@@ -15,14 +14,12 @@
                 #:select (socat))
   #:use-module (gnu packages node-xyz)
   #:use-module (gnu packages elf)
-  #:use-module (gnu packages gcc)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
   #:use-module ((gnu packages rust-apps)
                 #:select (ripgrep))
   #:use-module (gnu packages shells)
   #:use-module (gnu packages sqlite)
-  #:use-module (gnu packages tls)
   #:use-module (gnu packages version-control)
   #:use-module ((gnu packages virtualization)
                 #:select (bubblewrap))
@@ -35,7 +32,8 @@
   #:use-module (guix git-download)
   #:use-module (guix packages)
   #:use-module (guix utils)
-  #:use-module (myguix packages))
+  #:use-module ((myguix licenses)
+                #:select (nonfree)))
 
 (define %node-next-version
   "25.8.0")
@@ -100,7 +98,7 @@
                                                   "@types/semver"))))))))
     (home-page "https://github.com/TooTallNate/proxy-agents#readme")
     (synopsis "Turn a function into an `http.Agent` instance")
-    (description "Turn a function into an `http.Agent` instance")
+    (description "Turn a function into an @code{http.Agent} instance.")
     (license license:expat)))
 
 (define-public node-agentclientprotocol-sdk-0.22.1
@@ -110,8 +108,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@agentclientprotocol/sdk/-/sdk-0.22.1.tgz")
+       (uri "https://registry.npmjs.org/@agentclientprotocol/sdk/-/sdk-0.22.1.tgz")
        (sha256
         (base32 "1qbb2c8kh3s070gw3hkm6awppbsgfyyxfzb6g0p44vxnwq95v8h3"))))
     (build-system node-build-system)
@@ -142,9 +139,15 @@
                                                   "zod"))))))))
     (home-page "https://github.com/agentclientprotocol/typescript-sdk#readme")
     (synopsis
-     "The Agent Client Protocol (ACP) is a protocol that standardizes communication between *code editors* (interactive programs for viewing and editing source code) and *coding agents* (programs that use generative AI to autonomously modify code).")
+     (string-append "The Agent Client Protocol (ACP) is a protocol that standardizes "
+                    "communication between *code editors* (interactive programs for "
+                    "viewing and editing source code) and *coding agents* (programs "
+                    "that use generative AI to autonomously modify code)."))
     (description
-     "The Agent Client Protocol (ACP) is a protocol that standardizes communication between *code editors* (interactive programs for viewing and editing source code) and *coding agents* (programs that use generative AI to autonomously modify code).")
+     "The Agent Client Protocol (ACP) is a protocol that standardizes communication
+between *code editors* (interactive programs for viewing and editing source
+code) and *coding agents* (programs that use generative AI to autonomously
+modify code).")
     (license license:asl2.0)))
 
 (define-public node-buffer-from-1.1.2
@@ -170,7 +173,8 @@
     (home-page "https://github.com/LinusU/buffer-from#readme")
     (synopsis "Ponyfill for Buffer.from")
     (description "Ponyfill for Buffer.from.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-deep-extend-0.6.0
   (package
@@ -195,7 +199,8 @@
     (home-page "https://github.com/unclechu/node-deep-extend")
     (synopsis "Recursive object extending")
     (description "Recursive object extending.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-ieee754-1.2.1
   (package
@@ -220,7 +225,8 @@
     (home-page "https://github.com/feross/ieee754#readme")
     (synopsis "Read and write IEEE754 floating point numbers")
     (description "Read and write IEEE754 floating point numbers.")
-    (license license:bsd-3)))
+    (license license:bsd-3)
+    (properties '((hidden? . #t)))))
 
 (define-public node-inherits-2.0.4
   (package
@@ -245,7 +251,8 @@
     (home-page "https://github.com/isaacs/inherits#readme")
     (synopsis "Browser-friendly inheritance")
     (description "Browser-friendly inheritance compatible with Node.js inherits.")
-    (license license:isc)))
+    (license license:isc)
+    (properties '((hidden? . #t)))))
 
 (define-public node-isexe-2.0.0
   (package
@@ -270,7 +277,8 @@
     (home-page "https://github.com/isaacs/isexe#readme")
     (synopsis "Check if a file is executable")
     (description "Minimal module to check if a file is executable.")
-    (license license:isc)))
+    (license license:isc)
+    (properties '((hidden? . #t)))))
 
 (define-public node-ms-2.1.3
   (package
@@ -297,7 +305,8 @@
     (home-page "https://github.com/vercel/ms#readme")
     (synopsis "Tiny millisecond conversion utility")
     (description "Tiny millisecond conversion utility.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-once-1.4.0
   (package
@@ -323,7 +332,8 @@
     (home-page "https://github.com/isaacs/once#readme")
     (synopsis "Run a function exactly one time")
     (description "Run a function exactly one time.")
-    (license license:isc)))
+    (license license:isc)
+    (properties '((hidden? . #t)))))
 
 (define-public node-safe-buffer-5.2.1
   (package
@@ -348,7 +358,8 @@
     (home-page "https://github.com/feross/safe-buffer")
     (synopsis "Safer Node.js Buffer API")
     (description "Safer Node.js Buffer API.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-source-map-0.6.1
   (package
@@ -383,7 +394,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz")
+        (string-append "https://registry.npmjs.org/source-map-support/-/"
+                       "source-map-support-0.5.21.tgz"))
        (sha256
         (base32 "0dpnahsipxckan03b5w5qrmlibkz8amh7k6gj77zs9387vph96sx"))))
     (build-system node-build-system)
@@ -402,7 +414,8 @@
     (home-page "https://github.com/evanw/node-source-map-support#readme")
     (synopsis "Fix stack traces for files with source maps")
     (description "Fix stack traces for files with source maps.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-string-decoder-1.3.0
   (package
@@ -411,8 +424,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz")
+       (uri "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz")
        (sha256
         (base32 "1bdkjw2kn1h4lrmqqfdwajsg9yivn92swwc3aciy8i83jh06j0vx"))))
     (build-system node-build-system)
@@ -431,7 +443,8 @@
     (home-page "https://github.com/nodejs/string_decoder")
     (synopsis "String decoder module from Node core")
     (description "String decoder module from Node core.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-util-deprecate-1.0.2
   (package
@@ -440,8 +453,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz")
+       (uri "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz")
        (sha256
         (base32 "1rd3qbgdrwkmcrf7vqx61sh7icma7jvxcmklqj032f8v7jcdx8br"))))
     (build-system node-build-system)
@@ -454,7 +466,8 @@
     (home-page "https://github.com/TooTallNate/util-deprecate")
     (synopsis "Browser support for util.deprecate")
     (description "Node.js util.deprecate function with browser support.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-wrappy-1.0.2
   (package
@@ -479,7 +492,8 @@
     (home-page "https://github.com/npm/wrappy")
     (synopsis "Callback wrapping utility")
     (description "Callback wrapping utility.")
-    (license license:isc)))
+    (license license:isc)
+    (properties '((hidden? . #t)))))
 
 (define-public node-ajv-8.20.0
   (package
@@ -545,7 +559,7 @@
                   node-fast-deep-equal))
     (home-page "https://ajv.js.org")
     (synopsis "Another JSON Schema Validator")
-    (description "Another JSON Schema Validator")
+    (description "Another JSON Schema Validator.")
     (license license:expat)))
 
 (define-public node-ajv-formats-3.0.1
@@ -585,7 +599,7 @@
     (inputs (list node-ajv-8.20.0 node-ajv-8.20.0))
     (home-page "https://github.com/ajv-validator/ajv-formats#readme")
     (synopsis "Format validation for Ajv v7+")
-    (description "Format validation for Ajv v7+")
+    (description "Format validation for Ajv v7+.")
     (license license:expat)))
 
 (define-public node-anthropic-ai-sdk-0.91.1
@@ -611,7 +625,7 @@
     (inputs (list node-json-schema-to-ts-3.1.1 node-zod-4.4.3))
     (home-page "https://www.npmjs.com/package/node-anthropic-ai-sdk")
     (synopsis "The official TypeScript library for the Anthropic API")
-    (description "The official TypeScript library for the Anthropic API")
+    (description "The official TypeScript library for the Anthropic API.")
     (license license:expat)))
 
 (define-public node-asn1-js-5.4.1
@@ -638,7 +652,7 @@
                   node-inherits-2.0.4 node-bn-js-4.12.3))
     (home-page "https://github.com/indutny/asn1.js")
     (synopsis "ASN.1 encoder and decoder")
-    (description "ASN.1 encoder and decoder")
+    (description "ASN.1 encoder and decoder.")
     (license license:expat)))
 
 (define-public node-aws-crypto-crc32-5.2.0
@@ -661,11 +675,14 @@
     (inputs (list node-aws-crypto-util-5.2.0 node-aws-sdk-types-3.973.9
                   node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/packages/crc32")
+     (string-append "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/"
+                    "packages/crc32"))
     (synopsis
-     "Pure JS implementation of CRC32 https://en.wikipedia.org/wiki/Cyclic_redundancy_check")
+     (string-append "Pure JS implementation of CRC32 "
+                    "https://en.wikipedia.org/wiki/Cyclic_redundancy_check"))
     (description
-     "Pure JS implementation of CRC32 https://en.wikipedia.org/wiki/Cyclic_redundancy_check")
+     "Pure JS implementation of CRC32
+@url{https://en.wikipedia.org/wiki/Cyclic_redundancy_check}.")
     (license license:asl2.0)))
 
 (define-public node-aws-crypto-sha256-browser-5.2.0
@@ -676,7 +693,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-crypto/sha256-browser/-/sha256-browser-5.2.0.tgz")
+        (string-append "https://registry.npmjs.org/@aws-crypto/sha256-browser/-/"
+                       "sha256-browser-5.2.0.tgz"))
        (sha256
         (base32 "13f23v4d91h48a6j6j9517vzywa6rp9y3hdsb7ns9z04g2y38900"))))
     (build-system node-build-system)
@@ -694,11 +712,17 @@
                   node-aws-sdk-types-3.973.9
                   node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/packages/sha256-browser")
+     (string-append "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/"
+                    "packages/sha256-browser"))
     (synopsis
-     "SHA256 wrapper for browsers that prefers `window.crypto.subtle` but will fall back to a pure JS implementation in @aws-crypto/sha256-js to provide a consistent interface for SHA256.")
+     (string-append "SHA256 wrapper for browsers that prefers `window.crypto.subtle` but "
+                    "will fall back to a pure JS implementation in "
+                    "@aws-crypto/sha256-js to provide a consistent interface for "
+                    "SHA256."))
     (description
-     "SHA256 wrapper for browsers that prefers `window.crypto.subtle` but will fall back to a pure JS implementation in @aws-crypto/sha256-js to provide a consistent interface for SHA256.")
+     "SHA256 wrapper for browsers that prefers @code{window.crypto.subtle} but will fall
+back to a pure JS implementation in @@aws-crypto/sha256-js to provide a
+consistent interface for SHA256.")
     (license license:asl2.0)))
 
 (define-public node-aws-crypto-sha256-js-5.2.0
@@ -708,8 +732,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@aws-crypto/sha256-js/-/sha256-js-5.2.0.tgz")
+       (uri "https://registry.npmjs.org/@aws-crypto/sha256-js/-/sha256-js-5.2.0.tgz")
        (sha256
         (base32 "0sm9wi14sj7qsscgdwpfkss1slc5s8r4by7glvi5kqdi9y5n6l2p"))))
     (build-system node-build-system)
@@ -722,7 +745,8 @@
     (inputs (list node-aws-crypto-util-5.2.0 node-aws-sdk-types-3.973.9
                   node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/packages/sha256-js")
+     (string-append "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/"
+                    "packages/sha256-js"))
     (synopsis "A pure JS implementation SHA256.")
     (description "A pure JS implementation SHA256.")
     (license license:asl2.0)))
@@ -735,7 +759,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-crypto/supports-web-crypto/-/supports-web-crypto-5.2.0.tgz")
+        (string-append "https://registry.npmjs.org/@aws-crypto/supports-web-crypto/-/"
+                       "supports-web-crypto-5.2.0.tgz"))
        (sha256
         (base32 "1f3x1j89zi8hdnf8sdyidslklcf8kvgvl3clixj50rb10z6r216l"))))
     (build-system node-build-system)
@@ -747,11 +772,14 @@
           (delete 'build))))
     (inputs (list node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/packages/supports-web-crypto")
+     (string-append "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/"
+                    "packages/supports-web-crypto"))
     (synopsis
-     "Provides functions for detecting if the host environment supports the WebCrypto API")
+     (string-append "Provides functions for detecting if the host environment supports "
+                    "the WebCrypto API"))
     (description
-     "Provides functions for detecting if the host environment supports the WebCrypto API")
+     "Provides functions for detecting if the host environment supports the WebCrypto
+API.")
     (license license:asl2.0)))
 
 (define-public node-aws-crypto-util-5.2.0
@@ -774,9 +802,10 @@
     (inputs (list node-smithy-util-utf8-2.3.0 node-aws-sdk-types-3.973.9
                   node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/packages/util")
+     (string-append "https://github.com/aws/aws-sdk-js-crypto-helpers/tree/master/"
+                    "packages/util"))
     (synopsis "Helper functions")
-    (description "Helper functions")
+    (description "Helper functions.")
     (license license:asl2.0)))
 
 (define-public node-aws-lambda-invoke-store-0.2.4
@@ -787,7 +816,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws/lambda-invoke-store/-/lambda-invoke-store-0.2.4.tgz")
+        (string-append "https://registry.npmjs.org/@aws/lambda-invoke-store/-/"
+                       "lambda-invoke-store-0.2.4.tgz"))
        (sha256
         (base32 "0n9ivba53975rf6fl5j7jafnv5nzsmf7srpsd2n751vl7bvsxg7n"))))
     (build-system node-build-system)
@@ -812,7 +842,7 @@
     (synopsis
      "Invoke scoped data storage for AWS Lambda Node.js Runtime Environment")
     (description
-     "Invoke scoped data storage for AWS Lambda Node.js Runtime Environment")
+     "Invoke scoped data storage for AWS Lambda Node.js Runtime Environment.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-client-bedrock-runtime-3.1048.0
@@ -823,7 +853,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/client-bedrock-runtime/-/client-bedrock-runtime-3.1048.0.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/client-bedrock-runtime/-/"
+                       "client-bedrock-runtime-3.1048.0.tgz"))
        (sha256
         (base32 "0ayqqflicslxm612s8bcc5gg23a5nxlkfz7n8h6g161k9lbvhkkj"))))
     (build-system node-build-system)
@@ -857,11 +888,14 @@
                   node-smithy-core-3.24.4
                   node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/clients/client-bedrock-runtime")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/clients/"
+                    "client-bedrock-runtime"))
     (synopsis
-     "AWS SDK for JavaScript Bedrock Runtime Client for Node.js, Browser and React Native")
+     (string-append "AWS SDK for JavaScript Bedrock Runtime Client for Node.js, Browser "
+                    "and React Native"))
     (description
-     "AWS SDK for JavaScript Bedrock Runtime Client for Node.js, Browser and React Native")
+     "AWS SDK for JavaScript Bedrock Runtime Client for Node.js, Browser and React
+Native.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-core-3.974.13
@@ -895,8 +929,7 @@
                   node-aws-lambda-invoke-store-0.2.4
                   node-aws-sdk-xml-builder-3.972.25
                   node-aws-sdk-types-3.973.9))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core")
     (synopsis "Core functions & classes shared by multiple AWS SDK clients.")
     (description
      "Core functions & classes shared by multiple AWS SDK clients.")
@@ -910,7 +943,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-env/-/credential-provider-env-3.972.39.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/credential-provider-env/"
+                       "-/credential-provider-env-3.972.39.tgz"))
        (sha256
         (base32 "141cslj7hyv9m8wvnqxh2g594fk49n4zmlylx6cqxj2yams2z5i1"))))
     (build-system node-build-system)
@@ -930,11 +964,12 @@
                   node-smithy-core-3.24.4 node-aws-sdk-types-3.973.9
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-env")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-env"))
     (synopsis
      "AWS credential provider that sources credentials from known environment variables")
     (description
-     "AWS credential provider that sources credentials from known environment variables")
+     "AWS credential provider that sources credentials from known environment variables.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-http-3.972.41
@@ -945,7 +980,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.41.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/credential-provider-http/"
+                       "-/credential-provider-http-3.972.41.tgz"))
        (sha256
         (base32 "0hh1bggjw7m05wnvx5z504p1f5rgpji6gaq435iph14z1w8bhqdw"))))
     (build-system node-build-system)
@@ -969,9 +1005,10 @@
                   node-aws-sdk-types-3.973.9
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-http")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-http"))
     (synopsis "AWS credential provider for containers and HTTP sources")
-    (description "AWS credential provider for containers and HTTP sources")
+    (description "AWS credential provider for containers and HTTP sources.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-ini-3.972.43
@@ -982,7 +1019,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.972.43.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/"
+                       "-/credential-provider-ini-3.972.43.tgz"))
        (sha256
         (base32 "0lyz7anp0p2fla0q3f136m49wq8kfqgpgbpx0r92inrzqggspbnj"))))
     (build-system node-build-system)
@@ -1012,11 +1050,14 @@
                   node-aws-sdk-credential-provider-env-3.972.39
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-ini")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-ini"))
     (synopsis
-     "AWS credential provider that sources credentials from ~/.aws/credentials and ~/.aws/config")
+     (string-append "AWS credential provider that sources credentials from "
+                    "~/.aws/credentials and ~/.aws/config"))
     (description
-     "AWS credential provider that sources credentials from ~/.aws/credentials and ~/.aws/config")
+     "AWS credential provider that sources credentials from ~/.aws/credentials and
+~/.aws/config.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-login-3.972.43
@@ -1027,7 +1068,9 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-login/-/credential-provider-login-3.972.43.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/"
+                       "credential-provider-login/-/"
+                       "credential-provider-login-3.972.43.tgz"))
        (sha256
         (base32 "1kk7njgr4bbvr7k88f023j85vnal4q62qx7dsqvxhf1r9igizhba"))))
     (build-system node-build-system)
@@ -1050,11 +1093,12 @@
                   node-aws-sdk-nested-clients-3.997.11
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-login")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-login"))
     (synopsis
      "AWS credential provider that sources credentials from aws login cached tokens")
     (description
-     "AWS credential provider that sources credentials from aws login cached tokens")
+     "AWS credential provider that sources credentials from aws login cached tokens.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-node-3.972.44
@@ -1065,7 +1109,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.44.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/credential-provider-node/"
+                       "-/credential-provider-node-3.972.44.tgz"))
        (sha256
         (base32 "11biws67hx02ii4rrqpla2z0lns20w3qphvjzh9zxhjjka8q58gd"))))
     (build-system node-build-system)
@@ -1093,11 +1138,12 @@
                   node-aws-sdk-credential-provider-http-3.972.41
                   node-aws-sdk-credential-provider-env-3.972.39))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-node")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-node"))
     (synopsis
      "AWS credential provider that sources credentials from a Node.JS environment. ")
     (description
-     "AWS credential provider that sources credentials from a Node.JS environment. ")
+     "AWS credential provider that sources credentials from a Node.JS environment.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-process-3.972.39
@@ -1108,7 +1154,9 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-process/-/credential-provider-process-3.972.39.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/"
+                       "credential-provider-process/-/"
+                       "credential-provider-process-3.972.39.tgz"))
        (sha256
         (base32 "1i2qrmx1vkgmgmajwcbvvi9vhyd3z0xw45np3mv5qa78h5q3r7i4"))))
     (build-system node-build-system)
@@ -1128,11 +1176,14 @@
                   node-smithy-core-3.24.4 node-aws-sdk-types-3.973.9
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-process")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-process"))
     (synopsis
-     "AWS credential provider that sources credential_process from ~/.aws/credentials and ~/.aws/config")
+     (string-append "AWS credential provider that sources credential_process from "
+                    "~/.aws/credentials and ~/.aws/config"))
     (description
-     "AWS credential provider that sources credential_process from ~/.aws/credentials and ~/.aws/config")
+     "AWS credential provider that sources credential_process from ~/.aws/credentials
+and ~/.aws/config.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-sso-3.972.43
@@ -1143,7 +1194,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-sso/-/credential-provider-sso-3.972.43.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/credential-provider-sso/"
+                       "-/credential-provider-sso-3.972.43.tgz"))
        (sha256
         (base32 "0wy6mwp2skz73c6c0kpgwgnijdbcvf7sdpk1pz7jg6q2z6q1m1g9"))))
     (build-system node-build-system)
@@ -1167,11 +1219,14 @@
                   node-aws-sdk-nested-clients-3.997.11
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-sso")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-sso"))
     (synopsis
-     "AWS credential provider that exchanges a resolved SSO login token file for temporary AWS credentials")
+     (string-append "AWS credential provider that exchanges a resolved SSO login token "
+                    "file for temporary AWS credentials"))
     (description
-     "AWS credential provider that exchanges a resolved SSO login token file for temporary AWS credentials")
+     "AWS credential provider that exchanges a resolved SSO login token file for
+temporary AWS credentials.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-credential-provider-web-identity-3.972.43
@@ -1182,7 +1237,9 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/credential-provider-web-identity/-/credential-provider-web-identity-3.972.43.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/"
+                       "credential-provider-web-identity/-/"
+                       "credential-provider-web-identity-3.972.43.tgz"))
        (sha256
         (base32 "09yjwzf1ggpkrnilhzc6gvsgm7b0p2wj3i7nki02a5k2xia58zi5"))))
     (build-system node-build-system)
@@ -1205,11 +1262,12 @@
                   node-aws-sdk-nested-clients-3.997.11
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-web-identity")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-web-identity"))
     (synopsis
      "AWS credential provider that calls STS assumeRole for temporary AWS credentials")
     (description
-     "AWS credential provider that calls STS assumeRole for temporary AWS credentials")
+     "AWS credential provider that calls STS assumeRole for temporary AWS credentials.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-eventstream-handler-node-3.972.17
@@ -1220,7 +1278,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/eventstream-handler-node/-/eventstream-handler-node-3.972.17.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/eventstream-handler-node/"
+                       "-/eventstream-handler-node-3.972.17.tgz"))
        (sha256
         (base32 "1jjzxpjcm5ydryg93drafz2r0km8hc3cv0afai2gi62fb1i58xva"))))
     (build-system node-build-system)
@@ -1239,11 +1298,12 @@
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-smithy-core-3.24.4 node-aws-sdk-types-3.973.9))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/eventstream-handler-node")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/eventstream-handler-node"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/eventstream-handler-node/latest.svg)](https://www.npmjs.com/package/@aws-sdk/eventstream-handler-node) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/eventstream-handler-node.svg)](https://ww")
+     "Event stream handler of the AWS SDK for JavaScript v3")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/eventstream-handler-node/latest.svg)](https://www.npmjs.com/package/@aws-sdk/eventstream-handler-node) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/eventstream-handler-node.svg)](https://ww")
+     "Event stream handler for Node.js in the AWS SDK for JavaScript v3.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-middleware-eventstream-3.972.13
@@ -1254,7 +1314,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/middleware-eventstream/-/middleware-eventstream-3.972.13.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/middleware-eventstream/-/"
+                       "middleware-eventstream-3.972.13.tgz"))
        (sha256
         (base32 "19g1fzg910gh1a727vnzbj5igr3lw66a85dsxcnc802flnnr67s3"))))
     (build-system node-build-system)
@@ -1273,11 +1334,12 @@
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-smithy-core-3.24.4 node-aws-sdk-types-3.973.9))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/middleware-eventstream")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/middleware-eventstream"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/middleware-eventstream/latest.svg)](https://www.npmjs.com/package/@aws-sdk/middleware-eventstream) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/middleware-eventstream.svg)](https://www.npmj")
+     "Event stream middleware of the AWS SDK for JavaScript v3")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/middleware-eventstream/latest.svg)](https://www.npmjs.com/package/@aws-sdk/middleware-eventstream) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/middleware-eventstream.svg)](https://www.npmj")
+     "Middleware for event stream requests in the AWS SDK for JavaScript v3.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-middleware-websocket-3.972.21
@@ -1288,7 +1350,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/middleware-websocket/-/middleware-websocket-3.972.21.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/middleware-websocket/-/"
+                       "middleware-websocket-3.972.21.tgz"))
        (sha256
         (base32 "1mp0qx8vkp6rywr4vjkqmjp0z49q7r4y5v2pbszw1sfdqgjk5r9x"))))
     (build-system node-build-system)
@@ -1315,11 +1378,12 @@
                   node-aws-sdk-types-3.973.9
                   node-aws-sdk-core-3.974.13))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/middleware-websocket")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/middleware-websocket"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/middleware-websocket/latest.svg)](https://www.npmjs.com/package/@aws-sdk/middleware-websocket) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/middleware-websocket.svg)](https://www.npmjs.com/")
+     "WebSocket middleware of the AWS SDK for JavaScript v3")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/middleware-websocket/latest.svg)](https://www.npmjs.com/package/@aws-sdk/middleware-websocket) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/middleware-websocket.svg)](https://www.npmjs.com/")
+     "WebSocket middleware in the AWS SDK for JavaScript v3.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-nested-clients-3.997.11
@@ -1330,7 +1394,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/nested-clients/-/nested-clients-3.997.11.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/nested-clients/-/"
+                       "nested-clients-3.997.11.tgz"))
        (sha256
         (base32 "07l20gyd232n2kwl7l1n4jj49spk7yx0ac9q4b3p8ijk24j15gx0"))))
     (build-system node-build-system)
@@ -1355,8 +1420,7 @@
                   node-aws-sdk-core-3.974.13
                   node-aws-crypto-sha256-js-5.2.0
                   node-aws-crypto-sha256-browser-5.2.0))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients")
     (synopsis "Nested clients for AWS SDK packages.")
     (description "Nested clients for AWS SDK packages.")
     (license license:asl2.0)))
@@ -1369,7 +1433,9 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.28.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/"
+                       "signature-v4-multi-region/-/"
+                       "signature-v4-multi-region-3.996.28.tgz"))
        (sha256
         (base32 "0xmbxqh75shb7iz7knwadp54a08apxn42mr5nxr422l5cz99lddn"))))
     (build-system node-build-system)
@@ -1389,11 +1455,12 @@
                   node-smithy-signature-v4-5.4.4 node-smithy-core-3.24.4
                   node-aws-sdk-types-3.973.9))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/signature-v4-multi-region")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/"
+                    "signature-v4-multi-region"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/signature-v4-multi-region/latest.svg)](https://www.npmjs.com/package/@aws-sdk/signature-v4-multi-region) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/signature-v4-multi-region.svg)](https:/")
+     "Multi-region request signer of the AWS SDK for JavaScript v3")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/signature-v4-multi-region/latest.svg)](https://www.npmjs.com/package/@aws-sdk/signature-v4-multi-region) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/signature-v4-multi-region.svg)](https:/")
+     "Multi-region Signature Version 4 request signer for the AWS SDK for JavaScript v3.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-token-providers-3.1048.0
@@ -1404,7 +1471,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1048.0.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/token-providers/-/"
+                       "token-providers-3.1048.0.tgz"))
        (sha256
         (base32 "1bsk3lx3iry076imksh7n2s1cfminlvx1vfqw5qgw0z6fz1rbvlw"))))
     (build-system node-build-system)
@@ -1426,10 +1494,9 @@
                   node-aws-sdk-core-3.974.13
                   node-smithy-core-3.24.4
                   node-tslib-2.8.1))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers")
     (synopsis "A collection of token providers")
-    (description "A collection of token providers")
+    (description "A collection of token providers.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-token-providers-3.1052.0
@@ -1440,7 +1507,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1052.0.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/token-providers/-/"
+                       "token-providers-3.1052.0.tgz"))
        (sha256
         (base32 "1158y51yiscbp2x80y0h6vygdsk1ak4iy6wg4xgryzgr63kd3w6r"))))
     (build-system node-build-system)
@@ -1462,10 +1530,9 @@
                   node-aws-sdk-core-3.974.13
                   node-smithy-core-3.24.4
                   node-tslib-2.8.1))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers")
     (synopsis "A collection of token providers")
-    (description "A collection of token providers")
+    (description "A collection of token providers.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-types-3.973.9
@@ -1492,10 +1559,9 @@
                                                   "downlevel-dts" "premove"
                                                   "typescript"))))))))
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/types")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/types")
     (synopsis "Types for the AWS SDK")
-    (description "Types for the AWS SDK")
+    (description "Types for the AWS SDK.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-util-locate-window-3.965.5
@@ -1506,7 +1572,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@aws-sdk/util-locate-window/-/util-locate-window-3.965.5.tgz")
+        (string-append "https://registry.npmjs.org/@aws-sdk/util-locate-window/-/"
+                       "util-locate-window-3.965.5.tgz"))
        (sha256
         (base32 "07kk7mvc8mjqzvpp5w4fm1dvcarkqigx2k0wmqaizkj7qyy1v1nd"))))
     (build-system node-build-system)
@@ -1524,11 +1591,12 @@
                                                   "typescript"))))))))
     (inputs (list node-tslib-2.8.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/util-locate-window")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/util-locate-window"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/util-locate-window/latest.svg)](https://www.npmjs.com/package/@aws-sdk/util-locate-window) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/util-locate-window.svg)](https://www.npmjs.com/packag")
+     "Locate the global window object, for the AWS SDK for JavaScript v3")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@aws-sdk/util-locate-window/latest.svg)](https://www.npmjs.com/package/@aws-sdk/util-locate-window) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/util-locate-window.svg)](https://www.npmjs.com/packag")
+     "Locate the global @code{window} object in the AWS SDK for JavaScript v3.")
     (license license:asl2.0)))
 
 (define-public node-aws-sdk-xml-builder-3.972.25
@@ -1538,8 +1606,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@aws-sdk/xml-builder/-/xml-builder-3.972.25.tgz")
+       (uri "https://registry.npmjs.org/@aws-sdk/xml-builder/-/xml-builder-3.972.25.tgz")
        (sha256
         (base32 "0b6ngh9vz8pn3hshsrg7kwn7nqdnms6yhxbm3gi9rnwg4yps1ny2"))))
     (build-system node-build-system)
@@ -1558,9 +1625,10 @@
     (inputs (list node-tslib-2.8.1 node-fast-xml-parser-5.7.3
                   node-smithy-types-4.14.2 node-nodable-entities-2.1.0))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/xml-builder")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/xml-builder"))
     (synopsis "XML utilities for the AWS SDK")
-    (description "XML utilities for the AWS SDK")
+    (description "XML utilities for the AWS SDK.")
     (license license:asl2.0)))
 
 (define-public node-babel-runtime-7.29.2
@@ -1582,7 +1650,7 @@
           (delete 'build))))
     (home-page "https://babel.dev/docs/en/next/babel-runtime")
     (synopsis "babel's modular runtime helpers")
-    (description "babel's modular runtime helpers")
+    (description "Babel's modular runtime helpers.")
     (license license:expat)))
 
 (define-public node-balanced-match-4.0.4
@@ -1592,8 +1660,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz")
+       (uri "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz")
        (sha256
         (base32 "05pva90symmxg31miw4msmd9g0q1aspf7764pcqybvi5j66m09ch"))))
     (build-system node-build-system)
@@ -1621,7 +1688,7 @@
                                                   "typedoc"))))))))
     (home-page "https://github.com/juliangruber/balanced-match#readme")
     (synopsis "Match balanced character pairs, like \"{\" and \"}\"")
-    (description "Match balanced character pairs, like \"{\" and \"}\"")
+    (description "Match balanced character pairs, like \"@{\" and \"@}\".")
     (license license:expat)))
 
 (define-public node-base64-js-1.5.1
@@ -1648,7 +1715,7 @@
                                                   "tape"))))))))
     (home-page "https://github.com/beatgammit/base64-js")
     (synopsis "Base64 encoding/decoding in pure JS")
-    (description "Base64 encoding/decoding in pure JS")
+    (description "Base64 encoding/decoding in pure JS.")
     (license license:expat)))
 
 (define-public node-bignumber-js-9.3.1
@@ -1672,7 +1739,7 @@
     (synopsis
      "A library for arbitrary-precision decimal and non-decimal arithmetic")
     (description
-     "A library for arbitrary-precision decimal and non-decimal arithmetic")
+     "A library for arbitrary-precision decimal and non-decimal arithmetic.")
     (license license:expat)))
 
 (define-public node-bl-4.1.0
@@ -1699,9 +1766,11 @@
                   node-buffer-5.7.1))
     (home-page "https://github.com/rvagg/bl")
     (synopsis
-     "Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!")
+     (string-append "Buffer List: collect buffers and access with a standard readable "
+                    "Buffer interface, streamable too!"))
     (description
-     "Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!")
+     "Buffer List: collect buffers and access with a standard readable Buffer interface,
+streamable too!.")
     (license license:expat)))
 
 (define-public node-bn-js-4.12.3
@@ -1727,7 +1796,7 @@
                                                   "semistandard"))))))))
     (home-page "https://github.com/indutny/bn.js")
     (synopsis "Big number implementation in pure javascript")
-    (description "Big number implementation in pure javascript")
+    (description "Big number implementation in pure javascript.")
     (license license:expat)))
 
 (define-public node-body-parser-2.2.2
@@ -1769,7 +1838,7 @@
                   node-qs-6.14.1))
     (home-page "https://github.com/expressjs/body-parser#readme")
     (synopsis "Node.js body parsing middleware")
-    (description "Node.js body parsing middleware")
+    (description "Node.js body parsing middleware.")
     (license license:expat)))
 
 (define-public node-boolbase-1.0.0
@@ -1792,7 +1861,7 @@
     (home-page "https://github.com/fb55/boolbase")
     (synopsis "two functions: One that returns true, one that returns false")
     (description
-     "two functions: One that returns true, one that returns false")
+     "Two functions: One that returns true, one that returns false.")
     (license license:isc)))
 
 (define-public node-borewit-text-codec-0.2.2
@@ -1802,8 +1871,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.2.tgz")
+       (uri "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.2.tgz")
        (sha256
         (base32 "186bb9sxzldy569cp3cdfddils3n2hh7prmksl95m06x79v8f7cr"))))
     (build-system node-build-system)
@@ -1824,7 +1892,7 @@
                                                   "typescript"))))))))
     (home-page "https://github.com/Borewit/text-codec#readme")
     (synopsis "Text Decoder")
-    (description "Text Decoder")
+    (description "Text Decoder.")
     (license license:expat)))
 
 (define-public node-bottleneck-2.19.5
@@ -1865,7 +1933,7 @@
                                                   "typescript"))))))))
     (home-page "https://github.com/SGrondin/bottleneck#readme")
     (synopsis "Distributed task scheduler and rate limiter")
-    (description "Distributed task scheduler and rate limiter")
+    (description "Distributed task scheduler and rate limiter.")
     (license license:expat)))
 
 (define-public node-bowser-2.14.1
@@ -1914,7 +1982,7 @@
                                                   "yamljs"))))))))
     (home-page "https://github.com/bowser-js/bowser")
     (synopsis "Lightweight browser detector")
-    (description "Lightweight browser detector")
+    (description "Lightweight browser detector.")
     (license license:expat)))
 
 (define-public node-brace-expansion-5.0.6
@@ -1924,8 +1992,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.6.tgz")
+       (uri "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.6.tgz")
        (sha256
         (base32 "000692q8z98k7l1xj8na27bm1pv9gvvsjpwi5crss9kcbgswg9gw"))))
     (build-system node-build-system)
@@ -1954,7 +2021,7 @@
     (inputs (list node-balanced-match-4.0.4))
     (home-page "https://github.com/juliangruber/brace-expansion#readme")
     (synopsis "Brace expansion as known from sh/bash")
-    (description "Brace expansion as known from sh/bash")
+    (description "Brace expansion as known from sh/bash.")
     (license license:expat)))
 
 (define-public node-buffer-5.7.1
@@ -1990,7 +2057,7 @@
     (inputs (list node-ieee754-1.2.1 node-base64-js-1.5.1))
     (home-page "https://github.com/feross/buffer")
     (synopsis "Node.js Buffer API, for the browser")
-    (description "Node.js Buffer API, for the browser")
+    (description "Node.js Buffer API, for the browser.")
     (license license:expat)))
 
 (define-public node-buffer-equal-constant-time-1.0.1
@@ -2001,7 +2068,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/buffer-equal-constant-time/-/buffer-equal-constant-time-1.0.1.tgz")
+        (string-append "https://registry.npmjs.org/buffer-equal-constant-time/-/"
+                       "buffer-equal-constant-time-1.0.1.tgz"))
        (sha256
         (base32 "0np7kzq65a7yvs7ch5vrhm6i9ayv7v3lqspdaiw3w422wdcm2icg"))))
     (build-system node-build-system)
@@ -2016,7 +2084,7 @@
               (modify-json (delete-dependencies '("mocha"))))))))
     (home-page "https://www.npmjs.com/package/node-buffer-equal-constant-time")
     (synopsis "Constant-time comparison of Buffers")
-    (description "Constant-time comparison of Buffers")
+    (description "Constant-time comparison of Buffers.")
     (license license:bsd-3)))
 
 (define-public node-bufferutil-4.1.0
@@ -2043,7 +2111,7 @@
     (inputs (list node-node-gyp-build))
     (home-page "https://github.com/websockets/bufferutil")
     (synopsis "WebSocket buffer utils")
-    (description "WebSocket buffer utils")
+    (description "WebSocket buffer utils.")
     (license license:expat)))
 
 (define-public node-camelcase-5.3.1
@@ -2068,9 +2136,11 @@
               (modify-json (delete-dependencies '("xo" "ava" "tsd"))))))))
     (home-page "https://github.com/sindresorhus/camelcase#readme")
     (synopsis
-     "Convert a dash/dot/underscore/space separated string to camelCase or PascalCase: `foo-bar` â `fooBar`")
+     (string-append "Convert a dash/dot/underscore/space separated string to camelCase "
+                    "or PascalCase: `foo-bar` to `fooBar`"))
     (description
-     "Convert a dash/dot/underscore/space separated string to camelCase or PascalCase: `foo-bar` â `fooBar`")
+     "Convert a dash/dot/underscore/space separated string to camelCase or PascalCase:
+@code{foo-bar} to @code{fooBar}.")
     (license license:expat)))
 
 (define-public node-canvas-3.2.3
@@ -2122,7 +2192,7 @@
                   pango))
     (home-page "https://github.com/Automattic/node-canvas")
     (synopsis "Canvas graphics API backed by Cairo")
-    (description "Canvas graphics API backed by Cairo")
+    (description "Canvas graphics API backed by Cairo.")
     (license license:expat)))
 
 (define-public node-cfworker-json-schema-4.1.1
@@ -2132,8 +2202,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@cfworker/json-schema/-/json-schema-4.1.1.tgz")
+       (uri "https://registry.npmjs.org/@cfworker/json-schema/-/json-schema-4.1.1.tgz")
        (sha256
         (base32 "00q2c41ji1v1jar17yvd5hz8h9kpbvxnx2m73xkz01858mmhga7k"))))
     (build-system node-build-system)
@@ -2153,11 +2222,14 @@
                                                   "typescript"
                                                   "wrangler"))))))))
     (home-page
-     "https://github.com/cfworker/cfworker/tree/master/packages/json-schema/README.md")
+     (string-append "https://github.com/cfworker/cfworker/tree/master/packages/"
+                    "json-schema/README.md"))
     (synopsis
-     "A JSON schema validator that will run on Cloudflare workers. Supports drafts 4, 7, 2019-09, and 2020-12.")
+     (string-append "A JSON schema validator that will run on Cloudflare workers. "
+                    "Supports drafts 4, 7, 2019-09, and 2020-12."))
     (description
-     "A JSON schema validator that will run on Cloudflare workers. Supports drafts 4, 7, 2019-09, and 2020-12.")
+     "A JSON schema validator that will run on Cloudflare workers.  Supports drafts 4,
+7, 2019-09, and 2020-12.")
     (license license:expat)))
 
 (define-public node-chalk-5.6.2
@@ -2190,7 +2262,7 @@
                                                   "color-convert"))))))))
     (home-page "https://github.com/chalk/chalk#readme")
     (synopsis "Terminal string styling done right")
-    (description "Terminal string styling done right")
+    (description "Terminal string styling done right.")
     (license license:expat)))
 
 (define-public node-chokidar-5.0.0
@@ -2218,7 +2290,7 @@
     (inputs (list node-readdirp-5.0.0))
     (home-page "https://github.com/paulmillr/chokidar")
     (synopsis "Minimal and efficient cross-platform file watching library")
-    (description "Minimal and efficient cross-platform file watching library")
+    (description "Minimal and efficient cross-platform file watching library.")
     (license license:expat)))
 
 (define-public node-chownr-1.1.4
@@ -2243,7 +2315,7 @@
               (modify-json (delete-dependencies '("mkdirp" "rimraf" "tap"))))))))
     (home-page "https://github.com/isaacs/chownr#readme")
     (synopsis "like `chown -R`")
-    (description "like `chown -R`")
+    (description "Like @code{chown -R}.")
     (license license:isc)))
 
 (define-public node-chownr-3.0.0
@@ -2280,7 +2352,7 @@
                                                   "typedoc"))))))))
     (home-page "https://github.com/isaacs/chownr#readme")
     (synopsis "like `chown -R`")
-    (description "like `chown -R`")
+    (description "Like @code{chown -R}.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-clack-core-1.3.1
@@ -2304,12 +2376,13 @@
             (lambda _
               (modify-json (delete-dependencies '("vitest"))))))))
     (inputs (list node-sisteransi-1.0.5 node-fast-wrap-ansi-0.2.2))
-    (home-page
-     "https://github.com/bombshell-dev/clack/tree/main/packages/core#readme")
+    (home-page "https://github.com/bombshell-dev/clack/tree/main/packages/core#readme")
     (synopsis
-     "Clack contains low-level primitives for implementing your own command-line applications.")
+     (string-append "Clack contains low-level primitives for implementing your own "
+                    "command-line applications."))
     (description
-     "Clack contains low-level primitives for implementing your own command-line applications.")
+     "Clack contains low-level primitives for implementing your own command-line
+applications.")
     (license license:expat)))
 
 (define-public node-clack-prompts-1.4.0
@@ -2336,12 +2409,13 @@
                                                   "vitest-ansi-serializer"))))))))
     (inputs (list node-clack-core-1.3.1 node-sisteransi-1.0.5
                   node-fast-wrap-ansi-0.2.2 node-fast-string-width-3.0.2))
-    (home-page
-     "https://github.com/bombshell-dev/clack/tree/main/packages/prompts#readme")
+    (home-page "https://github.com/bombshell-dev/clack/tree/main/packages/prompts#readme")
     (synopsis
-     "Effortlessly build beautiful command-line apps ðª [Try the demo](https://stackblitz.com/edit/clack-prompts?file=index.js)")
+     (string-append "Effortlessly build beautiful command-line apps [Try the "
+                    "demo](https://stackblitz.com/edit/clack-prompts?file=index.js)"))
     (description
-     "Effortlessly build beautiful command-line apps ðª [Try the demo](https://stackblitz.com/edit/clack-prompts?file=index.js)")
+     "Effortlessly build beautiful command-line apps
+@uref{https://stackblitz.com/edit/clack-prompts?file=index.js,Try the demo}.")
     (license license:expat)))
 
 (define-public node-cliui-6.0.0
@@ -2369,7 +2443,7 @@
                   node-wrap-ansi-6.2.0))
     (home-page "https://github.com/yargs/cliui#readme")
     (synopsis "easily create complex multi-column command-line-interfaces")
-    (description "easily create complex multi-column command-line-interfaces")
+    (description "Easily create complex multi-column command-line-interfaces.")
     (license license:isc)))
 
 (define-public node-cliui-8.0.1
@@ -2398,27 +2472,29 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "gts"
-                                                  "chai"
-                                                  "chalk"
-                                                  "mocha"
-                                                  "eslint"
-                                                  "rimraf"
-                                                  "rollup"
-                                                  "cross-env"
-                                                  "standardx"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "rollup-plugin-ts"
-                                                  "eslint-plugin-node"
-                                                  "eslint-plugin-import"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "gts"
+                  "chai"
+                  "chalk"
+                  "mocha"
+                  "eslint"
+                  "rimraf"
+                  "rollup"
+                  "cross-env"
+                  "standardx"
+                  "typescript"
+                  "@types/node"
+                  "rollup-plugin-ts"
+                  "eslint-plugin-node"
+                  "eslint-plugin-import"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-string-width-4 node-strip-ansi-6
                   node-wrap-ansi-7))
     (home-page "https://github.com/yargs/cliui#readme")
     (synopsis "easily create complex multi-column command-line-interfaces")
-    (description "easily create complex multi-column command-line-interfaces")
+    (description "Easily create complex multi-column command-line-interfaces.")
     (license license:isc)))
 
 (define-public node-commander-14.0.3
@@ -2454,7 +2530,7 @@
                                                   "eslint-config-prettier"))))))))
     (home-page "https://github.com/tj/commander.js#readme")
     (synopsis "the complete solution for node.js command-line programs")
-    (description "the complete solution for node.js command-line programs")
+    (description "The complete solution for node.js command-line programs.")
     (license license:expat)))
 
 (define-public node-content-disposition-1.1.0
@@ -2465,7 +2541,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/content-disposition/-/content-disposition-1.1.0.tgz")
+        (string-append "https://registry.npmjs.org/content-disposition/-/"
+                       "content-disposition-1.1.0.tgz"))
        (sha256
         (base32 "0g09yjp20gl96bzgyq18bzc1vz5a23y244y10rkah8xim0jik2rg"))))
     (build-system node-build-system)
@@ -2486,7 +2563,7 @@
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/content-disposition#readme")
     (synopsis "Create and parse Content-Disposition header")
-    (description "Create and parse Content-Disposition header")
+    (description "Create and parse Content-Disposition header.")
     (license license:expat)))
 
 (define-public node-content-type-2.0.0
@@ -2520,7 +2597,7 @@
                                                   "typescript" "vitest"))))))))
     (home-page "https://github.com/jshttp/content-type#readme")
     (synopsis "Create and parse HTTP Content-Type header")
-    (description "Create and parse HTTP Content-Type header")
+    (description "Create and parse HTTP Content-Type header.")
     (license license:expat)))
 
 (define-public node-core-util-is-1.0.3
@@ -2545,7 +2622,7 @@
               (modify-json (delete-dependencies '("tap"))))))))
     (home-page "https://github.com/isaacs/core-util-is#readme")
     (synopsis "The `util.is*` functions introduced in Node v0.12.")
-    (description "The `util.is*` functions introduced in Node v0.12.")
+    (description "The @code{util.is*} functions introduced in Node v0.12.")
     (license license:expat)))
 
 (define-public node-cors-2.8.6
@@ -2572,7 +2649,7 @@
     (inputs (list node-vary node-object-assign))
     (home-page "https://github.com/expressjs/cors#readme")
     (synopsis "Node.js CORS middleware")
-    (description "Node.js CORS middleware")
+    (description "Node.js CORS middleware.")
     (license license:expat)))
 
 (define-public node-croner-10.0.1
@@ -2594,9 +2671,11 @@
           (delete 'build))))
     (home-page "https://croner.56k.guru")
     (synopsis
-     "Trigger functions and/or evaluate cron expressions in JavaScript. No dependencies. Most features. All environments.")
+     (string-append "Trigger functions and/or evaluate cron expressions in JavaScript. "
+                    "No dependencies. Most features. All environments."))
     (description
-     "Trigger functions and/or evaluate cron expressions in JavaScript. No dependencies. Most features. All environments.")
+     "Trigger functions and/or evaluate cron expressions in JavaScript.  No
+dependencies.  Most features.  All environments.")
     (license license:expat)))
 
 (define-public node-cross-spawn-7.0.6
@@ -2618,24 +2697,26 @@
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "husky"
-                                                  "eslint"
-                                                  "mkdirp"
-                                                  "rimraf"
-                                                  "babel-core"
-                                                  "babel-jest"
-                                                  "lint-staged"
-                                                  "@commitlint/cli"
-                                                  "standard-version"
-                                                  "babel-preset-moxy"
-                                                  "eslint-config-moxy"
-                                                  "@commitlint/config-conventional"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "husky"
+                  "eslint"
+                  "mkdirp"
+                  "rimraf"
+                  "babel-core"
+                  "babel-jest"
+                  "lint-staged"
+                  "@commitlint/cli"
+                  "standard-version"
+                  "babel-preset-moxy"
+                  "eslint-config-moxy"
+                  "@commitlint/config-conventional"))))))))
     (inputs (list node-shebang-command-2.0.0 node-path-key-3.1.1
                   node-which-2.0.2))
     (home-page "https://github.com/moxystudio/node-cross-spawn")
     (synopsis "Cross platform child_process#spawn and child_process#spawnSync")
     (description
-     "Cross platform child_process#spawn and child_process#spawnSync")
+     "Cross platform child_process#spawn and child_process#spawnSync.")
     (license license:expat)))
 
 (define-public node-css-select-5.2.2
@@ -2664,24 +2745,27 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "ts-jest"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "htmlparser2"
-                                                  "@types/boolbase"
-                                                  "cheerio-soupselect"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "ts-jest"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "htmlparser2"
+                  "@types/boolbase"
+                  "cheerio-soupselect"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-domhandler-5.0.3 node-nth-check-2.1.1
                   node-domutils-3.2.2 node-css-what-6.2.2 node-boolbase-1.0.0))
     (home-page "https://github.com/fb55/css-select#readme")
     (synopsis "a CSS selector compiler/engine")
-    (description "a CSS selector compiler/engine")
-    (license license:bsd-2)))
+    (description "A CSS selector compiler/engine.")
+    (license license:bsd-2)
+    (properties '((hidden? . #t)))))
 
 (define-public node-css-what-6.2.2
   (package
@@ -2709,19 +2793,21 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "ts-jest"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "eslint-plugin-node"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "ts-jest"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "eslint-plugin-node"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/fb55/css-what#readme")
     (synopsis "a CSS selector parser")
-    (description "a CSS selector parser")
+    (description "A CSS selector parser.")
     (license license:bsd-2)))
 
 (define-public node-cssom-0.5.0
@@ -2743,7 +2829,7 @@
           (delete 'build))))
     (home-page "https://github.com/NV/CSSOM#readme")
     (synopsis "CSS Object Model implementation and CSS parser")
-    (description "CSS Object Model implementation and CSS parser")
+    (description "CSS Object Model implementation and CSS parser.")
     (license license:expat)))
 
 (define-public node-data-uri-to-buffer-4.0.1
@@ -2754,7 +2840,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-4.0.1.tgz")
+        (string-append "https://registry.npmjs.org/data-uri-to-buffer/-/"
+                       "data-uri-to-buffer-4.0.1.tgz"))
        (sha256
         (base32 "18a22rwk14m78xxhh8kkqkhp9651ghpy3xrgavxjj2sxfwdjnx55"))))
     (build-system node-build-system)
@@ -2771,7 +2858,7 @@
                                                   "@types/node"))))))))
     (home-page "https://github.com/TooTallNate/node-data-uri-to-buffer")
     (synopsis "Generate a Buffer instance from a Data URI string")
-    (description "Generate a Buffer instance from a Data URI string")
+    (description "Generate a Buffer instance from a Data URI string.")
     (license license:expat)))
 
 (define-public node-debug-4.4.3
@@ -2806,7 +2893,7 @@
     (inputs (list node-ms-2.1.3))
     (home-page "https://github.com/debug-js/debug#readme")
     (synopsis "Lightweight debugging utility for Node.js and the browser")
-    (description "Lightweight debugging utility for Node.js and the browser")
+    (description "Lightweight debugging utility for Node.js and the browser.")
     (license license:expat)))
 
 (define-public node-decamelize-1.2.0
@@ -2831,9 +2918,11 @@
               (modify-json (delete-dependencies '("xo" "ava"))))))))
     (home-page "https://github.com/sindresorhus/decamelize#readme")
     (synopsis
-     "Convert a camelized string into a lowercased one with a custom separator: unicornRainbow â unicorn_rainbow")
+     (string-append "Convert a camelized string into a lowercased one with a custom "
+                    "separator: unicornRainbow to unicorn_rainbow"))
     (description
-     "Convert a camelized string into a lowercased one with a custom separator: unicornRainbow â unicorn_rainbow")
+     "Convert a camelized string into a lowercased one with a custom separator:
+unicornRainbow to unicorn_rainbow.")
     (license license:expat)))
 
 (define-public node-decompress-response-6.0.0
@@ -2844,7 +2933,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/decompress-response/-/decompress-response-6.0.0.tgz")
+        (string-append "https://registry.npmjs.org/decompress-response/-/"
+                       "decompress-response-6.0.0.tgz"))
        (sha256
         (base32 "0krv58fihkajrskzakm1i69kklv0ycabrjmlgk2a9kkv0idlqznm"))))
     (build-system node-build-system)
@@ -2861,7 +2951,7 @@
     (inputs (list node-mimic-response-3.1.0))
     (home-page "https://github.com/sindresorhus/decompress-response#readme")
     (synopsis "Decompress a HTTP response if needed")
-    (description "Decompress a HTTP response if needed")
+    (description "Decompress a HTTP response if needed.")
     (license license:expat)))
 
 (define-public node-detect-libc-2.1.2
@@ -2891,9 +2981,11 @@
                                                   "semistandard"))))))))
     (home-page "https://github.com/lovell/detect-libc#readme")
     (synopsis
-     "Node.js module to detect the C standard library (libc) implementation family and version")
+     (string-append "Node.js module to detect the C standard library (libc) "
+                    "implementation family and version"))
     (description
-     "Node.js module to detect the C standard library (libc) implementation family and version")
+     "Node.js module to detect the C standard library (libc) implementation family and
+version.")
     (license license:asl2.0)))
 
 (define-public node-diff-8.0.4
@@ -2967,9 +3059,11 @@
               (modify-json (delete-dependencies '("expect.js" "jshint" "mocha"))))))))
     (home-page "https://github.com/tcort/dijkstrajs")
     (synopsis
-     "A simple JavaScript implementation of Dijkstra's single-source shortest-paths algorithm.")
+     (string-append "A simple JavaScript implementation of Dijkstra's single-source "
+                    "shortest-paths algorithm."))
     (description
-     "A simple JavaScript implementation of Dijkstra's single-source shortest-paths algorithm.")
+     "A simple JavaScript implementation of Dijkstra's single-source shortest-paths
+algorithm.")
     (license license:expat)))
 
 (define-public node-dom-serializer-2.0.0
@@ -2979,8 +3073,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz")
+       (uri "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz")
        (sha256
         (base32 "16gkx3lnppbrgr01ghx70xgrdp97xnqhzmkbag738szw8kqi2ig3"))))
     (build-system node-build-system)
@@ -2999,22 +3092,24 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "cheerio"
-                                                  "ts-jest"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "htmlparser2"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "cheerio"
+                  "ts-jest"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "htmlparser2"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-domelementtype-2.3.0 node-domhandler-5.0.3
                   node-entities-4.5.0))
     (home-page "https://github.com/cheeriojs/dom-serializer#readme")
     (synopsis "render domhandler DOM nodes to a string")
-    (description "render domhandler DOM nodes to a string")
+    (description "Render domhandler DOM nodes to a string.")
     (license license:expat)))
 
 (define-public node-domelementtype-2.3.0
@@ -3024,8 +3119,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz")
+       (uri "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz")
        (sha256
         (base32 "0igbbzi58harf2sbp1j4zgk7lh0maig2x34nppnfmsllm6s68wf6"))))
     (build-system node-build-system)
@@ -3044,14 +3138,16 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("eslint" "prettier"
-                                                  "typescript"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("eslint" "prettier"
+                  "typescript"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/fb55/domelementtype#readme")
     (synopsis "all the types of nodes in htmlparser2's dom")
-    (description "all the types of nodes in htmlparser2's dom")
+    (description "All the types of nodes in htmlparser2's dom.")
     (license license:bsd-2)))
 
 (define-public node-domhandler-5.0.3
@@ -3080,20 +3176,22 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "ts-jest"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "htmlparser2"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "ts-jest"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "htmlparser2"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-domelementtype-2.3.0))
     (home-page "https://github.com/fb55/domhandler#readme")
     (synopsis "Handler for htmlparser2 that turns pages into a dom")
-    (description "Handler for htmlparser2 that turns pages into a dom")
+    (description "Handler for htmlparser2 that turns pages into a dom.")
     (license license:bsd-2)))
 
 (define-public node-domutils-3.2.2
@@ -3122,24 +3220,27 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "ts-jest"
-                                                  "typedoc"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "htmlparser2"
-                                                  "eslint-plugin-jsdoc"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "ts-jest"
+                  "typedoc"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "htmlparser2"
+                  "eslint-plugin-jsdoc"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-domelementtype-2.3.0 node-dom-serializer-2.0.0
                   node-domhandler-5.0.3))
     (home-page "https://github.com/fb55/domutils#readme")
     (synopsis "Utilities for working with htmlparser2's dom")
-    (description "Utilities for working with htmlparser2's dom")
-    (license license:bsd-2)))
+    (description "Utilities for working with htmlparser2's dom.")
+    (license license:bsd-2)
+    (properties '((hidden? . #t)))))
 
 (define-public node-dotenv-17.4.2
   (package
@@ -3168,7 +3269,7 @@
                                                   "standard-version"))))))))
     (home-page "https://github.com/motdotla/dotenv#readme")
     (synopsis "Loads environment variables from .env file")
-    (description "Loads environment variables from .env file")
+    (description "Loads environment variables from .env file.")
     (license license:bsd-2)))
 
 (define-public node-earendil-works-pi-agent-core-0.75.4
@@ -3179,7 +3280,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@earendil-works/pi-agent-core/-/pi-agent-core-0.75.4.tgz")
+        (string-append "https://registry.npmjs.org/@earendil-works/pi-agent-core/-/"
+                       "pi-agent-core-0.75.4.tgz"))
        (sha256
         (base32 "0kb8ikgjks6w5mkv324923yqfnz0wms0n4yli22qcnica7bfcqgv"))))
     (build-system node-build-system)
@@ -3195,8 +3297,9 @@
           (replace 'install
             (lambda* (#:key inputs outputs #:allow-other-keys)
               (let* ((out (assoc-ref outputs "out"))
-                     (lib (string-append out
-                                          "/lib/node_modules/@earendil-works/pi-agent-core"))
+                     (lib (string-append
+                           out
+                           "/lib/node_modules/@earendil-works/pi-agent-core"))
                      (node-modules (string-append lib "/node_modules"))
                      (earendil-modules
                       (string-append node-modules "/@earendil-works")))
@@ -3226,9 +3329,11 @@
                   node-ignore-7.0.5 node-yaml-2.9.0))
     (home-page "https://github.com/earendil-works/pi-mono#readme")
     (synopsis
-     "General-purpose agent with transport abstraction, state management, and attachment support")
+     (string-append "General-purpose agent with transport abstraction, state management, "
+                    "and attachment support"))
     (description
-     "General-purpose agent with transport abstraction, state management, and attachment support")
+     "General-purpose agent with transport abstraction, state management, and attachment
+support.")
     (license license:expat)))
 
 (define-public node-earendil-works-pi-ai-0.75.4
@@ -3238,8 +3343,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-0.75.4.tgz")
+       (uri "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-0.75.4.tgz")
        (sha256
         (base32 "11zczs3jcaxw1nj1bb5zjs1dznl388d7gdqmfqa8i4k19hhvyx5s"))))
     (build-system node-build-system)
@@ -3284,9 +3388,10 @@
                                                    "node-anthropic-ai-sdk")
                                         "/lib/node_modules/@anthropic-ai/sdk")
                          (string-append anthropic-ai-modules "/sdk"))
-                (symlink (string-append (assoc-ref inputs
-                                                   "node-aws-sdk-client-bedrock-runtime")
-                                        "/lib/node_modules/@aws-sdk/client-bedrock-runtime")
+                (symlink (string-append
+                          (assoc-ref inputs
+                                     "node-aws-sdk-client-bedrock-runtime")
+                          "/lib/node_modules/@aws-sdk/client-bedrock-runtime")
                          (string-append aws-sdk-modules
                                         "/client-bedrock-runtime"))
                 (symlink (string-append (assoc-ref inputs "node-google-genai")
@@ -3330,7 +3435,7 @@
     (synopsis
      "Unified LLM API with automatic model discovery and provider configuration")
     (description
-     "Unified LLM API with automatic model discovery and provider configuration")
+     "Unified LLM API with automatic model discovery and provider configuration.")
     (license license:expat)))
 
 (define-public node-graceful-fs-4.2.11
@@ -3383,7 +3488,8 @@
     (synopsis "Abstraction for retry strategies")
     (description
      "Abstraction for exponential and custom retry strategies for failed operations.")
-    (license license:expat)))
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-signal-exit-3.0.7
   (package
@@ -3409,7 +3515,8 @@
     (home-page "https://github.com/tapjs/signal-exit")
     (synopsis "Fire an event on process exit")
     (description "Fire an event no matter how a process exits.")
-    (license license:isc)))
+    (license license:isc)
+    (properties '((hidden? . #t)))))
 
 (define-public node-proper-lockfile-4.1.2
   (package
@@ -3418,8 +3525,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/proper-lockfile/-/proper-lockfile-4.1.2.tgz")
+       (uri "https://registry.npmjs.org/proper-lockfile/-/proper-lockfile-4.1.2.tgz")
        (sha256
         (base32 "0s49g8x645nacdxwmyy0w4rgl08ba5lv73wjpgnwpbkwlm5r2y7x"))))
     (build-system node-build-system)
@@ -3452,8 +3558,10 @@
     (home-page "https://github.com/moxystudio/node-proper-lockfile")
     (synopsis "Inter-process and inter-machine lockfile utility")
     (description
-     "Inter-process and inter-machine lockfile utility that works on local or network file systems.")
-    (license license:expat)))
+     "Inter-process and inter-machine lockfile utility that works on local or network
+file systems.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-earendil-works-pi-coding-agent-0.75.4
   (package
@@ -3463,7 +3571,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-0.75.4.tgz")
+        (string-append "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/"
+                       "pi-coding-agent-0.75.4.tgz"))
        (sha256
         (base32 "15yn32wbkbhl5gi2nl43gv1lvn53sqz8bfp7fnv2qjw2l9sbaryp"))))
     (build-system node-build-system)
@@ -3480,8 +3589,9 @@
           (replace 'install
             (lambda* (#:key inputs outputs #:allow-other-keys)
               (let* ((out (assoc-ref outputs "out"))
-                     (lib (string-append out
-                                          "/lib/node_modules/@earendil-works/pi-coding-agent"))
+                     (lib (string-append
+                           out
+                           "/lib/node_modules/@earendil-works/pi-coding-agent"))
                      (bin (string-append out "/bin"))
                      (node-modules (string-append lib "/node_modules"))
                      (earendil-modules
@@ -3585,7 +3695,7 @@
     (synopsis
      "Coding agent CLI with read, bash, edit, write tools and session management")
     (description
-     "Coding agent CLI with read, bash, edit, write tools and session management")
+     "Coding agent CLI with read, bash, edit, write tools and session management.")
     (license license:expat)))
 
 (define-public node-earendil-works-pi-tui-0.75.4
@@ -3595,8 +3705,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-0.75.4.tgz")
+       (uri "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-0.75.4.tgz")
        (sha256
         (base32 "0idd9gs7js5nbr2q7rwqln930xbpzhvlhvzixpr2jk77fs7cwcpm"))))
     (build-system node-build-system)
@@ -3631,9 +3740,11 @@
     (inputs (list node-get-east-asian-width-1.6.0 node-marked))
     (home-page "https://github.com/earendil-works/pi-mono#readme")
     (synopsis
-     "Terminal User Interface library with differential rendering for efficient text-based applications")
+     (string-append "Terminal User Interface library with differential rendering for "
+                    "efficient text-based applications"))
     (description
-     "Terminal User Interface library with differential rendering for efficient text-based applications")
+     "Terminal User Interface library with differential rendering for efficient
+text-based applications.")
     (license license:expat)))
 
 (define-public node-ecdsa-sig-formatter-1.0.11
@@ -3644,7 +3755,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/ecdsa-sig-formatter/-/ecdsa-sig-formatter-1.0.11.tgz")
+        (string-append "https://registry.npmjs.org/ecdsa-sig-formatter/-/"
+                       "ecdsa-sig-formatter-1.0.11.tgz"))
        (sha256
         (base32 "1zj8r1gp6vg3as5d0qs2qsycn0qwwkjaaj5n7cn7f514zx6vjz28"))))
     (build-system node-build-system)
@@ -3665,12 +3777,11 @@
                                                   "mocha"
                                                   "native-crypto"))))))))
     (inputs (list node-safe-buffer-5.2.1))
-    (home-page
-     "https://github.com/Brightspace/node-ecdsa-sig-formatter#readme")
+    (home-page "https://github.com/Brightspace/node-ecdsa-sig-formatter#readme")
     (synopsis
      "Translate ECDSA signatures between ASN.1/DER and JOSE-style concatenation")
     (description
-     "Translate ECDSA signatures between ASN.1/DER and JOSE-style concatenation")
+     "Translate ECDSA signatures between ASN.1/DER and JOSE-style concatenation.")
     (license license:asl2.0)))
 
 (define-public node-end-of-stream-1.4.5
@@ -3680,8 +3791,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz")
+       (uri "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz")
        (sha256
         (base32 "02d3hkin7l3ac84mn3icdm1dp30khbx9v5x4ndvjnr6w61h2m73d"))))
     (build-system node-build-system)
@@ -3728,20 +3838,22 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "ts-jest"
-                                                  "typedoc"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "eslint-plugin-node"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "ts-jest"
+                  "typedoc"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "eslint-plugin-node"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/fb55/entities#readme")
     (synopsis "Encode & decode XML and HTML entities with ease & speed")
-    (description "Encode & decode XML and HTML entities with ease & speed")
+    (description "Encode & decode XML and HTML entities with ease & speed.")
     (license license:bsd-2)))
 
 (define-public node-entities-7.0.1
@@ -3770,27 +3882,29 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("he" "tsx"
-                                                  "tshy"
-                                                  "eslint"
-                                                  "vitest"
-                                                  "typedoc"
-                                                  "@types/he"
-                                                  "tinybench"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "html-entities"
-                                                  "@biomejs/biome"
-                                                  "parse-entities"
-                                                  "eslint-plugin-n"
-                                                  "@vitest/coverage-v8"
-                                                  "eslint-config-biome"
-                                                  "eslint-plugin-unicorn"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("he" "tsx"
+                  "tshy"
+                  "eslint"
+                  "vitest"
+                  "typedoc"
+                  "@types/he"
+                  "tinybench"
+                  "typescript"
+                  "@types/node"
+                  "html-entities"
+                  "@biomejs/biome"
+                  "parse-entities"
+                  "eslint-plugin-n"
+                  "@vitest/coverage-v8"
+                  "eslint-config-biome"
+                  "eslint-plugin-unicorn"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/fb55/entities#readme")
     (synopsis "Encode & decode XML and HTML entities with ease & speed")
-    (description "Encode & decode XML and HTML entities with ease & speed")
+    (description "Encode & decode XML and HTML entities with ease & speed.")
     (license license:bsd-2)))
 
 (define-public node-eventsource-3.0.7
@@ -3819,31 +3933,33 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("tsx" "sinon"
-                                                  "eslint"
-                                                  "rimraf"
-                                                  "undici"
-                                                  "esbuild"
-                                                  "prettier"
-                                                  "playwright"
-                                                  "typescript"
-                                                  "@types/sinon"
-                                                  "semantic-release"
-                                                  "@sanity/pkg-utils"
-                                                  "@tsconfig/strictest"
-                                                  "eventsource-encoder"
-                                                  "eslint-config-sanity"
-                                                  "eslint-config-prettier"
-                                                  "rollup-plugin-visualizer"
-                                                  "@typescript-eslint/parser"
-                                                  "@sanity/semantic-release-preset"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("tsx" "sinon"
+                  "eslint"
+                  "rimraf"
+                  "undici"
+                  "esbuild"
+                  "prettier"
+                  "playwright"
+                  "typescript"
+                  "@types/sinon"
+                  "semantic-release"
+                  "@sanity/pkg-utils"
+                  "@tsconfig/strictest"
+                  "eventsource-encoder"
+                  "eslint-config-sanity"
+                  "eslint-config-prettier"
+                  "rollup-plugin-visualizer"
+                  "@typescript-eslint/parser"
+                  "@sanity/semantic-release-preset"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-eventsource-parser-3.0.8))
     (home-page "https://github.com/EventSource/eventsource#readme")
     (synopsis
      "WhatWG/W3C compliant EventSource client for Node.js and browsers")
     (description
-     "WhatWG/W3C compliant EventSource client for Node.js and browsers")
+     "WhatWG/W3C compliant EventSource client for Node.js and browsers.")
     (license license:expat)))
 
 (define-public node-eventsource-parser-3.0.8
@@ -3854,7 +3970,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.0.8.tgz")
+        (string-append "https://registry.npmjs.org/eventsource-parser/-/"
+                       "eventsource-parser-3.0.8.tgz"))
        (sha256
         (base32 "0l2ylzx59aayg43a8qx0kcapcwc9pnl7ag85xg9789cv61ylfmnd"))))
     (build-system node-build-system)
@@ -3885,7 +4002,7 @@
     (synopsis
      "Streaming, source-agnostic EventSource/Server-Sent Events parser")
     (description
-     "Streaming, source-agnostic EventSource/Server-Sent Events parser")
+     "Streaming, source-agnostic EventSource/Server-Sent Events parser.")
     (license license:expat)))
 
 (define-public node-expand-template-2.0.3
@@ -3895,8 +4012,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz")
+       (uri "https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz")
        (sha256
         (base32 "1pz0q0dhvi52icyjd1szsd24y3waadcdkhfn2hn6yys4kk0r4m8k"))))
     (build-system node-build-system)
@@ -3911,8 +4027,8 @@
               (modify-json (delete-dependencies '("standard" "tape"))))))))
     (home-page "https://github.com/ralphtheninja/expand-template")
     (synopsis "Expand placeholders in a template string")
-    (description "Expand placeholders in a template string")
-    (license #f)))
+    (description "Expand placeholders in a template string.")
+    (license (list license:expat license:wtfpl2))))
 
 (define-public node-express-5.2.1
   (package
@@ -3978,7 +4094,7 @@
                   node-qs-6.14.1))
     (home-page "https://expressjs.com/")
     (synopsis "Fast, unopinionated, minimalist web framework")
-    (description "Fast, unopinionated, minimalist web framework")
+    (description "Fast, unopinionated, minimalist web framework.")
     (license license:expat)))
 
 (define-public node-express-rate-limit-8.5.2
@@ -3989,7 +4105,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.5.2.tgz")
+        (string-append "https://registry.npmjs.org/express-rate-limit/-/"
+                       "express-rate-limit-8.5.2.tgz"))
        (sha256
         (base32 "14rs37ck9n7j3kzafp63jz512k3agcvpz3rarg08y4wcg588qdxm"))))
     (build-system node-build-system)
@@ -4034,9 +4151,12 @@
     (inputs (list node-ip-address-10.2.0 node-express-5.2.1))
     (home-page "https://github.com/express-rate-limit/express-rate-limit")
     (synopsis
-     "Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints such as password reset.")
+     (string-append "Basic IP rate-limiting middleware for Express. Use to limit "
+                    "repeated requests to public APIs and/or endpoints such as password "
+                    "reset."))
     (description
-     "Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints such as password reset.")
+     "Basic IP rate-limiting middleware for Express.  Use to limit repeated requests to
+public APIs and/or endpoints such as password reset.")
     (license license:expat)))
 
 (define-public node-extend-3.0.2
@@ -4063,7 +4183,7 @@
                                                   "tape"))))))))
     (home-page "https://github.com/justmoon/node-extend#readme")
     (synopsis "Port of jQuery.extend for node.js and the browser")
-    (description "Port of jQuery.extend for node.js and the browser")
+    (description "Port of jQuery.extend for node.js and the browser.")
     (license license:expat)))
 
 (define-public node-fast-string-truncated-width-3.0.3
@@ -4074,7 +4194,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/fast-string-truncated-width/-/fast-string-truncated-width-3.0.3.tgz")
+        (string-append "https://registry.npmjs.org/fast-string-truncated-width/-/"
+                       "fast-string-truncated-width-3.0.3.tgz"))
        (sha256
         (base32 "1cay7d986m3yy4rkh8ybcn54n4jjj10j1fjxxm9v8w1l88swxnmm"))))
     (build-system node-build-system)
@@ -4088,12 +4209,13 @@
             (lambda _
               (modify-json (delete-dependencies '("benchloop" "fava" "tsex"
                                                   "typescript"))))))))
-    (home-page
-     "https://github.com/fabiospampinato/fast-string-truncated-width#readme")
+    (home-page "https://github.com/fabiospampinato/fast-string-truncated-width#readme")
     (synopsis
-     "A fast function for calculating where a string should be truncated, given an optional width limit and an ellipsis string.")
+     (string-append "A fast function for calculating where a string should be truncated, "
+                    "given an optional width limit and an ellipsis string."))
     (description
-     "A fast function for calculating where a string should be truncated, given an optional width limit and an ellipsis string.")
+     "A fast function for calculating where a string should be truncated, given an
+optional width limit and an ellipsis string.")
     (license license:expat)))
 
 (define-public node-fast-string-width-3.0.2
@@ -4103,8 +4225,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/fast-string-width/-/fast-string-width-3.0.2.tgz")
+       (uri "https://registry.npmjs.org/fast-string-width/-/fast-string-width-3.0.2.tgz")
        (sha256
         (base32 "0akmnc694qnsl8vdmiargfh9va9wd1i5zzr7l9ahx6r0vw9z3nkj"))))
     (build-system node-build-system)
@@ -4120,9 +4241,11 @@
     (inputs (list node-fast-string-truncated-width-3.0.3))
     (home-page "https://github.com/fabiospampinato/fast-string-width#readme")
     (synopsis
-     "A fast function for calculating the visual width of a string once printed to the terminal.")
+     (string-append "A fast function for calculating the visual width of a string once "
+                    "printed to the terminal."))
     (description
-     "A fast function for calculating the visual width of a string once printed to the terminal.")
+     "A fast function for calculating the visual width of a string once printed to the
+terminal.")
     (license license:expat)))
 
 (define-public node-fast-uri-3.1.2
@@ -4149,7 +4272,7 @@
                                                   "tsd"))))))))
     (home-page "https://github.com/fastify/fast-uri")
     (synopsis "Dependency-free RFC 3986 URI toolbox")
-    (description "Dependency-free RFC 3986 URI toolbox")
+    (description "Dependency-free RFC 3986 URI toolbox.")
     (license license:bsd-3)))
 
 (define-public node-fast-wrap-ansi-0.2.2
@@ -4159,8 +4282,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/fast-wrap-ansi/-/fast-wrap-ansi-0.2.2.tgz")
+       (uri "https://registry.npmjs.org/fast-wrap-ansi/-/fast-wrap-ansi-0.2.2.tgz")
        (sha256
         (base32 "0lg0zb9z4bx13v8rwh3zjwas7axi556bwd0p3bq0ai3b6h7s3d7n"))))
     (build-system node-build-system)
@@ -4197,8 +4319,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.2.0.tgz")
+       (uri "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.2.0.tgz")
        (sha256
         (base32 "11zliaf1pf2ngssk4zk0p5nx71453jcq6j31sk9v42mqf6k4wd5r"))))
     (build-system node-build-system)
@@ -4227,10 +4348,9 @@
                                                   "webpack"
                                                   "webpack-cli"))))))))
     (inputs (list node-xml-naming-0.1.0 node-path-expression-matcher-1.5.0))
-    (home-page
-     "https://github.com/NaturalIntelligence/fast-xml-builder#readme")
+    (home-page "https://github.com/NaturalIntelligence/fast-xml-builder#readme")
     (synopsis "Build XML from JSON without C/C++ based libraries")
-    (description "Build XML from JSON without C/C++ based libraries")
+    (description "Build XML from JSON without C/C++ based libraries.")
     (license license:expat)))
 
 (define-public node-fast-xml-parser-5.7.3
@@ -4240,8 +4360,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.7.3.tgz")
+       (uri "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.7.3.tgz")
        (sha256
         (base32 "1d34x6rlfra3m91c6h7ln0m7ddijdz5wcwcnca377h8glszpzg8c"))))
     (build-system node-build-system)
@@ -4253,19 +4372,21 @@
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "eslint"
-                                                  "jasmine"
-                                                  "webpack"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@babel/core"
-                                                  "@types/node"
-                                                  "webpack-cli"
-                                                  "babel-loader"
-                                                  "publish-please"
-                                                  "@babel/register"
-                                                  "@babel/preset-env"
-                                                  "@babel/plugin-transform-runtime"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "eslint"
+                  "jasmine"
+                  "webpack"
+                  "prettier"
+                  "typescript"
+                  "@babel/core"
+                  "@types/node"
+                  "webpack-cli"
+                  "babel-loader"
+                  "publish-please"
+                  "@babel/register"
+                  "@babel/preset-env"
+                  "@babel/plugin-transform-runtime"))))))))
     (inputs (list node-path-expression-matcher-1.5.0
                   node-nodable-entities-2.1.0 node-fast-xml-builder-1.2.0
                   node-strnum-2.3.0))
@@ -4273,7 +4394,7 @@
     (synopsis
      "Validate XML, Parse XML, Build XML without C/C++ based libraries")
     (description
-     "Validate XML, Parse XML, Build XML without C/C++ based libraries")
+     "Validate XML, Parse XML, Build XML without C/C++ based libraries.")
     (license license:expat)))
 
 (define-public node-fetch-blob-3.2.0
@@ -4336,7 +4457,7 @@
                   node-strtok3-10.3.5 node-tokenizer-inflate-0.4.1))
     (home-page "https://github.com/sindresorhus/file-type#readme")
     (synopsis "Detect the file type of a file, stream, or data")
-    (description "Detect the file type of a file, stream, or data")
+    (description "Detect the file type of a file, stream, or data.")
     (license license:expat)))
 
 (define-public node-finalhandler-2.1.1
@@ -4376,7 +4497,7 @@
                   node-debug-4.4.3))
     (home-page "https://github.com/pillarjs/finalhandler#readme")
     (synopsis "Node.js final http responder")
-    (description "Node.js final http responder")
+    (description "Node.js final http responder.")
     (license license:expat)))
 
 (define-public node-find-up-4.1.0
@@ -4403,7 +4524,7 @@
     (inputs (list node-path-exists-4.0.0 node-locate-path-5.0.0))
     (home-page "https://github.com/sindresorhus/find-up#readme")
     (synopsis "Find a file or directory by walking up parent directories")
-    (description "Find a file or directory by walking up parent directories")
+    (description "Find a file or directory by walking up parent directories.")
     (license license:expat)))
 
 (define-public node-formdata-polyfill-4.0.10
@@ -4413,8 +4534,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/formdata-polyfill/-/formdata-polyfill-4.0.10.tgz")
+       (uri "https://registry.npmjs.org/formdata-polyfill/-/formdata-polyfill-4.0.10.tgz")
        (sha256
         (base32 "1sc7hip8lwxbz2jg2k0snyqqwb4s8087kdj11zyz0cza710kpxqz"))))
     (build-system node-build-system)
@@ -4432,7 +4552,7 @@
     (inputs (list node-fetch-blob-3.2.0))
     (home-page "https://github.com/jimmywarting/FormData#readme")
     (synopsis "HTML5 `FormData` for Browsers and Node.")
-    (description "HTML5 `FormData` for Browsers and Node.")
+    (description "HTML5 @code{FormData} for Browsers and Node.")
     (license license:expat)))
 
 (define-public node-fs-constants-1.0.0
@@ -4454,7 +4574,7 @@
           (delete 'build))))
     (home-page "https://github.com/mafintosh/fs-constants")
     (synopsis "Require constants across node and the browser")
-    (description "Require constants across node and the browser")
+    (description "Require constants across node and the browser.")
     (license license:expat)))
 
 (define-public node-gaxios-7.1.4
@@ -4531,7 +4651,8 @@
     (inputs (list node-node-fetch-3.3.2 node-https-proxy-agent
                   node-extend-3.0.2))
     (home-page
-     "https://github.com/googleapis/google-cloud-node-core/tree/main/packages/gaxios")
+     (string-append "https://github.com/googleapis/google-cloud-node-core/tree/main/"
+                    "packages/gaxios"))
     (synopsis
      "A simple common HTTP client specifically for Google APIs and services.")
     (description
@@ -4589,9 +4710,10 @@
     (inputs (list node-json-bigint-1.0.0 node-google-logging-utils-1.1.3
                   node-gaxios-7.1.4))
     (home-page
-     "https://github.com/googleapis/google-cloud-node-core/tree/main/packages/gcp-metadata")
+     (string-append "https://github.com/googleapis/google-cloud-node-core/tree/main/"
+                    "packages/gcp-metadata"))
     (synopsis "Get the metadata from a Google Cloud Platform environment")
-    (description "Get the metadata from a Google Cloud Platform environment")
+    (description "Get the metadata from a Google Cloud Platform environment.")
     (license license:asl2.0)))
 
 (define-public node-get-east-asian-width-1.6.0
@@ -4602,7 +4724,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.6.0.tgz")
+        (string-append "https://registry.npmjs.org/get-east-asian-width/-/"
+                       "get-east-asian-width-1.6.0.tgz"))
        (sha256
         (base32 "1mz6xqcd840s6aj191nw2f23lzg99fv2bfmlx1xg4kjs5y7gala4"))))
     (build-system node-build-system)
@@ -4619,7 +4742,7 @@
                                                   "typescript" "xo"))))))))
     (home-page "https://github.com/sindresorhus/get-east-asian-width#readme")
     (synopsis "Determine the East Asian Width of a Unicode character")
-    (description "Determine the East Asian Width of a Unicode character")
+    (description "Determine the East Asian Width of a Unicode character.")
     (license license:expat)))
 
 (define-public node-github-from-package-0.0.0
@@ -4630,7 +4753,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/github-from-package/-/github-from-package-0.0.0.tgz")
+        (string-append "https://registry.npmjs.org/github-from-package/-/"
+                       "github-from-package-0.0.0.tgz"))
        (sha256
         (base32 "1yj38h8r3z0gdfklghk3xz5gmfc2f6ya50rk7awfjakpw22z2iiy"))))
     (build-system node-build-system)
@@ -4645,7 +4769,7 @@
               (modify-json (delete-dependencies '("tap" "tape"))))))))
     (home-page "https://github.com/substack/github-from-package")
     (synopsis "return the github url from a package.json file")
-    (description "return the github url from a package.json file")
+    (description "Return the github url from a package.json file.")
     (license license:expat)))
 
 (define-public node-glob-13.0.6
@@ -4708,7 +4832,7 @@
     (synopsis
      "the most correct and second fastest glob implementation in JavaScript")
     (description
-     "the most correct and second fastest glob implementation in JavaScript")
+     "The most correct and second fastest glob implementation in JavaScript.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-google-auth-library-10.6.2
@@ -4719,7 +4843,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/google-auth-library/-/google-auth-library-10.6.2.tgz")
+        (string-append "https://registry.npmjs.org/google-auth-library/-/"
+                       "google-auth-library-10.6.2.tgz"))
        (sha256
         (base32 "198vxvsblk58fqx68lgnd4lr9as5hzgbhn1p1apaa5z6vbijcykh"))))
     (build-system node-build-system)
@@ -4779,9 +4904,10 @@
                   node-ecdsa-sig-formatter-1.0.11
                   node-base64-js-1.5.1))
     (home-page
-     "https://github.com/googleapis/google-cloud-node-core/tree/main/packages/google-auth-library-nodejs")
+     (string-append "https://github.com/googleapis/google-cloud-node-core/tree/main/"
+                    "packages/google-auth-library-nodejs"))
     (synopsis "Google APIs Authentication Client Library for Node.js")
-    (description "Google APIs Authentication Client Library for Node.js")
+    (description "Google APIs Authentication Client Library for Node.js.")
     (license license:asl2.0)))
 
 (define-public node-google-genai-1.52.0
@@ -4841,47 +4967,49 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "gts"
-                                                  "nyc"
-                                                  "tsx"
-                                                  "zod"
-                                                  "tslib"
-                                                  "eslint"
-                                                  "undici"
-                                                  "jasmine"
-                                                  "ts-node"
-                                                  "typedoc"
-                                                  "prettier"
-                                                  "@types/ws"
-                                                  "@eslint/js"
-                                                  "node-fetch"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "npm-run-all"
-                                                  "@types/unist"
-                                                  "undici-types"
-                                                  "patch-package"
-                                                  "@types/jasmine"
-                                                  "protobufjs-cli"
-                                                  "test-server-sdk"
-                                                  "@types/node-fetch"
-                                                  "jasmine-reporters"
-                                                  "typescript-eslint"
-                                                  "zod-to-json-schema"
-                                                  "@rollup/plugin-json"
-                                                  "@cfworker/json-schema"
-                                                  "@microsoft/api-extractor"
-                                                  "@modelcontextprotocol/sdk"
-                                                  "rollup-plugin-typescript2"
-                                                  "prettier-plugin-organize-imports"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "gts"
+                  "nyc"
+                  "tsx"
+                  "zod"
+                  "tslib"
+                  "eslint"
+                  "undici"
+                  "jasmine"
+                  "ts-node"
+                  "typedoc"
+                  "prettier"
+                  "@types/ws"
+                  "@eslint/js"
+                  "node-fetch"
+                  "typescript"
+                  "@types/node"
+                  "npm-run-all"
+                  "@types/unist"
+                  "undici-types"
+                  "patch-package"
+                  "@types/jasmine"
+                  "protobufjs-cli"
+                  "test-server-sdk"
+                  "@types/node-fetch"
+                  "jasmine-reporters"
+                  "typescript-eslint"
+                  "zod-to-json-schema"
+                  "@rollup/plugin-json"
+                  "@cfworker/json-schema"
+                  "@microsoft/api-extractor"
+                  "@modelcontextprotocol/sdk"
+                  "rollup-plugin-typescript2"
+                  "prettier-plugin-organize-imports"))))))))
     (inputs (list node-google-auth-library-10.6.2 node-protobufjs-7.6.1
                   node-p-retry-4.6.2 node-ws-8.21.0
                   node-modelcontextprotocol-sdk-1.29.0))
     (home-page "https://github.com/googleapis/js-genai#readme")
     (synopsis
-     "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai)")
+     "Google Gen AI SDK for JavaScript")
     (description
-     "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai)")
+     "Google Gen AI SDK for JavaScript and TypeScript.")
     (license license:asl2.0)))
 
 (define-public node-google-genai-2.5.0
@@ -4941,47 +5069,49 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "gts"
-                                                  "nyc"
-                                                  "tsx"
-                                                  "zod"
-                                                  "tslib"
-                                                  "eslint"
-                                                  "undici"
-                                                  "jasmine"
-                                                  "ts-node"
-                                                  "typedoc"
-                                                  "prettier"
-                                                  "@types/ws"
-                                                  "@eslint/js"
-                                                  "node-fetch"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "npm-run-all"
-                                                  "@types/unist"
-                                                  "undici-types"
-                                                  "patch-package"
-                                                  "@types/jasmine"
-                                                  "protobufjs-cli"
-                                                  "test-server-sdk"
-                                                  "@types/node-fetch"
-                                                  "jasmine-reporters"
-                                                  "typescript-eslint"
-                                                  "zod-to-json-schema"
-                                                  "@rollup/plugin-json"
-                                                  "@cfworker/json-schema"
-                                                  "@microsoft/api-extractor"
-                                                  "@modelcontextprotocol/sdk"
-                                                  "rollup-plugin-typescript2"
-                                                  "prettier-plugin-organize-imports"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "gts"
+                  "nyc"
+                  "tsx"
+                  "zod"
+                  "tslib"
+                  "eslint"
+                  "undici"
+                  "jasmine"
+                  "ts-node"
+                  "typedoc"
+                  "prettier"
+                  "@types/ws"
+                  "@eslint/js"
+                  "node-fetch"
+                  "typescript"
+                  "@types/node"
+                  "npm-run-all"
+                  "@types/unist"
+                  "undici-types"
+                  "patch-package"
+                  "@types/jasmine"
+                  "protobufjs-cli"
+                  "test-server-sdk"
+                  "@types/node-fetch"
+                  "jasmine-reporters"
+                  "typescript-eslint"
+                  "zod-to-json-schema"
+                  "@rollup/plugin-json"
+                  "@cfworker/json-schema"
+                  "@microsoft/api-extractor"
+                  "@modelcontextprotocol/sdk"
+                  "rollup-plugin-typescript2"
+                  "prettier-plugin-organize-imports"))))))))
     (inputs (list node-google-auth-library-10.6.2 node-protobufjs-7.6.1
                   node-p-retry-4.6.2 node-ws-8.21.0
                   node-modelcontextprotocol-sdk-1.29.0))
     (home-page "https://github.com/googleapis/js-genai#readme")
     (synopsis
-     "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai)")
+     "Google Gen AI SDK for JavaScript")
     (description
-     "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai)")
+     "Google Gen AI SDK for JavaScript and TypeScript.")
     (license license:asl2.0)))
 
 (define-public node-google-logging-utils-1.1.3
@@ -4992,7 +5122,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/google-logging-utils/-/google-logging-utils-1.1.3.tgz")
+        (string-append "https://registry.npmjs.org/google-logging-utils/-/"
+                       "google-logging-utils-1.1.3.tgz"))
        (sha256
         (base32 "1g8bjykjsax507xazrgsz23qspq2237c1hkgfaz98grk9q6ir4is"))))
     (build-system node-build-system)
@@ -5019,9 +5150,10 @@
                                                   "sinon"
                                                   "typescript"))))))))
     (home-page
-     "https://github.com/googleapis/google-cloud-node-core/tree/main/dev-packages/logging-utils")
+     (string-append "https://github.com/googleapis/google-cloud-node-core/tree/main/"
+                    "dev-packages/logging-utils"))
     (synopsis "A debug logger package for other Google libraries")
-    (description "A debug logger package for other Google libraries")
+    (description "A debug logger package for other Google libraries.")
     (license license:asl2.0)))
 
 (define-public node-grammy-1.43.0
@@ -5091,7 +5223,7 @@
     (inputs (list node-abort-controller node-grammy-1.43.0))
     (home-page "https://grammy.dev/plugins/runner.html")
     (synopsis "Scale grammY bots that use long polling")
-    (description "Scale grammY bots that use long polling")
+    (description "Scale grammY bots that use long polling.")
     (license license:expat)))
 
 (define-public node-grammyjs-transformer-throttler-1.2.1
@@ -5102,7 +5234,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@grammyjs/transformer-throttler/-/transformer-throttler-1.2.1.tgz")
+        (string-append "https://registry.npmjs.org/@grammyjs/transformer-throttler/-/"
+                       "transformer-throttler-1.2.1.tgz"))
        (sha256
         (base32 "1v7axbg10zv465wlsxx41646xb6ibkrdf7px2fzvxa2s790a3q23"))))
     (build-system node-build-system)
@@ -5128,7 +5261,7 @@
     (inputs (list node-bottleneck-2.19.5 node-grammy-1.43.0))
     (home-page "https://github.com/grammyjs/transformer-throttler")
     (synopsis "Throttling transformer for Grammy")
-    (description "Throttling transformer for Grammy")
+    (description "Throttling transformer for Grammy.")
     (license license:expat)))
 
 (define-public node-grammyjs-types-3.27.3
@@ -5160,7 +5293,7 @@
               (modify-json (delete-dependencies '("deno-bin"))))))))
     (home-page "https://grammy.dev/")
     (synopsis "Telegram Bot API type declarations for grammY")
-    (description "Telegram Bot API type declarations for grammY")
+    (description "Telegram Bot API type declarations for grammY.")
     (license license:expat)))
 
 (define-public node-homebridge-ciao-1.3.8
@@ -5189,25 +5322,30 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "rimraf"
-                                                  "ts-jest"
-                                                  "ts-node"
-                                                  "typedoc"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "@types/debug"
-                                                  "@types/source-map-support"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "rimraf"
+                  "ts-jest"
+                  "ts-node"
+                  "typedoc"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "@types/debug"
+                  "@types/source-map-support"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-source-map-support-0.5.21 node-fast-deep-equal
                   node-tslib-2.8.1 node-debug-4.4.3))
     (home-page "https://github.com/homebridge/ciao")
     (synopsis
-     "ciao is a RFC 6763 compliant dns-sd library, advertising on multicast dns (RFC 6762) implemented in plain Typescript/JavaScript")
+     (string-append "ciao is a RFC 6763 compliant dns-sd library, advertising on "
+                    "multicast dns (RFC 6762) implemented in plain "
+                    "Typescript/JavaScript"))
     (description
-     "ciao is a RFC 6763 compliant dns-sd library, advertising on multicast dns (RFC 6762) implemented in plain Typescript/JavaScript")
+     "Ciao is a RFC 6763 compliant dns-sd library, advertising on multicast dns (RFC
+6762) implemented in plain Typescript/JavaScript.")
     (license license:expat)))
 
 (define-public node-hono-4.12.22
@@ -5259,7 +5397,7 @@
                                                   "zod"))))))))
     (home-page "https://hono.dev")
     (synopsis "Web framework built on Web Standards")
-    (description "Web framework built on Web Standards")
+    (description "Web framework built on Web Standards.")
     (license license:expat)))
 
 (define-public node-hono-node-server-1.19.14
@@ -5269,8 +5407,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.14.tgz")
+       (uri "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.14.tgz")
        (sha256
         (base32 "1bdrlpbjymv8n1zbjgrryivkhbbs4rp5hkpf0ffvin4ndws6z58b"))))
     (build-system node-build-system)
@@ -5298,7 +5435,7 @@
                                                   "@hono/eslint-config"))))))))
     (home-page "https://github.com/honojs/node-server")
     (synopsis "Node.js Adapter for Hono")
-    (description "Node.js Adapter for Hono")
+    (description "Node.js Adapter for Hono.")
     (license license:expat)))
 
 (define-public node-hosted-git-info-9.0.3
@@ -5308,8 +5445,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-9.0.3.tgz")
+       (uri "https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-9.0.3.tgz")
        (sha256
         (base32 "0wxnrvdfn0sm0kfg3ama55xii7rsf3ak9jy2hb264qizb7x1rfmm"))))
     (build-system node-build-system)
@@ -5341,9 +5477,11 @@
     (inputs (list node-lru-cache-11.5.0))
     (home-page "https://github.com/npm/hosted-git-info")
     (synopsis
-     "Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab")
+     (string-append "Provides metadata and conversions from repository urls for GitHub, "
+                    "Bitbucket and GitLab"))
     (description
-     "Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab")
+     "Provides metadata and conversions from repository urls for GitHub, Bitbucket and
+GitLab.")
     (license license:isc)))
 
 (define-public node-html-escaper-3.0.3
@@ -5369,7 +5507,7 @@
                                                   "rollup" "uglify-es"))))))))
     (home-page "https://github.com/WebReflection/html-escaper")
     (synopsis "fast and safe way to escape and unescape &<>'\" chars")
-    (description "fast and safe way to escape and unescape &<>'\" chars")
+    (description "Fast and safe way to escape and unescape &<>'\" chars.")
     (license license:expat)))
 
 (define-public node-htmlparser2-10.1.0
@@ -5414,7 +5552,7 @@
                   node-entities-7.0.1 node-domutils-3.2.2))
     (home-page "https://github.com/fb55/htmlparser2#readme")
     (synopsis "Fast & forgiving HTML/XML parser")
-    (description "Fast & forgiving HTML/XML parser")
+    (description "Fast & forgiving HTML/XML parser.")
     (license license:expat)))
 
 (define-public node-http-ece-1.2.0
@@ -5436,7 +5574,7 @@
           (delete 'build))))
     (home-page "https://github.com/martinthomson/encrypted-content-encoding")
     (synopsis "Encrypted Content-Encoding for HTTP")
-    (description "Encrypted Content-Encoding for HTTP")
+    (description "Encrypted Content-Encoding for HTTP.")
     (license license:expat)))
 
 (define-public node-http-errors-2.0.1
@@ -5472,7 +5610,7 @@
                   node-depd))
     (home-page "https://github.com/jshttp/http-errors#readme")
     (synopsis "Create HTTP error objects")
-    (description "Create HTTP error objects")
+    (description "Create HTTP error objects.")
     (license license:expat)))
 
 (define-public node-http-proxy-agent-7.0.2
@@ -5482,8 +5620,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz")
+       (uri "https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz")
        (sha256
         (base32 "00kgi96l0vs04g2vl2xw3g53saxb4n9za2x23pbaiyrbm7x76pvq"))))
     (build-system node-build-system)
@@ -5506,7 +5643,7 @@
     (inputs (list node-agent-base-7.1.4 node-debug-4.4.3))
     (home-page "https://github.com/TooTallNate/proxy-agents#readme")
     (synopsis "An HTTP(s) proxy `http.Agent` implementation for HTTP")
-    (description "An HTTP(s) proxy `http.Agent` implementation for HTTP")
+    (description "An HTTP(s) proxy @code{http.Agent} implementation for HTTP.")
     (license license:expat)))
 
 (define-public node-iconv-lite-0.7.2
@@ -5586,9 +5723,11 @@
                                                   "typescript"))))))))
     (home-page "https://github.com/kaelzhang/node-ignore#readme")
     (synopsis
-     "Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others.")
+     (string-append "Ignore is a manager and filter for .gitignore rules, the one used "
+                    "by eslint, gitbook and many others."))
     (description
-     "Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others.")
+     "Ignore is a manager and filter for .gitignore rules, the one used by eslint,
+gitbook and many others.")
     (license license:expat)))
 
 (define-public node-immediate-3.0.6
@@ -5620,7 +5759,7 @@
                                                   "unreachable-branch-transform"))))))))
     (home-page "https://www.npmjs.com/package/node-immediate")
     (synopsis "A cross browser microtask library")
-    (description "A cross browser microtask library")
+    (description "A cross browser microtask library.")
     (license license:expat)))
 
 (define-public node-ini-1.3.8
@@ -5649,7 +5788,7 @@
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/isaacs/ini#readme")
     (synopsis "An ini encoder/decoder for node")
-    (description "An ini encoder/decoder for node")
+    (description "An ini encoder/decoder for node.")
     (license license:isc)))
 
 (define-public node-ip-address-10.2.0
@@ -5733,8 +5872,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz")
+       (uri "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz")
        (sha256
         (base32 "0dl2v4741w4lj36m2yg1h8qpvfbbxyfh7qkr1scah7ncrkiqdhks"))))
     (build-system node-build-system)
@@ -5774,7 +5912,7 @@
     (inputs (list node-minipass-7.1.3))
     (home-page "https://github.com/npm/fs-minipass#readme")
     (synopsis "fs read and write streams based on minipass")
-    (description "fs read and write streams based on minipass")
+    (description "@code{fs} read and write streams based on minipass.")
     (license license:isc)))
 
 (define-public node-isarray-1.0.0
@@ -5799,7 +5937,7 @@
               (modify-json (delete-dependencies '("tape"))))))))
     (home-page "https://github.com/juliangruber/isarray")
     (synopsis "Array#isArray for older browsers")
-    (description "Array#isArray for older browsers")
+    (description "Array#isArray for older browsers.")
     (license license:expat)))
 
 (define-public node-jiti-2.7.0
@@ -5821,75 +5959,77 @@
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@babel/core"
-                                                  "@babel/helper-module-imports"
-                                                  "@babel/helper-module-transforms"
-                                                  "@babel/helper-plugin-utils"
-                                                  "@babel/helper-simple-access"
-                                                  "@babel/plugin-proposal-decorators"
-                                                  "@babel/plugin-syntax-class-properties"
-                                                  "@babel/plugin-syntax-import-assertions"
-                                                  "@babel/plugin-syntax-jsx"
-                                                  "@babel/plugin-transform-explicit-resource-management"
-                                                  "@babel/plugin-transform-export-namespace-from"
-                                                  "@babel/plugin-transform-react-jsx"
-                                                  "@babel/plugin-transform-typescript"
-                                                  "@babel/preset-typescript"
-                                                  "@babel/template"
-                                                  "@babel/traverse"
-                                                  "@babel/types"
-                                                  "@rspack/cli"
-                                                  "@rspack/core"
-                                                  "@types/babel__core"
-                                                  "@types/babel__helper-module-imports"
-                                                  "@types/babel__helper-plugin-utils"
-                                                  "@types/babel__template"
-                                                  "@types/babel__traverse"
-                                                  "@types/node"
-                                                  "@typescript/native-preview"
-                                                  "@vitest/coverage-v8"
-                                                  "acorn"
-                                                  "babel-plugin-parameter-decorator"
-                                                  "changelogen"
-                                                  "config"
-                                                  "consola"
-                                                  "defu"
-                                                  "destr"
-                                                  "escape-string-regexp"
-                                                  "eslint"
-                                                  "eslint-config-unjs"
-                                                  "estree-walker"
-                                                  "etag"
-                                                  "fast-glob"
-                                                  "get-tsconfig"
-                                                  "is-installed-globally"
-                                                  "mime"
-                                                  "mitata"
-                                                  "mlly"
-                                                  "moment-timezone"
-                                                  "nano-jsx"
-                                                  "pathe"
-                                                  "pkg-types"
-                                                  "preact"
-                                                  "preact-render-to-string"
-                                                  "prettier"
-                                                  "react"
-                                                  "react-dom"
-                                                  "reflect-metadata"
-                                                  "rolldown"
-                                                  "solid-js"
-                                                  "std-env"
-                                                  "terser-webpack-plugin"
-                                                  "tinyexec"
-                                                  "ts-loader"
-                                                  "typescript"
-                                                  "vitest"
-                                                  "vue"
-                                                  "yoctocolors"
-                                                  "zod"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@babel/core"
+                  "@babel/helper-module-imports"
+                  "@babel/helper-module-transforms"
+                  "@babel/helper-plugin-utils"
+                  "@babel/helper-simple-access"
+                  "@babel/plugin-proposal-decorators"
+                  "@babel/plugin-syntax-class-properties"
+                  "@babel/plugin-syntax-import-assertions"
+                  "@babel/plugin-syntax-jsx"
+                  "@babel/plugin-transform-explicit-resource-management"
+                  "@babel/plugin-transform-export-namespace-from"
+                  "@babel/plugin-transform-react-jsx"
+                  "@babel/plugin-transform-typescript"
+                  "@babel/preset-typescript"
+                  "@babel/template"
+                  "@babel/traverse"
+                  "@babel/types"
+                  "@rspack/cli"
+                  "@rspack/core"
+                  "@types/babel__core"
+                  "@types/babel__helper-module-imports"
+                  "@types/babel__helper-plugin-utils"
+                  "@types/babel__template"
+                  "@types/babel__traverse"
+                  "@types/node"
+                  "@typescript/native-preview"
+                  "@vitest/coverage-v8"
+                  "acorn"
+                  "babel-plugin-parameter-decorator"
+                  "changelogen"
+                  "config"
+                  "consola"
+                  "defu"
+                  "destr"
+                  "escape-string-regexp"
+                  "eslint"
+                  "eslint-config-unjs"
+                  "estree-walker"
+                  "etag"
+                  "fast-glob"
+                  "get-tsconfig"
+                  "is-installed-globally"
+                  "mime"
+                  "mitata"
+                  "mlly"
+                  "moment-timezone"
+                  "nano-jsx"
+                  "pathe"
+                  "pkg-types"
+                  "preact"
+                  "preact-render-to-string"
+                  "prettier"
+                  "react"
+                  "react-dom"
+                  "reflect-metadata"
+                  "rolldown"
+                  "solid-js"
+                  "std-env"
+                  "terser-webpack-plugin"
+                  "tinyexec"
+                  "ts-loader"
+                  "typescript"
+                  "vitest"
+                  "vue"
+                  "yoctocolors"
+                  "zod"))))))))
     (home-page "https://github.com/unjs/jiti#readme")
     (synopsis "Runtime typescript and ESM support for Node.js")
-    (description "Runtime typescript and ESM support for Node.js")
+    (description "Runtime typescript and ESM support for Node.js.")
     (license license:expat)))
 
 (define-public node-jose-6.2.3
@@ -5911,9 +6051,11 @@
           (delete 'build))))
     (home-page "https://github.com/panva/jose")
     (synopsis
-     "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes")
+     (string-append "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare "
+                    "Workers, Deno, Bun, and other Web-interoperable runtimes"))
     (description
-     "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes")
+     "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun,
+and other Web-interoperable runtimes.")
     (license license:expat)))
 
 (define-public node-json-bigint-1.0.0
@@ -5939,7 +6081,7 @@
     (inputs (list node-bignumber-js-9.3.1))
     (home-page "https://github.com/sidorares/json-bigint#readme")
     (synopsis "JSON.parse with bigints support")
-    (description "JSON.parse with bigints support")
+    (description "JSON.parse with bigints support.")
     (license license:expat)))
 
 (define-public node-json-schema-to-ts-3.1.1
@@ -5949,8 +6091,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/json-schema-to-ts/-/json-schema-to-ts-3.1.1.tgz")
+       (uri "https://registry.npmjs.org/json-schema-to-ts/-/json-schema-to-ts-3.1.1.tgz")
        (sha256
         (base32 "0r639hff6d5z17lzkzqb0c8p1blpl97ssi7nx59qgjis8m74xwzn"))))
     (build-system node-build-system)
@@ -6000,7 +6141,7 @@
     (inputs (list node-ts-algebra-2.0.0 node-babel-runtime-7.29.2))
     (home-page "https://github.com/ThomasAribart/json-schema-to-ts#readme")
     (synopsis "Infer typescript types from your JSON schemas!")
-    (description "Infer typescript types from your JSON schemas!")
+    (description "Infer typescript types from your JSON schemas!.")
     (license license:expat)))
 
 (define-public node-json-schema-traverse-1.0.0
@@ -6011,7 +6152,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz")
+        (string-append "https://registry.npmjs.org/json-schema-traverse/-/"
+                       "json-schema-traverse-1.0.0.tgz"))
        (sha256
         (base32 "08cvg5wysj4r0ax2lvhx7j74l7da8w75klz5pmsc57zj5mi24ch2"))))
     (build-system node-build-system)
@@ -6027,7 +6169,7 @@
                                                   "pre-commit"))))))))
     (home-page "https://github.com/epoberezkin/json-schema-traverse#readme")
     (synopsis "Traverse JSON Schema passing each schema object to callback")
-    (description "Traverse JSON Schema passing each schema object to callback")
+    (description "Traverse JSON Schema passing each schema object to callback.")
     (license license:expat)))
 
 (define-public node-json-schema-typed-8.0.2
@@ -6037,8 +6179,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/json-schema-typed/-/json-schema-typed-8.0.2.tgz")
+       (uri "https://registry.npmjs.org/json-schema-typed/-/json-schema-typed-8.0.2.tgz")
        (sha256
         (base32 "1jbbs2nxga2rfg4hxcipg0zn7j5d3r9rjziz7c3w7x7wwhk43p77"))))
     (build-system node-build-system)
@@ -6048,8 +6189,7 @@
       #:phases
       #~(modify-phases %standard-phases
           (delete 'build))))
-    (home-page
-     "https://github.com/RemyRylan/json-schema-typed/tree/main/dist/node")
+    (home-page "https://github.com/RemyRylan/json-schema-typed/tree/main/dist/node")
     (synopsis
      "JSON Schema TypeScript definitions with complete inline documentation.")
     (description
@@ -6093,7 +6233,7 @@
                                                   "unicode-10.0.0"))))))))
     (home-page "http://json5.org/")
     (synopsis "JSON for Humans")
-    (description "JSON for Humans")
+    (description "JSON for Humans.")
     (license license:expat)))
 
 (define-public node-jszip-3.10.1
@@ -6134,8 +6274,8 @@
     (synopsis
      "Create, read and edit .zip files with JavaScript http://stuartk.com/jszip")
     (description
-     "Create, read and edit .zip files with JavaScript http://stuartk.com/jszip")
-    (license #f)))
+     "Create, read and edit .zip files with JavaScript @url{http://stuartk.com/jszip}.")
+    (license (list license:expat license:gpl3+))))
 
 (define-public node-jwa-2.0.1
   (package
@@ -6162,7 +6302,7 @@
                   node-ecdsa-sig-formatter-1.0.11 node-safe-buffer-5.2.1))
     (home-page "https://github.com/brianloveswords/node-jwa#readme")
     (synopsis "JWA implementation (supports all JWS algorithms)")
-    (description "JWA implementation (supports all JWS algorithms)")
+    (description "JWA implementation (supports all JWS algorithms).")
     (license license:expat)))
 
 (define-public node-jws-4.0.1
@@ -6188,7 +6328,7 @@
     (inputs (list node-safe-buffer-5.2.1 node-jwa-2.0.1))
     (home-page "https://github.com/brianloveswords/node-jws#readme")
     (synopsis "Implementation of JSON Web Signatures")
-    (description "Implementation of JSON Web Signatures")
+    (description "Implementation of JSON Web Signatures.")
     (license license:expat)))
 
 (define-public node-kysely-0.29.2
@@ -6210,44 +6350,46 @@
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@arethetypeswrong/cli"
-                                                  "@ark/attest"
-                                                  "@electric-sql/pglite"
-                                                  "@types/better-sqlite3"
-                                                  "@types/chai"
-                                                  "@types/chai-as-promised"
-                                                  "@types/mocha"
-                                                  "@types/node"
-                                                  "@types/pg"
-                                                  "@types/pg-cursor"
-                                                  "@types/prototype-pollution-vulnerable-lodash.merge-dont-upgrade"
-                                                  "@types/semver"
-                                                  "@types/sinon"
-                                                  "better-sqlite3"
-                                                  "chai"
-                                                  "chai-as-promised"
-                                                  "esbuild"
-                                                  "jsr"
-                                                  "mocha"
-                                                  "mysql2"
-                                                  "pathe"
-                                                  "pg"
-                                                  "pg-cursor"
-                                                  "playwright"
-                                                  "prettier"
-                                                  "prototype-pollution-vulnerable-lodash.merge-dont-upgrade"
-                                                  "remeda"
-                                                  "semver"
-                                                  "sinon"
-                                                  "std-env"
-                                                  "tarn"
-                                                  "tedious"
-                                                  "tsd"
-                                                  "tsx"
-                                                  "typescript"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@arethetypeswrong/cli"
+                  "@ark/attest"
+                  "@electric-sql/pglite"
+                  "@types/better-sqlite3"
+                  "@types/chai"
+                  "@types/chai-as-promised"
+                  "@types/mocha"
+                  "@types/node"
+                  "@types/pg"
+                  "@types/pg-cursor"
+                  "@types/prototype-pollution-vulnerable-lodash.merge-dont-upgrade"
+                  "@types/semver"
+                  "@types/sinon"
+                  "better-sqlite3"
+                  "chai"
+                  "chai-as-promised"
+                  "esbuild"
+                  "jsr"
+                  "mocha"
+                  "mysql2"
+                  "pathe"
+                  "pg"
+                  "pg-cursor"
+                  "playwright"
+                  "prettier"
+                  "prototype-pollution-vulnerable-lodash.merge-dont-upgrade"
+                  "remeda"
+                  "semver"
+                  "sinon"
+                  "std-env"
+                  "tarn"
+                  "tedious"
+                  "tsd"
+                  "tsx"
+                  "typescript"))))))))
     (home-page "https://kysely.dev")
     (synopsis "Type safe SQL query builder")
-    (description "Type safe SQL query builder")
+    (description "Type safe SQL query builder.")
     (license license:expat)))
 
 (define-public node-lie-3.3.0
@@ -6290,7 +6432,7 @@
     (inputs (list node-immediate-3.0.6))
     (home-page "https://github.com/calvinmetcalf/lie#readme")
     (synopsis "A basic but performant promise implementation")
-    (description "A basic but performant promise implementation")
+    (description "A basic but performant promise implementation.")
     (license license:expat)))
 
 (define-public node-linkedom-0.18.12
@@ -6336,7 +6478,7 @@
                   node-canvas-3.2.3))
     (home-page "https://github.com/WebReflection/linkedom#readme")
     (synopsis "A triple-linked lists based DOM implementation")
-    (description "A triple-linked lists based DOM implementation")
+    (description "A triple-linked lists based DOM implementation.")
     (license license:isc)))
 
 (define-public node-linkify-it-5.0.0
@@ -6375,7 +6517,7 @@
     (inputs (list node-uc-micro-2.1.0))
     (home-page "https://github.com/markdown-it/linkify-it#readme")
     (synopsis "Links recognition library with FULL unicode support")
-    (description "Links recognition library with FULL unicode support")
+    (description "Links recognition library with FULL unicode support.")
     (license license:expat)))
 
 (define-public node-locate-path-5.0.0
@@ -6401,7 +6543,7 @@
     (inputs (list node-p-locate-4.1.0))
     (home-page "https://github.com/sindresorhus/locate-path#readme")
     (synopsis "Get the first path that exists on disk of multiple paths")
-    (description "Get the first path that exists on disk of multiple paths")
+    (description "Get the first path that exists on disk of multiple paths.")
     (license license:expat)))
 
 (define-public node-long-5.3.2
@@ -6479,8 +6621,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@lydell/node-pty/-/node-pty-1.2.0-beta.12.tgz")
+       (uri "https://registry.npmjs.org/@lydell/node-pty/-/node-pty-1.2.0-beta.12.tgz")
        (sha256
         (base32 "08zlc75pzyhl2yirzf2qzg2rfbmqb3lydwbxhycdzq5yjdlwwsfc"))))
     (build-system node-build-system)
@@ -6580,7 +6721,7 @@
                                                   "mocha" "rollup"))))))))
     (home-page "https://github.com/markdown-it/mdurl#readme")
     (synopsis "URL utilities for markdown-it")
-    (description "URL utilities for markdown-it")
+    (description "URL utilities for markdown-it.")
     (license license:expat)))
 
 (define-public node-mime-types-3.0.2
@@ -6624,8 +6765,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz")
+       (uri "https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz")
        (sha256
         (base32 "0m6xcg030cw88cja84avw63q3jkvqgbdp74xvs1p3m2w2my9n7ij"))))
     (build-system node-build-system)
@@ -6645,7 +6785,7 @@
                                                   "xo"))))))))
     (home-page "https://github.com/sindresorhus/mimic-response#readme")
     (synopsis "Mimic a Node.js HTTP response stream")
-    (description "Mimic a Node.js HTTP response stream")
+    (description "Mimic a Node.js HTTP response stream.")
     (license license:expat)))
 
 (define-public node-minimalistic-assert-1.0.1
@@ -6656,7 +6796,8 @@
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/minimalistic-assert/-/minimalistic-assert-1.0.1.tgz")
+        (string-append "https://registry.npmjs.org/minimalistic-assert/-/"
+                       "minimalistic-assert-1.0.1.tgz"))
        (sha256
         (base32 "187k0gdixs2zqkfvv6lm72w90c15rin2kx2zkyly7nyn8z4j4rgi"))))
     (build-system node-build-system)
@@ -6667,8 +6808,9 @@
       #~(modify-phases %standard-phases
           (delete 'build))))
     (home-page "https://github.com/calvinmetcalf/minimalistic-assert")
-    (synopsis "minimalistic-assert ===")
-    (description "minimalistic-assert ===")
+    (synopsis "Minimal assert function")
+    (description
+     "Minimal assert function that throws an error when a condition is false.")
     (license license:isc)))
 
 (define-public node-minimatch-10.2.5
@@ -6707,7 +6849,7 @@
     (inputs (list node-brace-expansion-5.0.6))
     (home-page "https://github.com/isaacs/minimatch#readme")
     (synopsis "a glob matcher in javascript")
-    (description "a glob matcher in javascript")
+    (description "A glob matcher in javascript.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-minimist
@@ -6738,8 +6880,9 @@
                                                   "@ljharb/eslint-config"))))))))
     (home-page "https://github.com/minimistjs/minimist")
     (synopsis "Parse argument options")
-    (description "Parse argument options")
-    (license license:expat)))
+    (description "Parse argument options.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-minipass-7.1.3
   (package
@@ -6778,7 +6921,7 @@
                                                   "typedoc"))))))))
     (home-page "https://github.com/isaacs/minipass#readme")
     (synopsis "minimal implementation of a PassThrough stream")
-    (description "minimal implementation of a PassThrough stream")
+    (description "Minimal implementation of a PassThrough stream.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-minizlib-3.1.0
@@ -6827,9 +6970,11 @@
     (inputs (list node-minipass-7.1.3))
     (home-page "https://github.com/isaacs/minizlib#readme")
     (synopsis
-     "A small fast zlib stream built on [minipass](http://npm.im/minipass) and Node.js's zlib binding.")
+     (string-append "A small fast zlib stream built on "
+                    "[minipass](http://npm.im/minipass) and Node.js's zlib binding."))
     (description
-     "A small fast zlib stream built on [minipass](http://npm.im/minipass) and Node.js's zlib binding.")
+     "A small fast zlib stream built on @uref{http://npm.im/minipass,minipass} and
+Node.js's zlib binding.")
     (license license:expat)))
 
 (define-public node-mistralai-mistralai-2.2.1
@@ -6839,8 +6984,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@mistralai/mistralai/-/mistralai-2.2.1.tgz")
+       (uri "https://registry.npmjs.org/@mistralai/mistralai/-/mistralai-2.2.1.tgz")
        (sha256
         (base32 "1fr29qbbyzcvq08sw6r0599bxxralms30gz2kc7qqdlfngy1c79g"))))
     (build-system node-build-system)
@@ -6858,7 +7002,7 @@
     (inputs (list node-zod-to-json-schema-3.25.2 node-zod-4.4.3 node-ws-8.21.0))
     (home-page "https://github.com/mistralai/client-ts#readme")
     (synopsis "TypeScript client library for the Mistral AI API")
-    (description "TypeScript client library for the Mistral AI API")
+    (description "TypeScript client library for the Mistral AI API.")
     (license license:asl2.0)))
 
 (define-public node-mkdirp-classic-0.5.3
@@ -6868,8 +7012,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz")
+       (uri "https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz")
        (sha256
         (base32 "0ijj0y0ajccyfxfck4iq5yfkhlwcqipg2i1z9idlmk5mz56v9g19"))))
     (build-system node-build-system)
@@ -6881,7 +7024,7 @@
           (delete 'build))))
     (home-page "https://github.com/mafintosh/mkdirp-classic")
     (synopsis "Mirror of mkdirp 0.5.2")
-    (description "Mirror of mkdirp 0.5.2")
+    (description "Mirror of mkdirp 0.5.2.")
     (license license:expat)))
 
 (define-public node-modelcontextprotocol-sdk-1.29.0
@@ -6891,8 +7034,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.29.0.tgz")
+       (uri "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.29.0.tgz")
        (sha256
         (base32 "0v09ddnk77y2gxcazjxjks3bbsnk2zi4ifyqlm2fg2i8r874fl8w"))))
     (build-system node-build-system)
@@ -6959,7 +7101,7 @@
                   node-cfworker-json-schema-4.1.1))
     (home-page "https://modelcontextprotocol.io")
     (synopsis "Model Context Protocol implementation for TypeScript")
-    (description "Model Context Protocol implementation for TypeScript")
+    (description "Model Context Protocol implementation for TypeScript.")
     (license license:expat)))
 
 (define-public node-mozilla-readability-0.6.0
@@ -6969,8 +7111,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@mozilla/readability/-/readability-0.6.0.tgz")
+       (uri "https://registry.npmjs.org/@mozilla/readability/-/readability-0.6.0.tgz")
        (sha256
         (base32 "06frg9i7ajd4w0m5yn0x5lkd535msmkdrsjxj91valdd1p2kqg3d"))))
     (build-system node-build-system)
@@ -7009,8 +7150,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz")
+       (uri "https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz")
        (sha256
         (base32 "17ka0j4yhfm15asnzi7rjz5qkaikzarlxkfdvx6nqh6hcqxn75x5"))))
     (build-system node-build-system)
@@ -7028,7 +7168,7 @@
     (synopsis
      "A set of utilities to assist developers of tools that build N-API native add-ons")
     (description
-     "A set of utilities to assist developers of tools that build N-API native add-ons")
+     "A set of utilities to assist developers of tools that build N-API native add-ons.")
     (license license:expat)))
 
 (define-public node-next
@@ -7129,8 +7269,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@nodable/entities/-/entities-2.1.0.tgz")
+       (uri "https://registry.npmjs.org/@nodable/entities/-/entities-2.1.0.tgz")
        (sha256
         (base32 "13aiwcxyma79khgisbsna0i0rg886fg8a42na3jyq64syl2l71lw"))))
     (build-system node-build-system)
@@ -7147,7 +7286,7 @@
     (synopsis
      "Entity parser for XML, HTML, External entites with security and NCR control")
     (description
-     "Entity parser for XML, HTML, External entites with security and NCR control")
+     "Entity parser for XML, HTML, External entites with security and NCR control.")
     (license license:expat)))
 
 (define-public node-node-abi-3.92.0
@@ -7186,8 +7325,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz")
+       (uri "https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz")
        (sha256
         (base32 "10hzqyn8vxz16gmh4hwdxzw3kn83krkypc0wgb8hqz4pbb8ma15i"))))
     (build-system node-build-system)
@@ -7213,7 +7351,7 @@
                                                   "eslint-config-semistandard"))))))))
     (home-page "https://github.com/nodejs/node-addon-api")
     (synopsis "Node.js API (Node-API)")
-    (description "Node.js API (Node-API)")
+    (description "Node.js API (Node-API).")
     (license license:expat)))
 
 (define-public node-node-addon-api-8.8.0
@@ -7223,8 +7361,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.8.0.tgz")
+       (uri "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.8.0.tgz")
        (sha256
         (base32 "1ibnphalbrf7gn477yla6dvc4ll2w9dcq8ayhlcvra1mh8d8ylkj"))))
     (build-system node-build-system)
@@ -7245,7 +7382,7 @@
                                                   "semver"))))))))
     (home-page "https://github.com/nodejs/node-addon-api")
     (synopsis "Node.js API (Node-API)")
-    (description "Node.js API (Node-API)")
+    (description "Node.js API (Node-API).")
     (license license:expat)))
 
 (define-public node-node-domexception-1.0.0
@@ -7255,8 +7392,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz")
+       (uri "https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz")
        (sha256
         (base32 "0wf9c2mxlzvr2cjwdlg1kgml40idsdyccaswp03pi2ch909k98pb"))))
     (build-system node-build-system)
@@ -7268,7 +7404,7 @@
           (delete 'build))))
     (home-page "https://github.com/jimmywarting/node-domexception#readme")
     (synopsis "An implementation of the DOMException class from NodeJS")
-    (description "An implementation of the DOMException class from NodeJS")
+    (description "An implementation of the DOMException class from NodeJS.")
     (license license:expat)))
 
 (define-public node-node-edge-tts-1.2.10
@@ -7278,8 +7414,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/node-edge-tts/-/node-edge-tts-1.2.10.tgz")
+       (uri "https://registry.npmjs.org/node-edge-tts/-/node-edge-tts-1.2.10.tgz")
        (sha256
         (base32 "00dy98cnjrcd5l3mkk075lgi8n4m8yvh47cdbx9g5ycndhsdljp4"))))
     (build-system node-build-system)
@@ -7297,9 +7432,11 @@
                   node-https-proxy-agent))
     (home-page "https://github.com/SchneeHertz/node-edge-tts")
     (synopsis
-     "node-edge-tts is a module that using Microsoft Edge's online TTS (Text-to-Speech) service on the Node.js")
+     (string-append "node-edge-tts is a module that using Microsoft Edge's online TTS "
+                    "(Text-to-Speech) service on the Node.js"))
     (description
-     "node-edge-tts is a module that using Microsoft Edge's online TTS (Text-to-Speech) service on the Node.js")
+     "@code{node-edge-tts} is a module that using Microsoft Edge's online TTS
+(Text-to-Speech) service on the Node.js.")
     (license license:expat)))
 
 (define-public node-node-fetch-3.3.2
@@ -7341,7 +7478,7 @@
                   node-data-uri-to-buffer-4.0.1))
     (home-page "https://github.com/node-fetch/node-fetch")
     (synopsis "A light-weight module that brings Fetch API to node.js")
-    (description "A light-weight module that brings Fetch API to node.js")
+    (description "A light-weight module that brings Fetch API to node.js.")
     (license license:expat)))
 
 (define-public node-nth-check-2.1.1
@@ -7370,16 +7507,18 @@
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("jest" "eslint"
-                                                  "ts-jest"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/jest"
-                                                  "@types/node"
-                                                  "@types/boolbase"
-                                                  "eslint-config-prettier"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("jest" "eslint"
+                  "ts-jest"
+                  "prettier"
+                  "typescript"
+                  "@types/jest"
+                  "@types/node"
+                  "@types/boolbase"
+                  "eslint-config-prettier"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-boolbase-1.0.0))
     (home-page "https://github.com/fb55/nth-check")
     (synopsis
@@ -7410,7 +7549,7 @@
               (modify-json (delete-dependencies '("ws" "zod"))))))))
     (home-page "https://www.npmjs.com/package/node-openai")
     (synopsis "The official TypeScript library for the OpenAI API")
-    (description "The official TypeScript library for the OpenAI API")
+    (description "The official TypeScript library for the OpenAI API.")
     (license license:asl2.0)))
 
 (define-public node-openai-6.38.0
@@ -7435,7 +7574,7 @@
               (modify-json (delete-dependencies '("ws" "zod"))))))))
     (home-page "https://github.com/openai/openai-node#readme")
     (synopsis "The official TypeScript library for the OpenAI API")
-    (description "The official TypeScript library for the OpenAI API")
+    (description "The official TypeScript library for the OpenAI API.")
     (license license:asl2.0)))
 
 (define-public node-openclaw
@@ -7465,9 +7604,11 @@
                                                   "@vitest/coverage-v8"))))))))
     (home-page "https://github.com/openclaw/fs-safe#readme")
     (synopsis
-     "Capability-style filesystem roots for Node.js apps that handle untrusted relative paths.")
+     (string-append "Capability-style filesystem roots for Node.js apps that handle "
+                    "untrusted relative paths."))
     (description
-     "Capability-style filesystem roots for Node.js apps that handle untrusted relative paths.")
+     "Capability-style filesystem roots for Node.js apps that handle untrusted relative
+paths.")
     (license license:expat)))
 
 (define-public node-openclaw-proxyline-0.3.3
@@ -7477,8 +7618,7 @@
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@openclaw/proxyline/-/proxyline-0.3.3.tgz")
+       (uri "https://registry.npmjs.org/@openclaw/proxyline/-/proxyline-0.3.3.tgz")
        (sha256
         (base32 "1czxlkbd8875k3wjmv7zd9vfrxc447plwgbw5yagv76i3i0qcxr3"))))
     (build-system node-build-system)
@@ -7581,9 +7721,9 @@
     (home-page "https://opencode.ai")
     (synopsis "AI coding agent for the terminal")
     (description
-     "OpenCode is an AI coding agent for the terminal.  This package installs
-the upstream pre-built OpenCode executable and adapts it to Guix by patching
-its dynamic linker and using Guix-provided runtime tools.")
+     "OpenCode is an AI coding agent for the terminal.  This package installs the
+upstream pre-built OpenCode executable and adapts it to Guix by patching its
+dynamic linker and using Guix-provided runtime tools.")
     (license license:expat)))
 
 (define-public node-p-limit-2.3.0
@@ -7616,7 +7756,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "Run multiple promise-returning & async functions with limited concurrency")
     (description
-     "Run multiple promise-returning & async functions with limited concurrency")
+     "Run multiple promise-returning & async functions with limited concurrency.")
     (license license:expat)))
 
 (define-public node-p-locate-4.1.0
@@ -7645,7 +7785,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "Get the first fulfilled promise that satisfies the provided testing function")
     (description
-     "Get the first fulfilled promise that satisfies the provided testing function")
+     "Get the first fulfilled promise that satisfies the provided testing function.")
     (license license:expat)))
 
 (define-public node-p-retry-4.6.2
@@ -7671,7 +7811,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (inputs (list node-types-retry-0.12.0 node-retry-0.13.1))
     (home-page "https://github.com/sindresorhus/p-retry#readme")
     (synopsis "Retry a promise-returning or async function")
-    (description "Retry a promise-returning or async function")
+    (description "Retry a promise-returning or async function.")
     (license license:expat)))
 
 (define-public node-p-try-2.2.0
@@ -7696,7 +7836,7 @@ its dynamic linker and using Guix-provided runtime tools.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/p-try#readme")
     (synopsis "`Start a promise chain")
-    (description "`Start a promise chain")
+    (description "`Start a promise chain.")
     (license license:expat)))
 
 (define-public node-pako-1.0.11
@@ -7732,8 +7872,8 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "zlib port to javascript - fast, modularized, with browser support")
     (description
-     "zlib port to javascript - fast, modularized, with browser support")
-    (license #f)))
+     "Zlib port to javascript - fast, modularized, with browser support.")
+    (license (list license:expat license:zlib))))
 
 (define-public node-partial-json-0.1.7
   (package
@@ -7759,7 +7899,7 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "vitest"))))))))
     (home-page "https://promplate.dev/partial-json-parser")
     (synopsis "Parse partial JSON generated by LLM")
-    (description "Parse partial JSON generated by LLM")
+    (description "Parse partial JSON generated by LLM.")
     (license license:expat)))
 
 (define-public node-path-exists-4.0.0
@@ -7784,7 +7924,7 @@ its dynamic linker and using Guix-provided runtime tools.")
               (modify-json (delete-dependencies '("xo" "ava" "tsd"))))))))
     (home-page "https://github.com/sindresorhus/path-exists#readme")
     (synopsis "Check if a path exists")
-    (description "Check if a path exists")
+    (description "Check if a path exists.")
     (license license:expat)))
 
 (define-public node-path-expression-matcher-1.5.0
@@ -7795,7 +7935,8 @@ its dynamic linker and using Guix-provided runtime tools.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.5.0.tgz")
+        (string-append "https://registry.npmjs.org/path-expression-matcher/-/"
+                       "path-expression-matcher-1.5.0.tgz"))
        (sha256
         (base32 "0wxix71mpn0wk4nam7wqxbd4024z216bfvyg4w46dr6s6dzzyl8k"))))
     (build-system node-build-system)
@@ -7819,12 +7960,11 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "typescript"
                                                   "webpack"
                                                   "webpack-cli"))))))))
-    (home-page
-     "https://github.com/NaturalIntelligence/path-expression-matcher#readme")
+    (home-page "https://github.com/NaturalIntelligence/path-expression-matcher#readme")
     (synopsis
      "Efficient path tracking and pattern matching for XML/JSON parsers")
     (description
-     "Efficient path tracking and pattern matching for XML/JSON parsers")
+     "Efficient path tracking and pattern matching for XML/JSON parsers.")
     (license license:expat)))
 
 (define-public node-path-key-3.1.1
@@ -7850,7 +7990,7 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "xo"))))))))
     (home-page "https://github.com/sindresorhus/path-key#readme")
     (synopsis "Get the PATH environment variable key cross-platform")
-    (description "Get the PATH environment variable key cross-platform")
+    (description "Get the PATH environment variable key cross-platform.")
     (license license:expat)))
 
 (define-public node-path-scurry-2.0.2
@@ -7909,7 +8049,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (inputs (list node-minipass-7.1.3 node-lru-cache-11.5.0))
     (home-page "https://github.com/isaacs/path-scurry#readme")
     (synopsis "walk paths fast and efficiently")
-    (description "walk paths fast and efficiently")
+    (description "Walk paths fast and efficiently.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-pdfjs-dist-5.7.284
@@ -7941,8 +8081,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz")
+       (uri "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz")
        (sha256
         (base32 "0w7a7gzxrn5widngl5w358kfi68njp121ig77p8n4mf0bfpbpz6i"))))
     (build-system node-build-system)
@@ -7961,7 +8100,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair")
     (description
-     "Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair")
+     "Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair.")
     (license license:expat)))
 
 (define-public node-playwright-core-1.60.0
@@ -7971,8 +8110,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/playwright-core/-/playwright-core-1.60.0.tgz")
+       (uri "https://registry.npmjs.org/playwright-core/-/playwright-core-1.60.0.tgz")
        (sha256
         (base32 "1gr5baf9877r718wagk4x8awkhgclw73b5n9nlga942ylwdzh7cb"))))
     (build-system node-build-system)
@@ -7984,7 +8122,7 @@ its dynamic linker and using Guix-provided runtime tools.")
           (delete 'build))))
     (home-page "https://playwright.dev")
     (synopsis "A high-level API to automate web browsers")
-    (description "A high-level API to automate web browsers")
+    (description "A high-level API to automate web browsers.")
     (license license:asl2.0)))
 
 (define-public node-pngjs-5.0.0
@@ -8027,9 +8165,11 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "tape"))))))))
     (home-page "https://github.com/lukeapage/pngjs")
     (synopsis
-     "PNG encoder/decoder in pure JS, supporting any bit size & interlace, async & sync with full test suite.")
+     (string-append "PNG encoder/decoder in pure JS, supporting any bit size & "
+                    "interlace, async & sync with full test suite."))
     (description
-     "PNG encoder/decoder in pure JS, supporting any bit size & interlace, async & sync with full test suite.")
+     "PNG encoder/decoder in pure JS, supporting any bit size & interlace, async & sync
+with full test suite.")
     (license license:expat)))
 
 (define-public node-prebuild-install-7.1.3
@@ -8039,8 +8179,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz")
+       (uri "https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz")
        (sha256
         (base32 "1azr614z2qdb67swy33ngiwkhns0c0jkdjj84xjhlk62ygnbhhb7"))))
     (build-system node-build-system)
@@ -8072,9 +8211,11 @@ its dynamic linker and using Guix-provided runtime tools.")
                   node-rc-1.2.8))
     (home-page "https://github.com/prebuild/prebuild-install")
     (synopsis
-     "A command line tool to easily install prebuilt binaries for multiple version of node/iojs on a specific platform")
+     (string-append "A command line tool to easily install prebuilt binaries for "
+                    "multiple version of node/iojs on a specific platform"))
     (description
-     "A command line tool to easily install prebuilt binaries for multiple version of node/iojs on a specific platform")
+     "A command line tool to easily install prebuilt binaries for multiple version of
+node/iojs on a specific platform.")
     (license license:expat)))
 
 (define-public node-process-nextick-args-2.0.1
@@ -8085,7 +8226,8 @@ its dynamic linker and using Guix-provided runtime tools.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz")
+        (string-append "https://registry.npmjs.org/process-nextick-args/-/"
+                       "process-nextick-args-2.0.1.tgz"))
        (sha256
         (base32 "16w8m2ycy5s4ykgdfg97qxa67gfvkh6x3vdwfsncafyj4p3zhns2"))))
     (build-system node-build-system)
@@ -8100,7 +8242,7 @@ its dynamic linker and using Guix-provided runtime tools.")
               (modify-json (delete-dependencies '("tap"))))))))
     (home-page "https://github.com/calvinmetcalf/process-nextick-args")
     (synopsis "process.nextTick but always with args")
-    (description "process.nextTick but always with args")
+    (description "@code{process.nextTick} but always with args.")
     (license license:expat)))
 
 (define-public node-protobufjs-7.6.1
@@ -8243,8 +8385,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz")
+       (uri "https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz")
        (sha256
         (base32 "06f1w67bgnw3zr7hbhv0yfbzz5mwbqsnc1jyri5zmwh9ha5qfh80"))))
     (build-system node-build-system)
@@ -8294,8 +8435,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@protobufjs/codegen/-/codegen-2.0.5.tgz")
+       (uri "https://registry.npmjs.org/@protobufjs/codegen/-/codegen-2.0.5.tgz")
        (sha256
         (base32 "009sl5cds5r1ikixc091pib9mvysiscl3a2h4hxa5jqv4b8zxfi0"))))
     (build-system node-build-system)
@@ -8318,7 +8458,8 @@ its dynamic linker and using Guix-provided runtime tools.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@protobufjs/eventemitter/-/eventemitter-1.1.1.tgz")
+        (string-append "https://registry.npmjs.org/@protobufjs/eventemitter/-/"
+                       "eventemitter-1.1.1.tgz"))
        (sha256
         (base32 "0z3r58vyqxn745pq700l9w1l1gif6n785ldd3lf7fbh6ny6bjdjm"))))
     (build-system node-build-system)
@@ -8385,9 +8526,11 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "ieee754" "istanbul" "tape"))))))))
     (home-page "https://github.com/dcodeIO/protobuf.js#readme")
     (synopsis
-     "Reads / writes floats / doubles from / to buffers in both modern and ancient browsers.")
+     (string-append "Reads / writes floats / doubles from / to buffers in both modern "
+                    "and ancient browsers."))
     (description
-     "Reads / writes floats / doubles from / to buffers in both modern and ancient browsers.")
+     "Reads / writes floats / doubles from / to buffers in both modern and ancient
+browsers.")
     (license license:bsd-3)))
 
 (define-public node-protobufjs-inquire-1.1.2
@@ -8397,8 +8540,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@protobufjs/inquire/-/inquire-1.1.2.tgz")
+       (uri "https://registry.npmjs.org/@protobufjs/inquire/-/inquire-1.1.2.tgz")
        (sha256
         (base32 "1am7m1ikj4b0yi0w7hhiivixrqxjji0h802d89ql51qrw6s85lra"))))
     (build-system node-build-system)
@@ -8517,7 +8659,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "pipe streams together and close all of them if one of them closes")
     (description
-     "pipe streams together and close all of them if one of them closes")
+     "Pipe streams together and close all of them if one of them closes.")
     (license license:expat)))
 
 (define-public node-punycode-js-2.3.1
@@ -8542,9 +8684,11 @@ its dynamic linker and using Guix-provided runtime tools.")
               (modify-json (delete-dependencies '("codecov" "nyc" "mocha"))))))))
     (home-page "https://mths.be/punycode")
     (synopsis
-     "A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and works on nearly all JavaScript platforms.")
+     (string-append "A robust Punycode converter that fully complies to RFC 3492 and RFC "
+                    "5891, and works on nearly all JavaScript platforms."))
     (description
-     "A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and works on nearly all JavaScript platforms.")
+     "A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and
+works on nearly all JavaScript platforms.")
     (license license:expat)))
 
 (define-public node-qrcode-1.5.4
@@ -8586,7 +8730,8 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "QRCode / 2d Barcode api with both server side and client side support using canvas")
     (description
-     "QRCode / 2d Barcode api with both server side and client side support using canvas")
+     "QRCode / 2d Barcode api with both server side and client side support using
+canvas.")
     (license license:expat)))
 
 (define-public node-qs-6.14.1
@@ -8645,7 +8790,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "A querystring parser that supports nesting and arrays, with a depth limit")
     (description
-     "A querystring parser that supports nesting and arrays, with a depth limit")
+     "A querystring parser that supports nesting and arrays, with a depth limit.")
     (license license:bsd-3)))
 
 (define-public node-qs-6.15.2
@@ -8704,7 +8849,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "A querystring parser that supports nesting and arrays, with a depth limit")
     (description
-     "A querystring parser that supports nesting and arrays, with a depth limit")
+     "A querystring parser that supports nesting and arrays, with a depth limit.")
     (license license:bsd-3)))
 
 (define-public node-quickjs-wasi-2.2.0
@@ -8741,9 +8886,11 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "@changesets/changelog-github"))))))))
     (home-page "https://github.com/vercel-labs/quickjs-wasi#readme")
     (synopsis
-     "Snapshotable JavaScript runtime via WebAssembly. QuickJS-NG compiled to WASM with snapshot/restore support.")
+     (string-append "Snapshotable JavaScript runtime via WebAssembly. QuickJS-NG "
+                    "compiled to WASM with snapshot/restore support."))
     (description
-     "Snapshotable JavaScript runtime via WebAssembly. QuickJS-NG compiled to WASM with snapshot/restore support.")
+     "Snapshotable JavaScript runtime via WebAssembly.  QuickJS-NG compiled to WASM with
+snapshot/restore support.")
     (license license:expat)))
 
 (define-public node-raw-body-3.0.2
@@ -8801,8 +8948,8 @@ its dynamic linker and using Guix-provided runtime tools.")
                   node-minimist node-ini-1.3.8))
     (home-page "https://github.com/dominictarr/rc#readme")
     (synopsis "hardwired configuration loader")
-    (description "hardwired configuration loader")
-    (license #f)))
+    (description "Hardwired configuration loader.")
+    (license (list license:bsd-2 license:expat license:asl2.0))))
 
 (define-public node-diff
   (package
@@ -8823,45 +8970,48 @@ its dynamic linker and using Guix-provided runtime tools.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("chai" "grunt"
-                                                  "karma"
-                                                  "mocha"
-                                                  "eslint"
-                                                  "rollup"
-                                                  "semver"
-                                                  "webpack"
-                                                  "istanbul"
-                                                  "grunt-cli"
-                                                  "@babel/cli"
-                                                  "grunt-exec"
-                                                  "@babel/core"
-                                                  "grunt-babel"
-                                                  "grunt-karma"
-                                                  "karma-mocha"
-                                                  "babel-eslint"
-                                                  "babel-loader"
-                                                  "grunt-eslint"
-                                                  "grunt-webpack"
-                                                  "karma-webpack"
-                                                  "@colors/colors"
-                                                  "@babel/register"
-                                                  "grunt-mocha-test"
-                                                  "@babel/preset-env"
-                                                  "grunt-contrib-copy"
-                                                  "webpack-dev-server"
-                                                  "grunt-contrib-clean"
-                                                  "grunt-contrib-watch"
-                                                  "rollup-plugin-babel"
-                                                  "grunt-contrib-uglify"
-                                                  "grunt-mocha-istanbul"
-                                                  "karma-mocha-reporter"
-                                                  "karma-chrome-launcher"
-                                                  "karma-sourcemap-loader"
-                                                  "@babel/plugin-transform-modules-commonjs"))))))))
+              (modify-json
+               (delete-dependencies
+                '("chai" "grunt"
+                  "karma"
+                  "mocha"
+                  "eslint"
+                  "rollup"
+                  "semver"
+                  "webpack"
+                  "istanbul"
+                  "grunt-cli"
+                  "@babel/cli"
+                  "grunt-exec"
+                  "@babel/core"
+                  "grunt-babel"
+                  "grunt-karma"
+                  "karma-mocha"
+                  "babel-eslint"
+                  "babel-loader"
+                  "grunt-eslint"
+                  "grunt-webpack"
+                  "karma-webpack"
+                  "@colors/colors"
+                  "@babel/register"
+                  "grunt-mocha-test"
+                  "@babel/preset-env"
+                  "grunt-contrib-copy"
+                  "webpack-dev-server"
+                  "grunt-contrib-clean"
+                  "grunt-contrib-watch"
+                  "rollup-plugin-babel"
+                  "grunt-contrib-uglify"
+                  "grunt-mocha-istanbul"
+                  "karma-mocha-reporter"
+                  "karma-chrome-launcher"
+                  "karma-sourcemap-loader"
+                  "@babel/plugin-transform-modules-commonjs"))))))))
     (home-page "https://www.npmjs.com/package/node-diff")
     (synopsis "A JavaScript text diff implementation.")
     (description "A JavaScript text diff implementation.")
-    (license license:bsd-3)))
+    (license license:bsd-3)
+    (properties '((hidden? . #t)))))
 
 (define-public node-meow
   (package
@@ -8910,7 +9060,7 @@ its dynamic linker and using Guix-provided runtime tools.")
                                                   "@rollup/plugin-node-resolve"))))))))
     (home-page "https://github.com/sindresorhus/meow")
     (synopsis "CLI app helper")
-    (description "CLI app helper")
+    (description "CLI app helper.")
     (license license:expat)))
 
 (define-public node-readable-stream-2.3.8
@@ -8920,8 +9070,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz")
+       (uri "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz")
        (sha256
         (base32 "0cm5g4a5mfqb5im98mzv5y3dpv377bws6wlgpv5wk2pn90wn2j0n"))))
     (build-system node-build-system)
@@ -8949,7 +9098,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (home-page "https://github.com/nodejs/readable-stream#readme")
     (synopsis "Streams3, a user-land copy of the stream library from Node.js")
     (description
-     "Streams3, a user-land copy of the stream library from Node.js")
+     "Streams3, a user-land copy of the stream library from Node.js.")
     (license license:expat)))
 
 (define-public node-readable-stream-3.6.2
@@ -8959,8 +9108,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz")
+       (uri "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz")
        (sha256
         (base32 "0pdb0mrh95ks672ikgj8frx9nh078bfyngknj70ak2iibv06dn7d"))))
     (build-system node-build-system)
@@ -8996,7 +9144,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (home-page "https://github.com/nodejs/readable-stream#readme")
     (synopsis "Streams3, a user-land copy of the stream library from Node.js")
     (description
-     "Streams3, a user-land copy of the stream library from Node.js")
+     "Streams3, a user-land copy of the stream library from Node.js.")
     (license license:expat)))
 
 (define-public node-readdirp-5.0.0
@@ -9028,7 +9176,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (home-page "https://github.com/paulmillr/readdirp")
     (synopsis "Recursive version of fs.readdir with small RAM & CPU footprint")
     (description
-     "Recursive version of fs.readdir with small RAM & CPU footprint")
+     "Recursive version of fs.readdir with small RAM & CPU footprint.")
     (license license:expat)))
 
 (define-public node-require-from-string-2.0.2
@@ -9039,7 +9187,8 @@ its dynamic linker and using Guix-provided runtime tools.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz")
+        (string-append "https://registry.npmjs.org/require-from-string/-/"
+                       "require-from-string-2.0.2.tgz"))
        (sha256
         (base32 "10ldp2bzb86czf47kmvirn9x2976yh6g0my7l1spg3whcm4llsfb"))))
     (build-system node-build-system)
@@ -9054,7 +9203,7 @@ its dynamic linker and using Guix-provided runtime tools.")
               (modify-json (delete-dependencies '("mocha"))))))))
     (home-page "https://github.com/floatdrop/require-from-string#readme")
     (synopsis "Require module from string")
-    (description "Require module from string")
+    (description "Require module from string.")
     (license license:expat)))
 
 (define-public node-require-main-filename-2.0.0
@@ -9065,7 +9214,8 @@ its dynamic linker and using Guix-provided runtime tools.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/require-main-filename/-/require-main-filename-2.0.0.tgz")
+        (string-append "https://registry.npmjs.org/require-main-filename/-/"
+                       "require-main-filename-2.0.0.tgz"))
        (sha256
         (base32 "004f896jmh9di8kd5ypszhpk6yzbdsx0lz5cqb3r2q7v31imdfy5"))))
     (build-system node-build-system)
@@ -9083,7 +9233,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (synopsis
      "shim for require.main.filename() that works in as many environments as possible")
     (description
-     "shim for require.main.filename() that works in as many environments as possible")
+     "Shim for require.main.filename() that works in as many environments as possible.")
     (license license:isc)))
 
 (define-public node-retry-0.13.1
@@ -9120,8 +9270,7 @@ its dynamic linker and using Guix-provided runtime tools.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/run-applescript/-/run-applescript-7.0.0.tgz")
+       (uri "https://registry.npmjs.org/run-applescript/-/run-applescript-7.0.0.tgz")
        (sha256
         (base32 "1sbmpymakf3npd0psjg382m3l30g184p2jqx14lkad7ciypbs5k7"))))
     (build-system node-build-system)
@@ -9136,7 +9285,7 @@ its dynamic linker and using Guix-provided runtime tools.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/run-applescript")
     (synopsis "Run AppleScript and get the result")
-    (description "Run AppleScript and get the result")
+    (description "Run AppleScript and get the result.")
     (license license:expat)))
 
 (define-public node-bundle-name
@@ -9163,8 +9312,9 @@ its dynamic linker and using Guix-provided runtime tools.")
     (home-page "https://github.com/sindresorhus/bundle-name")
     (synopsis "Get bundle name from a bundle identifier on macOS")
     (description
-     "This package extracts the human-readable application name from a macOS
-bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
+     "This package extracts the human-readable application name from a macOS bundle
+identifier.  For example, it converts @code{com.apple.Safari} to
+@code{Safari}.")
     (license license:expat)))
 
 (define-public node-default-browser-id
@@ -9175,7 +9325,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/default-browser-id/-/default-browser-id-5.0.0.tgz")
+        (string-append "https://registry.npmjs.org/default-browser-id/-/"
+                       "default-browser-id-5.0.0.tgz"))
        (sha256
         (base32 "0kpdxc9s6z6bsda3j77njysr6iq8aamml4hm80gngl7gx6d55i2z"))))
     (build-system node-build-system)
@@ -9190,9 +9341,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "xo"))))))))
     (home-page "https://github.com/sindresorhus/default-browser-id")
     (synopsis
-     "Get the bundle identifier of the default browser (macOS). Example: com.apple.Safari")
+     (string-append "Get the bundle identifier of the default browser (macOS). Example: "
+                    "com.apple.Safari"))
     (description
-     "Get the bundle identifier of the default browser (macOS). Example: com.apple.Safari")
+     "Get the bundle identifier of the default browser (macOS).  Example:
+com.apple.Safari.")
     (license license:expat)))
 
 (define-public node-default-browser
@@ -9202,8 +9355,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/default-browser/-/default-browser-5.2.1.tgz")
+       (uri "https://registry.npmjs.org/default-browser/-/default-browser-5.2.1.tgz")
        (sha256
         (base32 "0r57clkxxsnlajyx4yk7lyvdixx66k3awr5746vkgqhavy6qk6yf"))))
     (build-system node-build-system)
@@ -9219,7 +9371,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-default-browser-id node-bundle-name))
     (home-page "https://github.com/sindresorhus/default-browser")
     (synopsis "Get the default browser")
-    (description "Get the default browser")
+    (description "Get the default browser.")
     (license license:expat)))
 
 (define-public node-define-lazy-prop
@@ -9229,8 +9381,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/define-lazy-prop/-/define-lazy-prop-3.0.0.tgz")
+       (uri "https://registry.npmjs.org/define-lazy-prop/-/define-lazy-prop-3.0.0.tgz")
        (sha256
         (base32 "1da99k4vnnn9bxpgjniai8248bcf4w9cwyn7p3wlzii9l9kzxsdv"))))
     (build-system node-build-system)
@@ -9245,7 +9396,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/define-lazy-prop")
     (synopsis "Define a lazily evaluated property on an object")
-    (description "Define a lazily evaluated property on an object")
+    (description "Define a lazily evaluated property on an object.")
     (license license:expat)))
 
 (define-public node-is-docker
@@ -9270,7 +9421,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "sinon" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/is-docker")
     (synopsis "Check if the process is running inside a Docker container")
-    (description "Check if the process is running inside a Docker container")
+    (description "Check if the process is running inside a Docker container.")
     (license license:expat)))
 
 (define-public node-is-inside-container
@@ -9281,7 +9432,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/is-inside-container/-/is-inside-container-1.0.0.tgz")
+        (string-append "https://registry.npmjs.org/is-inside-container/-/"
+                       "is-inside-container-1.0.0.tgz"))
        (sha256
         (base32 "0yz0fbbkypqsx5d5cls1ik8928zkqhwl2kcp4iv7bi2g8fw9bpnv"))))
     (build-system node-build-system)
@@ -9299,7 +9451,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Check if the process is running inside a container (Docker/Podman)")
     (description
-     "Check if the process is running inside a container (Docker/Podman)")
+     "Check if the process is running inside a container (Docker/Podman).")
     (license license:expat)))
 
 (define-public node-is-wsl
@@ -9325,9 +9477,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-is-inside-container))
     (home-page "https://github.com/sindresorhus/is-wsl")
     (synopsis
-     "Check if the process is running inside Windows Subsystem for Linux (Bash on Windows)")
+     (string-append "Check if the process is running inside Windows Subsystem for Linux "
+                    "(Bash on Windows)"))
     (description
-     "Check if the process is running inside Windows Subsystem for Linux (Bash on Windows)")
+     "Check if the process is running inside Windows Subsystem for Linux (Bash on
+Windows).")
     (license license:expat)))
 
 (define-public node-open
@@ -9355,7 +9509,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-default-browser))
     (home-page "https://github.com/sindresorhus/open")
     (synopsis "Open stuff like URLs, files, executables. Cross-platform.")
-    (description "Open stuff like URLs, files, executables. Cross-platform.")
+    (description "Open stuff like URLs, files, executables.  Cross-platform.")
     (license license:expat)))
 
 (define-public node-dotenv
@@ -9385,7 +9539,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript"))))))))
     (home-page "https://github.com/motdotla/dotenv")
     (synopsis "Loads environment variables from .env file")
-    (description "Loads environment variables from .env file")
+    (description "Loads environment variables from .env file.")
     (license license:bsd-2)))
 
 (define-public node-safe-buffer-5.1.2
@@ -9410,7 +9564,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("standard" "tape"))))))))
     (home-page "https://github.com/feross/safe-buffer")
     (synopsis "Safer Node.js Buffer API")
-    (description "Safer Node.js Buffer API")
+    (description "Safer Node.js Buffer API.")
     (license license:expat)))
 
 (define-public node-semver-7.8.1
@@ -9484,7 +9638,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Better streaming static file server with Range and conditional-GET support")
     (description
-     "Better streaming static file server with Range and conditional-GET support")
+     "Better streaming static file server with Range and conditional-GET support.")
     (license license:expat)))
 
 (define-public node-serve-static-2.2.1
@@ -9520,7 +9674,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-encodeurl))
     (home-page "https://github.com/expressjs/serve-static#readme")
     (synopsis "Serve static files")
-    (description "Serve static files")
+    (description "Serve static files.")
     (license license:expat)))
 
 (define-public node-set-blocking-2.0.0
@@ -9549,7 +9703,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "set blocking stdio and stderr ensuring that terminal output does not truncate")
     (description
-     "set blocking stdio and stderr ensuring that terminal output does not truncate")
+     "Set blocking stdio and stderr ensuring that terminal output does not truncate.")
     (license license:isc)))
 
 (define-public node-setimmediate-1.0.5
@@ -9576,7 +9730,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "zuul"))))))))
     (home-page "https://github.com/yuzujs/setImmediate#readme")
     (synopsis "A shim for the setImmediate efficient script yielding API")
-    (description "A shim for the setImmediate efficient script yielding API")
+    (description "A shim for the setImmediate efficient script yielding API.")
     (license license:expat)))
 
 (define-public node-shebang-command-2.0.0
@@ -9586,8 +9740,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz")
+       (uri "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz")
        (sha256
         (base32 "0vjmdpwcz23glkhlmxny8hc3x01zyr6hwf4qb3grq7m532ysbjws"))))
     (build-system node-build-system)
@@ -9603,7 +9756,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-shebang-regex-3.0.0))
     (home-page "https://github.com/kevva/shebang-command#readme")
     (synopsis "Get the command from a shebang")
-    (description "Get the command from a shebang")
+    (description "Get the command from a shebang.")
     (license license:expat)))
 
 (define-public node-shebang-regex-3.0.0
@@ -9613,8 +9766,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz")
+       (uri "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz")
        (sha256
         (base32 "13wmb23w5srjpn9xx1c85yk5jbc5z9ypg0iz33h6nv5jdnmapnzy"))))
     (build-system node-build-system)
@@ -9629,7 +9781,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/shebang-regex#readme")
     (synopsis "Regular expression for matching a shebang line")
-    (description "Regular expression for matching a shebang line")
+    (description "Regular expression for matching a shebang line.")
     (license license:expat)))
 
 (define-public node-silvia-odwyer-photon-node-0.3.4
@@ -9640,7 +9792,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@silvia-odwyer/photon-node/-/photon-node-0.3.4.tgz")
+        (string-append "https://registry.npmjs.org/@silvia-odwyer/photon-node/-/"
+                       "photon-node-0.3.4.tgz"))
        (sha256
         (base32 "02n55fjxr7nj92whzzyja8pvjisjk0lnkn9d94y8xhyj3if028ss"))))
     (build-system node-build-system)
@@ -9654,7 +9807,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "High-performance image processing library for native use and the web")
     (description
-     "High-performance image processing library for native use and the web")
+     "High-performance image processing library for native use and the web.")
     (license license:asl2.0)))
 
 (define-public node-simple-concat-1.0.1
@@ -9664,8 +9817,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/simple-concat/-/simple-concat-1.0.1.tgz")
+       (uri "https://registry.npmjs.org/simple-concat/-/simple-concat-1.0.1.tgz")
        (sha256
         (base32 "0gknha4csvbwagam34g0qx67nzlfg9wm22nki8ak77xbkiscpz3a"))))
     (build-system node-build-system)
@@ -9682,7 +9834,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Super-minimalist version of `concat-stream`. Less than 15 lines!")
     (description
-     "Super-minimalist version of `concat-stream`. Less than 15 lines!")
+     "Super-minimalist version of @code{concat-stream}.  Less than 15 lines!.")
     (license license:expat)))
 
 (define-public node-simple-get-4.0.1
@@ -9711,9 +9863,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-decompress-response-6.0.0))
     (home-page "https://github.com/feross/simple-get")
     (synopsis
-     "Simplest way to make http get requests. Supports HTTPS, redirects, gzip/deflate, streams in < 100 lines.")
+     (string-append "Simplest way to make http get requests. Supports HTTPS, redirects, "
+                    "gzip/deflate, streams in < 100 lines."))
     (description
-     "Simplest way to make http get requests. Supports HTTPS, redirects, gzip/deflate, streams in < 100 lines.")
+     "Simplest way to make http get requests.  Supports HTTPS, redirects, gzip/deflate,
+streams in < 100 lines.")
     (license license:expat)))
 
 (define-public node-sisteransi-1.0.5
@@ -9738,7 +9892,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("tap-spec" "tape"))))))))
     (home-page "https://github.com/terkelg/sisteransi#readme")
     (synopsis "ANSI escape codes for some terminal swag")
-    (description "ANSI escape codes for some terminal swag")
+    (description "ANSI escape codes for some terminal swag.")
     (license license:expat)))
 
 (define-public node-smithy-core-3.24.4
@@ -9768,12 +9922,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typedoc"))))))))
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-aws-crypto-crc32-5.2.0))
-    (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/core")
+    (home-page "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/core")
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@smithy/core/latest.svg)](https://www.npmjs.com/package/@smithy/core) [![NPM downloads](https://img.shields.io/npm/dm/@smithy/core.svg)](https://www.npmjs.com/package/@smithy/core)")
+     "Core runtime of Smithy TypeScript clients")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@smithy/core/latest.svg)](https://www.npmjs.com/package/@smithy/core) [![NPM downloads](https://img.shields.io/npm/dm/@smithy/core.svg)](https://www.npmjs.com/package/@smithy/core)")
+     "Core runtime components shared by Smithy TypeScript generated clients.")
     (license license:asl2.0)))
 
 (define-public node-smithy-credential-provider-imds-4.3.4
@@ -9784,7 +9937,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@smithy/credential-provider-imds/-/credential-provider-imds-4.3.4.tgz")
+        (string-append "https://registry.npmjs.org/@smithy/credential-provider-imds/"
+                       "-/credential-provider-imds-4.3.4.tgz"))
        (sha256
         (base32 "0sig4pgkcdvz3hp686sgjz5icznxk7jyb7yq4ra44gf8ns241apq"))))
     (build-system node-build-system)
@@ -9802,11 +9956,14 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-smithy-core-3.24.4))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/credential-provider-imds")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/credential-provider-imds"))
     (synopsis
-     "AWS credential provider that sources credentials from the EC2 instance metadata service and ECS container metadata service")
+     (string-append "AWS credential provider that sources credentials from the EC2 "
+                    "instance metadata service and ECS container metadata service"))
     (description
-     "AWS credential provider that sources credentials from the EC2 instance metadata service and ECS container metadata service")
+     "AWS credential provider that sources credentials from the EC2 instance metadata
+service and ECS container metadata service.")
     (license license:asl2.0)))
 
 (define-public node-smithy-fetch-http-handler-5.4.4
@@ -9817,7 +9974,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@smithy/fetch-http-handler/-/fetch-http-handler-5.4.4.tgz")
+        (string-append "https://registry.npmjs.org/@smithy/fetch-http-handler/-/"
+                       "fetch-http-handler-5.4.4.tgz"))
        (sha256
         (base32 "0sbdsgjr3x1llqi0xf7ajwkyx8bifp2wblpd6hrak6cy9n47cqs7"))))
     (build-system node-build-system)
@@ -9836,9 +9994,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-smithy-core-3.24.4))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/fetch-http-handler")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/fetch-http-handler"))
     (synopsis "Provides a way to make requests")
-    (description "Provides a way to make requests")
+    (description "Provides a way to make requests.")
     (license license:asl2.0)))
 
 (define-public node-smithy-is-array-buffer-2.2.0
@@ -9849,7 +10008,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@smithy/is-array-buffer/-/is-array-buffer-2.2.0.tgz")
+        (string-append "https://registry.npmjs.org/@smithy/is-array-buffer/-/"
+                       "is-array-buffer-2.2.0.tgz"))
        (sha256
         (base32 "1ggpdqnyl7yrvmskk8n624awp9wj9br8kfqw4p0plvbmn03jdx1l"))))
     (build-system node-build-system)
@@ -9867,11 +10027,12 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "@tsconfig/recommended"))))))))
     (inputs (list node-tslib-2.8.1))
     (home-page
-     "https://github.com/awslabs/smithy-typescript/tree/main/packages/is-array-buffer")
+     (string-append "https://github.com/awslabs/smithy-typescript/tree/main/packages/"
+                    "is-array-buffer"))
     (synopsis
      "Provides a function for detecting if an argument is an ArrayBuffer")
     (description
-     "Provides a function for detecting if an argument is an ArrayBuffer")
+     "Provides a function for detecting if an argument is an ArrayBuffer.")
     (license license:asl2.0)))
 
 (define-public node-smithy-node-http-handler-4.7.4
@@ -9882,7 +10043,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@smithy/node-http-handler/-/node-http-handler-4.7.4.tgz")
+        (string-append "https://registry.npmjs.org/@smithy/node-http-handler/-/"
+                       "node-http-handler-4.7.4.tgz"))
        (sha256
         (base32 "1vvwpxfmfby8y3b92a6b8j0wbnlahfzm1mnf2ywjpfrfps5h9ig3"))))
     (build-system node-build-system)
@@ -9901,9 +10063,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-smithy-core-3.24.4))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/node-http-handler")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/node-http-handler"))
     (synopsis "Provides a way to make requests")
-    (description "Provides a way to make requests")
+    (description "Provides a way to make requests.")
     (license license:asl2.0)))
 
 (define-public node-smithy-signature-v4-5.4.4
@@ -9913,8 +10076,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@smithy/signature-v4/-/signature-v4-5.4.4.tgz")
+       (uri "https://registry.npmjs.org/@smithy/signature-v4/-/signature-v4-5.4.4.tgz")
        (sha256
         (base32 "0l70yf31l7qgakrk513qz7ryvq9yvcxcsj4lxwkbmz76zrwmvfam"))))
     (build-system node-build-system)
@@ -9933,11 +10095,12 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-tslib-2.8.1 node-smithy-types-4.14.2
                   node-smithy-core-3.24.4))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/signature-v4")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/signature-v4"))
     (synopsis
      "A standalone implementation of the AWS Signature V4 request signing algorithm")
     (description
-     "A standalone implementation of the AWS Signature V4 request signing algorithm")
+     "A standalone implementation of the AWS Signature V4 request signing algorithm.")
     (license license:asl2.0)))
 
 (define-public node-smithy-types-4.14.2
@@ -9964,11 +10127,12 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typedoc"))))))))
     (inputs (list node-tslib-2.8.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/types")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/types"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@smithy/types/latest.svg)](https://www.npmjs.com/package/@smithy/types) [![NPM downloads](https://img.shields.io/npm/dm/@smithy/types.svg)](https://www.npmjs.com/package/@smithy/types)")
+     "Type definitions of the Smithy TypeScript runtime")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@smithy/types/latest.svg)](https://www.npmjs.com/package/@smithy/types) [![NPM downloads](https://img.shields.io/npm/dm/@smithy/types.svg)](https://www.npmjs.com/package/@smithy/types)")
+     "Type definitions shared by the Smithy TypeScript runtime packages.")
     (license license:asl2.0)))
 
 (define-public node-smithy-util-buffer-from-2.2.0
@@ -9979,7 +10143,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@smithy/util-buffer-from/-/util-buffer-from-2.2.0.tgz")
+        (string-append "https://registry.npmjs.org/@smithy/util-buffer-from/-/"
+                       "util-buffer-from-2.2.0.tgz"))
        (sha256
         (base32 "1y5ifi0nicvi35k0vf8663limqa387vq0qyywi8qq64b6v9in515"))))
     (build-system node-build-system)
@@ -9997,11 +10162,13 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "@tsconfig/recommended"))))))))
     (inputs (list node-smithy-is-array-buffer-2.2.0 node-tslib-2.8.1))
     (home-page
-     "https://github.com/awslabs/smithy-typescript/tree/main/packages/util-buffer-from")
+     (string-append "https://github.com/awslabs/smithy-typescript/tree/main/packages/"
+                    "util-buffer-from"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@smithy/util-buffer-from/latest.svg)](https://www.npmjs.com/package/@smithy/util-buffer-from) [![NPM downloads](https://img.shields.io/npm/dm/@smithy/util-buffer-from.svg)](https://www.npmjs.com/package/@smithy")
+     "Create Buffers for the Smithy TypeScript runtime")
     (description
-     "[![NPM version](https://img.shields.io/npm/v/@smithy/util-buffer-from/latest.svg)](https://www.npmjs.com/package/@smithy/util-buffer-from) [![NPM downloads](https://img.shields.io/npm/dm/@smithy/util-buffer-from.svg)](https://www.npmjs.com/package/@smithy")
+     "Create Node.js @code{Buffer} objects from strings and array buffers for the Smithy
+TypeScript runtime.")
     (license license:asl2.0)))
 
 (define-public node-smithy-util-utf8-2.3.0
@@ -10011,8 +10178,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@smithy/util-utf8/-/util-utf8-2.3.0.tgz")
+       (uri "https://registry.npmjs.org/@smithy/util-utf8/-/util-utf8-2.3.0.tgz")
        (sha256
         (base32 "06h2zai4w7sv0d8cd5830bbza4zl9g0y2ch37n49r91j79ngadxi"))))
     (build-system node-build-system)
@@ -10030,9 +10196,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "@tsconfig/recommended"))))))))
     (inputs (list node-smithy-util-buffer-from-2.2.0 node-tslib-2.8.1))
     (home-page
-     "https://github.com/awslabs/smithy-typescript/tree/main/packages/util-utf8")
+     (string-append "https://github.com/awslabs/smithy-typescript/tree/main/packages/"
+                    "util-utf8"))
     (synopsis "A UTF-8 string <-> UInt8Array converter")
-    (description "A UTF-8 string <-> UInt8Array converter")
+    (description "A UTF-8 string <-> UInt8Array converter.")
     (license license:asl2.0)))
 
 (define-public node-statuses-2.0.2
@@ -10067,7 +10234,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "stream-to-array"))))))))
     (home-page "https://github.com/jshttp/statuses#readme")
     (synopsis "HTTP status utility")
-    (description "HTTP status utility")
+    (description "HTTP status utility.")
     (license license:expat)))
 
 (define-public node-string-decoder-1.1.1
@@ -10077,8 +10244,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz")
+       (uri "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz")
        (sha256
         (base32 "0fln2r91b8gj845j7jl76fvsp7nij13fyzvz82985yh88m1n50mg"))))
     (build-system node-build-system)
@@ -10096,7 +10262,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-safe-buffer-5.1.2))
     (home-page "https://github.com/nodejs/string_decoder")
     (synopsis "The string_decoder module from Node core")
-    (description "The string_decoder module from Node core")
+    (description "The string_decoder module from Node core.")
     (license license:expat)))
 
 (define-public node-strip-json-comments-2.0.1
@@ -10107,7 +10273,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz")
+        (string-append "https://registry.npmjs.org/strip-json-comments/-/"
+                       "strip-json-comments-2.0.1.tgz"))
        (sha256
         (base32 "16aq89q4gbs10fgy3a5n5miqphvs1sy44ckk4mf2dxqvmzmmzr6v"))))
     (build-system node-build-system)
@@ -10124,7 +10291,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Strip comments from JSON. Lets you use comments in your JSON files!")
     (description
-     "Strip comments from JSON. Lets you use comments in your JSON files!")
+     "Strip comments from JSON. Lets you use comments in your JSON files!.")
     (license license:expat)))
 
 (define-public node-strnum-2.3.0
@@ -10149,7 +10316,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("@byspec/numbers" "jasmine"))))))))
     (home-page "https://github.com/NaturalIntelligence/strnum#readme")
     (synopsis "Parse String to Number based on configuration")
-    (description "Parse String to Number based on configuration")
+    (description "Parse String to Number based on configuration.")
     (license license:expat)))
 
 (define-public node-strtok3-10.3.5
@@ -10192,7 +10359,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-tokenizer-token))
     (home-page "https://github.com/Borewit/strtok3#readme")
     (synopsis "A promise based streaming tokenizer")
-    (description "A promise based streaming tokenizer")
+    (description "A promise based streaming tokenizer.")
     (license license:expat)))
 
 (define-public node-tar-7.5.15
@@ -10266,7 +10433,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-chownr-3.0.0 node-isaacs-fs-minipass-4.0.1))
     (home-page "https://github.com/isaacs/node-tar#readme")
     (synopsis "tar for node")
-    (description "tar for node")
+    (description "Tar for node.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-tar-fs-2.1.4
@@ -10293,7 +10460,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-chownr-1.1.4 node-pump-3.0.4))
     (home-page "https://github.com/mafintosh/tar-fs")
     (synopsis "filesystem bindings for tar-stream")
-    (description "filesystem bindings for tar-stream")
+    (description "Filesystem bindings for tar-stream.")
     (license license:expat)))
 
 (define-public node-tar-stream-2.2.0
@@ -10321,9 +10488,14 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-fs-constants-1.0.0 node-inherits-2.0.4 node-bl-4.1.0))
     (home-page "https://github.com/mafintosh/tar-stream")
     (synopsis
-     "tar-stream is a streaming tar parser and generator and nothing else. It is streams2 and operates purely using streams which means you can easily extract/parse tarballs without ever hitting the file system.")
+     (string-append "tar-stream is a streaming tar parser and generator and nothing "
+                    "else. It is streams2 and operates purely using streams which means "
+                    "you can easily extract/parse tarballs without ever hitting the "
+                    "file system."))
     (description
-     "tar-stream is a streaming tar parser and generator and nothing else. It is streams2 and operates purely using streams which means you can easily extract/parse tarballs without ever hitting the file system.")
+     "@code{tar-stream} is a streaming tar parser and generator and nothing else.  It is
+streams2 and operates purely using streams which means you can easily
+extract/parse tarballs without ever hitting the file system.")
     (license license:expat)))
 
 (define-public node-token-types-6.1.2
@@ -10364,7 +10536,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Common token types for decoding and encoding numeric and string values")
     (description
-     "Common token types for decoding and encoding numeric and string values")
+     "Common token types for decoding and encoding numeric and string values.")
     (license license:expat)))
 
 (define-public node-tokenizer-inflate-0.4.1
@@ -10374,8 +10546,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.4.1.tgz")
+       (uri "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.4.1.tgz")
        (sha256
         (base32 "1h4xglb51m6jjgplyvnm45vx9wcgqqyj48v7s2yywafg2c5sdxj1"))))
     (build-system node-build-system)
@@ -10403,7 +10574,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-token-types-6.1.2 node-debug-4.4.3))
     (home-page "https://github.com/Borewit/tokenizer-inflate#readme")
     (synopsis "Tokenized zip support")
-    (description "Tokenized zip support")
+    (description "Tokenized zip support.")
     (license license:expat)))
 
 (define-public node-tokenjuice-0.7.1
@@ -10505,7 +10676,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-node-gyp-build node-node-addon-api-8.8.0))
     (home-page "https://github.com/tree-sitter/node-tree-sitter#readme")
     (synopsis "Node.js bindings to the Tree-sitter parsing library")
-    (description "Node.js bindings to the Tree-sitter parsing library")
+    (description "Node.js bindings to the Tree-sitter parsing library.")
     (license license:expat)))
 
 (define-public node-tree-sitter-bash-0.25.1
@@ -10515,8 +10686,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/tree-sitter-bash/-/tree-sitter-bash-0.25.1.tgz")
+       (uri "https://registry.npmjs.org/tree-sitter-bash/-/tree-sitter-bash-0.25.1.tgz")
        (sha256
         (base32 "1yd6wj59mphm7bqci5fkgc047m0hlq2f7xzzaf4wp5za12aq3cnl"))))
     (build-system node-build-system)
@@ -10573,7 +10743,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-tree-sitter-0.25.1))
     (home-page "https://github.com/tree-sitter/tree-sitter-bash#readme")
     (synopsis "Bash grammar for tree-sitter")
-    (description "Bash grammar for tree-sitter")
+    (description "Bash grammar for tree-sitter.")
     (license license:expat)))
 
 (define-public node-ts-algebra-2.0.0
@@ -10618,8 +10788,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "ttypescript"
                                                   "typescript"))))))))
     (home-page "https://github.com/ThomasAribart/ts-algebra#readme")
-    (synopsis "Types on steroids ð")
-    (description "Types on steroids ð")
+    (synopsis "Types on steroids")
+    (description "Types on steroids.")
     (license license:expat)))
 
 (define-public node-tslib-2.8.1
@@ -10641,7 +10811,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://www.typescriptlang.org/")
     (synopsis "Runtime library for TypeScript helper functions")
-    (description "Runtime library for TypeScript helper functions")
+    (description "Runtime library for TypeScript helper functions.")
     (license license:bsd-0)))
 
 (define-public node-tslog-4.10.2
@@ -10686,9 +10856,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-safe-buffer-5.2.1))
     (home-page "https://github.com/mikeal/tunnel-agent#readme")
     (synopsis
-     "HTTP proxy tunneling agent. Formerly part of mikeal/request, now a standalone module.")
+     (string-append "HTTP proxy tunneling agent. Formerly part of mikeal/request, now a "
+                    "standalone module."))
     (description
-     "HTTP proxy tunneling agent. Formerly part of mikeal/request, now a standalone module.")
+     "HTTP proxy tunneling agent.  Formerly part of mikeal/request, now a standalone
+module.")
     (license license:asl2.0)))
 
 (define-public node-type-is-2.1.0
@@ -10747,7 +10919,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Json Schema Type Builder with Static Type Resolution for TypeScript")
     (description
-     "Json Schema Type Builder with Static Type Resolution for TypeScript")
+     "Json Schema Type Builder with Static Type Resolution for TypeScript.")
     (license license:expat)))
 
 (define-public node-types-node-25.9.1
@@ -10769,9 +10941,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (inputs (list node-undici-types-7.24.6))
     (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node")
+     (string-append "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/"
+                    "types/node"))
     (synopsis "TypeScript definitions for node")
-    (description "TypeScript definitions for node")
+    (description "TypeScript definitions for node.")
     (license license:expat)))
 
 (define-public node-types-retry-0.12.0
@@ -10793,7 +10966,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://www.npmjs.com/package/node-types-retry")
     (synopsis "TypeScript definitions for retry")
-    (description "TypeScript definitions for retry")
+    (description "TypeScript definitions for retry.")
     (license license:expat)))
 
 (define-public node-typescript-6.0.3
@@ -10861,8 +11034,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "TypeScript is a language for application scale JavaScript development")
     (description
-     "TypeScript is a language for application scale JavaScript development")
-    (license license:asl2.0)))
+     "TypeScript is a language for application scale JavaScript development.")
+    (license license:asl2.0)
+    (properties '((hidden? . #t)))))
 
 (define-public node-uc-micro-2.1.0
   (package
@@ -10922,7 +11096,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "uglify-js"))))))))
     (home-page "https://github.com/WebReflection/uhyphen#readme")
     (synopsis "A micro utility to hyphenize strings")
-    (description "A micro utility to hyphenize strings")
+    (description "A micro utility to hyphenize strings.")
     (license license:isc)))
 
 (define-public node-uint8array-extras-1.5.0
@@ -10932,8 +11106,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.5.0.tgz")
+       (uri "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.5.0.tgz")
        (sha256
         (base32 "0xyn0knwx5iipyc4cdh9bmkby34nhmn7j52a6gsfzk3yrv4lv0v5"))))
     (build-system node-build-system)
@@ -10949,7 +11122,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "benchmark"))))))))
     (home-page "https://github.com/sindresorhus/uint8array-extras#readme")
     (synopsis "Useful utilities for working with Uint8Array (and Buffer)")
-    (description "Useful utilities for working with Uint8Array (and Buffer)")
+    (description "Useful utilities for working with Uint8Array (and Buffer).")
     (license license:expat)))
 
 (define-public node-undici-8.3.0
@@ -11002,7 +11175,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "ws"))))))))
     (home-page "https://undici.nodejs.org")
     (synopsis "An HTTP/1.1 client, written from scratch for Node.js")
-    (description "An HTTP/1.1 client, written from scratch for Node.js")
+    (description "An HTTP/1.1 client, written from scratch for Node.js.")
     (license license:expat)))
 
 (define-public node-undici-types-7.24.6
@@ -11012,8 +11185,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/undici-types/-/undici-types-7.24.6.tgz")
+       (uri "https://registry.npmjs.org/undici-types/-/undici-types-7.24.6.tgz")
        (sha256
         (base32 "1x50j292z2sbq1np2mp6n26h376q9bn4i211a4lx4zdqhrd5kgra"))))
     (build-system node-build-system)
@@ -11025,7 +11197,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://undici.nodejs.org")
     (synopsis "A stand-alone types package for Undici")
-    (description "A stand-alone types package for Undici")
+    (description "A stand-alone types package for Undici.")
     (license license:expat)))
 
 (define-public node-utf-8-validate-6.0.6
@@ -11035,8 +11207,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-6.0.6.tgz")
+       (uri "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-6.0.6.tgz")
        (sha256
         (base32 "03x0qhiickjrw4vqdg6ji54k3vay1nkvgpdmcyykfj8pn7z0appn"))))
     (build-system node-build-system)
@@ -11054,7 +11225,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-node-gyp-build))
     (home-page "https://github.com/websockets/utf-8-validate")
     (synopsis "Check if a buffer contains valid UTF-8")
-    (description "Check if a buffer contains valid UTF-8")
+    (description "Check if a buffer contains valid UTF-8.")
     (license license:expat)))
 
 (define-public node-web-push-3.6.7
@@ -11092,7 +11263,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-asn1-js-5.4.1))
     (home-page "https://github.com/web-push-libs/web-push#readme")
     (synopsis "Web Push library for Node.js")
-    (description "Web Push library for Node.js")
+    (description "Web Push library for Node.js.")
     (license license:mpl2.0)))
 
 (define-public node-web-streams-polyfill-3.3.3
@@ -11103,7 +11274,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz")
+        (string-append "https://registry.npmjs.org/web-streams-polyfill/-/"
+                       "web-streams-polyfill-3.3.3.tgz"))
        (sha256
         (base32 "0m5v1r411b7vlziw4bgk1vxc8mkxbnklsq20bk9ylqq2vk9kiq8y"))))
     (build-system node-build-system)
@@ -11122,31 +11294,33 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("tslib" "eslint"
-                                                  "rollup"
-                                                  "jasmine"
-                                                  "minimist"
-                                                  "ts-morph"
-                                                  "micromatch"
-                                                  "playwright"
-                                                  "typescript"
-                                                  "wpt-runner"
-                                                  "@types/node"
-                                                  "downlevel-dts"
-                                                  "recursive-readdir"
-                                                  "@rollup/plugin-strip"
-                                                  "@rollup/plugin-inject"
-                                                  "@rollup/plugin-terser"
-                                                  "@rollup/plugin-replace"
-                                                  "@microsoft/api-extractor"
-                                                  "@rollup/plugin-typescript"
-                                                  "@typescript-eslint/parser"
-                                                  "@ungap/promise-all-settled"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("tslib" "eslint"
+                  "rollup"
+                  "jasmine"
+                  "minimist"
+                  "ts-morph"
+                  "micromatch"
+                  "playwright"
+                  "typescript"
+                  "wpt-runner"
+                  "@types/node"
+                  "downlevel-dts"
+                  "recursive-readdir"
+                  "@rollup/plugin-strip"
+                  "@rollup/plugin-inject"
+                  "@rollup/plugin-terser"
+                  "@rollup/plugin-replace"
+                  "@microsoft/api-extractor"
+                  "@rollup/plugin-typescript"
+                  "@typescript-eslint/parser"
+                  "@ungap/promise-all-settled"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/MattiasBuelens/web-streams-polyfill#readme")
     (synopsis "Web Streams, based on the WHATWG spec reference implementation")
     (description
-     "Web Streams, based on the WHATWG spec reference implementation")
+     "Web Streams, based on the WHATWG spec reference implementation.")
     (license license:expat)))
 
 (define-public node-web-tree-sitter-0.26.9
@@ -11156,8 +11330,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/web-tree-sitter/-/web-tree-sitter-0.26.9.tgz")
+       (uri "https://registry.npmjs.org/web-tree-sitter/-/web-tree-sitter-0.26.9.tgz")
        (sha256
         (base32 "06v92if20282gc1y4ds6qsq5dg3a8x9p4vaj67jk5hcg0nv8mkda"))))
     (build-system node-build-system)
@@ -11183,7 +11356,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "vitest"))))))))
     (home-page "https://github.com/tree-sitter/tree-sitter#readme")
     (synopsis "Tree-sitter bindings for the web")
-    (description "Tree-sitter bindings for the web")
+    (description "Tree-sitter bindings for the web.")
     (license license:expat)))
 
 (define-public node-which-2.0.2
@@ -11211,7 +11384,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Like which(1) unix command. Find the first instance of an executable in the PATH.")
     (description
-     "Like which(1) unix command. Find the first instance of an executable in the PATH.")
+     "Like which(1) unix command.  Find the first instance of an executable in the PATH.")
     (license license:isc)))
 
 (define-public node-which-module-2.0.1
@@ -11238,7 +11411,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "standard-version"))))))))
     (home-page "https://github.com/nexdrew/which-module#readme")
     (synopsis "Find the module object for something that was require()d")
-    (description "Find the module object for something that was require()d")
+    (description "Find the module object for something that was require()d.")
     (license license:isc)))
 
 (define-public node-wrap-ansi-6.2.0
@@ -11266,7 +11439,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-strip-ansi-6))
     (home-page "https://github.com/chalk/wrap-ansi#readme")
     (synopsis "Wordwrap a string with ANSI escape codes")
-    (description "Wordwrap a string with ANSI escape codes")
+    (description "Wordwrap a string with ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-ws-8.20.1
@@ -11300,9 +11473,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-prettier"))))))))
     (home-page "https://github.com/websockets/ws")
     (synopsis
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     (string-append "Simple to use, blazing fast and thoroughly tested websocket client "
+                    "and server for Node.js"))
     (description
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     "Simple to use, blazing fast and thoroughly tested websocket client and server for
+Node.js.")
     (license license:expat)))
 
 (define-public node-ws-8.21.0
@@ -11336,9 +11511,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "utf-8-validate"))))))))
     (home-page "https://github.com/websockets/ws")
     (synopsis
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     (string-append "Simple to use, blazing fast and thoroughly tested websocket client "
+                    "and server for Node.js"))
     (description
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     "Simple to use, blazing fast and thoroughly tested websocket client and server for
+Node.js.")
     (license license:expat)))
 
 (define-public node-xml-naming-0.1.0
@@ -11363,9 +11540,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("jasmine"))))))))
     (home-page "https://github.com/NaturalIntelligence/xml-naming#readme")
     (synopsis
-     "Validates XML name productions â Name, NCName, QName, NMToken, NMTokens â for XML 1.0 and 1.1")
+     (string-append "Validates XML name productions - Name, NCName, QName, NMToken, "
+                    "NMTokens - for XML 1.0 and 1.1"))
     (description
-     "Validates XML name productions â Name, NCName, QName, NMToken, NMTokens â for XML 1.0 and 1.1")
+     "Validates XML name productions - Name, NCName, QName, NMToken, NMTokens - for XML
+1.0 and 1.1.")
     (license license:expat)))
 
 (define-public node-y18n-4.0.3
@@ -11395,7 +11574,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "standard-version"))))))))
     (home-page "https://github.com/yargs/y18n")
     (synopsis "the bare-bones internationalization library used by yargs")
-    (description "the bare-bones internationalization library used by yargs")
+    (description "The bare-bones internationalization library used by yargs.")
     (license license:isc)))
 
 (define-public node-yallist-5.0.0
@@ -11428,7 +11607,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typedoc"))))))))
     (home-page "https://github.com/isaacs/yallist#readme")
     (synopsis "Yet Another Linked List")
-    (description "Yet Another Linked List")
+    (description "Yet Another Linked List.")
     (license license:blue-oak1.0.0)))
 
 (define-public node-yaml-2.9.0
@@ -11473,7 +11652,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript-eslint"))))))))
     (home-page "https://eemeli.org/yaml/")
     (synopsis "JavaScript parser and stringifier for YAML")
-    (description "JavaScript parser and stringifier for YAML")
+    (description "JavaScript parser and stringifier for YAML.")
     (license license:isc)))
 
 (define-public node-yargs-15.4.1
@@ -11502,29 +11681,31 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "cpr"
-                                                  "gts"
-                                                  "chai"
-                                                  "chalk"
-                                                  "mocha"
-                                                  "which"
-                                                  "eslint"
-                                                  "rimraf"
-                                                  "hashish"
-                                                  "coveralls"
-                                                  "standardx"
-                                                  "typescript"
-                                                  "@types/chai"
-                                                  "@types/node"
-                                                  "cross-spawn"
-                                                  "es6-promise"
-                                                  "@types/mocha"
-                                                  "@types/decamelize"
-                                                  "eslint-plugin-node"
-                                                  "yargs-test-extends"
-                                                  "eslint-plugin-import"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "cpr"
+                  "gts"
+                  "chai"
+                  "chalk"
+                  "mocha"
+                  "which"
+                  "eslint"
+                  "rimraf"
+                  "hashish"
+                  "coveralls"
+                  "standardx"
+                  "typescript"
+                  "@types/chai"
+                  "@types/node"
+                  "cross-spawn"
+                  "es6-promise"
+                  "@types/mocha"
+                  "@types/decamelize"
+                  "eslint-plugin-node"
+                  "yargs-test-extends"
+                  "eslint-plugin-import"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-require-main-filename-2.0.0
                   node-require-directory
                   node-get-caller-file
@@ -11538,7 +11719,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-y18n-4.0.3))
     (home-page "https://yargs.js.org/")
     (synopsis "yargs the modern, pirate-themed, successor to optimist.")
-    (description "yargs the modern, pirate-themed, successor to optimist.")
+    (description "Yargs the modern, pirate-themed, successor to optimist.")
     (license license:expat)))
 
 (define-public node-yargs-17.7.2
@@ -11597,7 +11778,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-y18n))
     (home-page "https://yargs.js.org/")
     (synopsis "yargs the modern, pirate-themed, successor to optimist.")
-    (description "yargs the modern, pirate-themed, successor to optimist.")
+    (description "Yargs the modern, pirate-themed, successor to optimist.")
     (license license:expat)))
 
 (define-public node-yargs-parser-18.1.3
@@ -11607,8 +11788,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/yargs-parser/-/yargs-parser-18.1.3.tgz")
+       (uri "https://registry.npmjs.org/yargs-parser/-/yargs-parser-18.1.3.tgz")
        (sha256
         (base32 "0n5yxf9hcd2in09hrx6xv1fjyabvka6iplgy37f9rz9h4gp3b48c"))))
     (build-system node-build-system)
@@ -11625,7 +11805,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-decamelize-1.2.0 node-camelcase-5.3.1))
     (home-page "https://github.com/yargs/yargs-parser#readme")
     (synopsis "the mighty option parser used by yargs")
-    (description "the mighty option parser used by yargs")
+    (description "The mighty option parser used by yargs.")
     (license license:isc)))
 
 (define-public node-yargs-parser-21.1.1
@@ -11635,8 +11815,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz")
+       (uri "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz")
        (sha256
         (base32 "0lcif2zbzw2jfj63paq2wdgc1hs9fd8i2xzjcidjcwjagm97sarl"))))
     (build-system node-build-system)
@@ -11655,31 +11834,33 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "gts"
-                                                  "chai"
-                                                  "mocha"
-                                                  "serve"
-                                                  "eslint"
-                                                  "rimraf"
-                                                  "rollup"
-                                                  "cross-env"
-                                                  "puppeteer"
-                                                  "standardx"
-                                                  "typescript"
-                                                  "@types/chai"
-                                                  "@types/node"
-                                                  "@types/mocha"
-                                                  "rollup-plugin-ts"
-                                                  "eslint-plugin-node"
-                                                  "eslint-plugin-import"
-                                                  "rollup-plugin-cleanup"
-                                                  "start-server-and-test"
-                                                  "@typescript-eslint/parser"
-                                                  "ts-transform-default-export"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "gts"
+                  "chai"
+                  "mocha"
+                  "serve"
+                  "eslint"
+                  "rimraf"
+                  "rollup"
+                  "cross-env"
+                  "puppeteer"
+                  "standardx"
+                  "typescript"
+                  "@types/chai"
+                  "@types/node"
+                  "@types/mocha"
+                  "rollup-plugin-ts"
+                  "eslint-plugin-node"
+                  "eslint-plugin-import"
+                  "rollup-plugin-cleanup"
+                  "start-server-and-test"
+                  "@typescript-eslint/parser"
+                  "ts-transform-default-export"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/yargs/yargs-parser#readme")
     (synopsis "the mighty option parser used by yargs")
-    (description "the mighty option parser used by yargs")
+    (description "The mighty option parser used by yargs.")
     (license license:isc)))
 
 (define-public node-zod
@@ -11701,9 +11882,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://zod.dev")
     (synopsis
-     "TypeScript-first schema declaration and validation library with static type inference")
+     (string-append "TypeScript-first schema declaration and validation library with "
+                    "static type inference"))
     (description
-     "TypeScript-first schema declaration and validation library with static type inference")
+     "TypeScript-first schema declaration and validation library with static type
+inference.")
     (license license:expat)))
 
 (define-public node-encoding
@@ -11729,7 +11912,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-iconv-lite))
     (home-page "https://github.com/andris9/encoding")
     (synopsis "Convert encodings, uses iconv-lite")
-    (description "Convert encodings, uses iconv-lite")
+    (description "Convert encodings, uses iconv-lite.")
     (license license:expat)))
 
 (define-public node-tr46
@@ -11754,7 +11937,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("mocha" "request"))))))))
     (home-page "https://github.com/Sebmaster/tr46.js")
     (synopsis "An implementation of the Unicode TR46 spec")
-    (description "An implementation of the Unicode TR46 spec")
+    (description "An implementation of the Unicode TR46 spec.")
     (license license:expat)))
 
 (define-public node-webidl-conversions
@@ -11765,7 +11948,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz")
+        (string-append "https://registry.npmjs.org/webidl-conversions/-/"
+                       "webidl-conversions-3.0.1.tgz"))
        (sha256
         (base32 "1a1dwb1ga1cj2s7av9r46b4xmx11vsk5zncc0gq2qz4l815w7pz4"))))
     (build-system node-build-system)
@@ -11782,7 +11966,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Implements the WebIDL algorithms for converting to and from JavaScript values")
     (description
-     "Implements the WebIDL algorithms for converting to and from JavaScript values")
+     "Implements the WebIDL algorithms for converting to and from JavaScript values.")
     (license license:bsd-2)))
 
 (define-public node-whatwg-url
@@ -11812,7 +11996,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "An implementation of the WHATWG URL Standard's URL API and parsing machinery")
     (description
-     "An implementation of the WHATWG URL Standard's URL API and parsing machinery")
+     "An implementation of the WHATWG URL Standard's URL API and parsing machinery.")
     (license license:expat)))
 
 (define-public node-node-fetch
@@ -11844,37 +12028,39 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                          pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@ungap/url-search-params"
-                                                  "abort-controller"
-                                                  "abortcontroller-polyfill"
-                                                  "babel-core"
-                                                  "babel-plugin-istanbul"
-                                                  "babel-plugin-transform-async-generator-functions"
-                                                  "babel-polyfill"
-                                                  "babel-preset-env"
-                                                  "babel-register"
-                                                  "chai"
-                                                  "chai-as-promised"
-                                                  "chai-iterator"
-                                                  "chai-string"
-                                                  "codecov"
-                                                  "cross-env"
-                                                  "form-data"
-                                                  "is-builtin-module"
-                                                  "mocha"
-                                                  "nyc"
-                                                  "parted"
-                                                  "promise"
-                                                  "resumer"
-                                                  "rollup"
-                                                  "rollup-plugin-babel"
-                                                  "string-to-arraybuffer"
-                                                  "teeny-request"
-                                                  "encoding"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@ungap/url-search-params"
+                  "abort-controller"
+                  "abortcontroller-polyfill"
+                  "babel-core"
+                  "babel-plugin-istanbul"
+                  "babel-plugin-transform-async-generator-functions"
+                  "babel-polyfill"
+                  "babel-preset-env"
+                  "babel-register"
+                  "chai"
+                  "chai-as-promised"
+                  "chai-iterator"
+                  "chai-string"
+                  "codecov"
+                  "cross-env"
+                  "form-data"
+                  "is-builtin-module"
+                  "mocha"
+                  "nyc"
+                  "parted"
+                  "promise"
+                  "resumer"
+                  "rollup"
+                  "rollup-plugin-babel"
+                  "string-to-arraybuffer"
+                  "teeny-request"
+                  "encoding"))))))))
     (inputs (list node-whatwg-url node-encoding))
     (home-page "https://github.com/bitinn/node-fetch")
     (synopsis "A light-weight module that brings window.fetch to node.js")
-    (description "A light-weight module that brings window.fetch to node.js")
+    (description "A light-weight module that brings window.fetch to node.js.")
     (license license:expat)))
 
 (define-public node-undici-types-5
@@ -11884,8 +12070,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/undici-types/-/undici-types-5.26.5.tgz")
+       (uri "https://registry.npmjs.org/undici-types/-/undici-types-5.26.5.tgz")
        (sha256
         (base32 "0rflkr8qlh2bvawdxaqz4lpp2ppf06na8xdcn9pm5q5yl7ggyfsh"))))
     (build-system node-build-system)
@@ -11897,7 +12082,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://undici.nodejs.org")
     (synopsis "A stand-alone types package for Undici")
-    (description "A stand-alone types package for Undici")
+    (description "A stand-alone types package for Undici.")
     (license license:expat)))
 
 (define-public node-types-node-18
@@ -11919,9 +12104,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (inputs (list node-undici-types-5))
     (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node")
+     (string-append "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/"
+                    "types/node"))
     (synopsis "TypeScript definitions for node")
-    (description "TypeScript definitions for node")
+    (description "TypeScript definitions for node.")
     (license license:expat)))
 
 (define-public node-node-domexception
@@ -11946,7 +12132,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://github.com/jimmywarting/node-domexception")
     (synopsis "An implementation of the DOMException class from NodeJS")
-    (description "An implementation of the DOMException class from NodeJS")
+    (description "An implementation of the DOMException class from NodeJS.")
     (license license:expat)))
 
 (define-public node-web-streams-polyfill
@@ -11957,7 +12143,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-4.0.0-beta.3.tgz")
+        (string-append "https://registry.npmjs.org/web-streams-polyfill/-/"
+                       "web-streams-polyfill-4.0.0-beta.3.tgz"))
        (sha256
         (base32 "1c5kg7wz2x1s7xgi91llfh80mhk9qnad6m88ba5q8n8a0qr52lxh"))))
     (build-system node-build-system)
@@ -11969,31 +12156,33 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("tslib" "eslint"
-                                                  "rollup"
-                                                  "jasmine"
-                                                  "minimist"
-                                                  "micromatch"
-                                                  "playwright"
-                                                  "typescript"
-                                                  "wpt-runner"
-                                                  "@types/node"
-                                                  "@types/jasmine"
-                                                  "abort-controller"
-                                                  "recursive-readdir"
-                                                  "@rollup/plugin-strip"
-                                                  "rollup-plugin-terser"
-                                                  "@rollup/plugin-inject"
-                                                  "@rollup/plugin-replace"
-                                                  "@microsoft/api-extractor"
-                                                  "@rollup/plugin-typescript"
-                                                  "@typescript-eslint/parser"
-                                                  "@ungap/promise-all-settled"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("tslib" "eslint"
+                  "rollup"
+                  "jasmine"
+                  "minimist"
+                  "micromatch"
+                  "playwright"
+                  "typescript"
+                  "wpt-runner"
+                  "@types/node"
+                  "@types/jasmine"
+                  "abort-controller"
+                  "recursive-readdir"
+                  "@rollup/plugin-strip"
+                  "rollup-plugin-terser"
+                  "@rollup/plugin-inject"
+                  "@rollup/plugin-replace"
+                  "@microsoft/api-extractor"
+                  "@rollup/plugin-typescript"
+                  "@typescript-eslint/parser"
+                  "@ungap/promise-all-settled"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/MattiasBuelens/web-streams-polyfill")
     (synopsis "Web Streams, based on the WHATWG spec reference implementation")
     (description
-     "Web Streams, based on the WHATWG spec reference implementation")
+     "Web Streams, based on the WHATWG spec reference implementation.")
     (license license:expat)))
 
 (define-public node-formdata-node
@@ -12003,8 +12192,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/formdata-node/-/formdata-node-4.4.1.tgz")
+       (uri "https://registry.npmjs.org/formdata-node/-/formdata-node-4.4.1.tgz")
        (sha256
         (base32 "1i4g8r7g2mns70d1fj4jzgjbkgp7nb9mnqwyvw796jcf470nivw9"))))
     (build-system node-build-system)
@@ -12025,31 +12213,33 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                 (copy-recursively "." lib) #t)))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@octetstream/eslint-config"
-                                                  "@types/node"
-                                                  "@types/sinon"
-                                                  "@typescript-eslint/eslint-plugin"
-                                                  "@typescript-eslint/parser"
-                                                  "@zoltu/typescript-transformer-append-js-extension"
-                                                  "ava"
-                                                  "c8"
-                                                  "eslint"
-                                                  "eslint-config-airbnb-typescript"
-                                                  "eslint-import-resolver-typescript"
-                                                  "eslint-plugin-ava"
-                                                  "eslint-plugin-jsx-a11y"
-                                                  "eslint-plugin-react"
-                                                  "husky"
-                                                  "lint-staged"
-                                                  "rimraf"
-                                                  "sinon"
-                                                  "ts-node"
-                                                  "ttypescript"
-                                                  "typescript"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@octetstream/eslint-config"
+                  "@types/node"
+                  "@types/sinon"
+                  "@typescript-eslint/eslint-plugin"
+                  "@typescript-eslint/parser"
+                  "@zoltu/typescript-transformer-append-js-extension"
+                  "ava"
+                  "c8"
+                  "eslint"
+                  "eslint-config-airbnb-typescript"
+                  "eslint-import-resolver-typescript"
+                  "eslint-plugin-ava"
+                  "eslint-plugin-jsx-a11y"
+                  "eslint-plugin-react"
+                  "husky"
+                  "lint-staged"
+                  "rimraf"
+                  "sinon"
+                  "ts-node"
+                  "ttypescript"
+                  "typescript"))))))))
     (inputs (list node-web-streams-polyfill node-node-domexception))
     (home-page "https://github.com/octet-stream/form-data")
     (synopsis "Spec-compliant FormData implementation for Node.js")
-    (description "Spec-compliant FormData implementation for Node.js")
+    (description "Spec-compliant FormData implementation for Node.js.")
     (license license:expat)))
 
 (define-public node-humanize-ms
@@ -12077,7 +12267,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-ms))
     (home-page "https://github.com/node-modules/humanize-ms")
     (synopsis "transform humanize time to ms")
-    (description "transform humanize time to ms")
+    (description "Transform humanize time to ms.")
     (license license:expat)))
 
 (define-public node-agentkeepalive
@@ -12087,8 +12277,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/agentkeepalive/-/agentkeepalive-4.6.0.tgz")
+       (uri "https://registry.npmjs.org/agentkeepalive/-/agentkeepalive-4.6.0.tgz")
        (sha256
         (base32 "16jns5qpamw5p7xkjmp5gffwa9d1800ld81brngzhv14z49pbpn3"))))
     (build-system node-build-system)
@@ -12111,7 +12300,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-humanize-ms))
     (home-page "https://github.com/node-modules/agentkeepalive")
     (synopsis "Missing keepalive http.Agent")
-    (description "Missing keepalive http.Agent")
+    (description "Missing keepalive http.Agent.")
     (license license:expat)))
 
 (define-public node-event-target-shim
@@ -12121,8 +12310,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/event-target-shim/-/event-target-shim-5.0.1.tgz")
+       (uri "https://registry.npmjs.org/event-target-shim/-/event-target-shim-5.0.1.tgz")
        (sha256
         (base32 "1g16bd7qlk5q6v23k52fq4xc4na9f8ind4365swh7iz5rni7swgh"))))
     (build-system node-build-system)
@@ -12134,37 +12322,39 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@babel/core"
-                                                  "@babel/plugin-transform-modules-commonjs"
-                                                  "@babel/preset-env"
-                                                  "@babel/register"
-                                                  "@mysticatea/eslint-plugin"
-                                                  "@mysticatea/spy"
-                                                  "assert"
-                                                  "codecov"
-                                                  "eslint"
-                                                  "karma"
-                                                  "karma-chrome-launcher"
-                                                  "karma-coverage"
-                                                  "karma-firefox-launcher"
-                                                  "karma-growl-reporter"
-                                                  "karma-ie-launcher"
-                                                  "karma-mocha"
-                                                  "karma-rollup-preprocessor"
-                                                  "mocha"
-                                                  "npm-run-all"
-                                                  "nyc"
-                                                  "opener"
-                                                  "rimraf"
-                                                  "rollup"
-                                                  "rollup-plugin-babel"
-                                                  "rollup-plugin-babel-minify"
-                                                  "rollup-plugin-commonjs"
-                                                  "rollup-plugin-json"
-                                                  "rollup-plugin-node-resolve"
-                                                  "rollup-watch"
-                                                  "type-tester"
-                                                  "typescript"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@babel/core"
+                  "@babel/plugin-transform-modules-commonjs"
+                  "@babel/preset-env"
+                  "@babel/register"
+                  "@mysticatea/eslint-plugin"
+                  "@mysticatea/spy"
+                  "assert"
+                  "codecov"
+                  "eslint"
+                  "karma"
+                  "karma-chrome-launcher"
+                  "karma-coverage"
+                  "karma-firefox-launcher"
+                  "karma-growl-reporter"
+                  "karma-ie-launcher"
+                  "karma-mocha"
+                  "karma-rollup-preprocessor"
+                  "mocha"
+                  "npm-run-all"
+                  "nyc"
+                  "opener"
+                  "rimraf"
+                  "rollup"
+                  "rollup-plugin-babel"
+                  "rollup-plugin-babel-minify"
+                  "rollup-plugin-commonjs"
+                  "rollup-plugin-json"
+                  "rollup-plugin-node-resolve"
+                  "rollup-watch"
+                  "type-tester"
+                  "typescript"))))))))
     (home-page "https://github.com/mysticatea/event-target-shim")
     (synopsis "An implementation of WHATWG EventTarget interface.")
     (description "An implementation of WHATWG EventTarget interface.")
@@ -12177,8 +12367,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/abort-controller/-/abort-controller-3.0.0.tgz")
+       (uri "https://registry.npmjs.org/abort-controller/-/abort-controller-3.0.0.tgz")
        (sha256
         (base32 "0bxba0gy4rglq44q0dx5s2fzm8rw7vb11ihjgkjiisqhs3alkqnj"))))
     (build-system node-build-system)
@@ -12190,42 +12379,44 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@babel/core"
-                                                  "@babel/plugin-transform-modules-commonjs"
-                                                  "@babel/preset-env"
-                                                  "@babel/register"
-                                                  "@mysticatea/eslint-plugin"
-                                                  "@mysticatea/spy"
-                                                  "@types/mocha"
-                                                  "@types/node"
-                                                  "assert"
-                                                  "codecov"
-                                                  "dts-bundle-generator"
-                                                  "eslint"
-                                                  "karma"
-                                                  "karma-chrome-launcher"
-                                                  "karma-coverage"
-                                                  "karma-firefox-launcher"
-                                                  "karma-growl-reporter"
-                                                  "karma-ie-launcher"
-                                                  "karma-mocha"
-                                                  "karma-rollup-preprocessor"
-                                                  "mocha"
-                                                  "npm-run-all"
-                                                  "nyc"
-                                                  "opener"
-                                                  "rimraf"
-                                                  "rollup"
-                                                  "rollup-plugin-babel"
-                                                  "rollup-plugin-babel-minify"
-                                                  "rollup-plugin-commonjs"
-                                                  "rollup-plugin-node-resolve"
-                                                  "rollup-plugin-sourcemaps"
-                                                  "rollup-plugin-typescript"
-                                                  "rollup-watch"
-                                                  "ts-node"
-                                                  "type-tester"
-                                                  "typescript"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@babel/core"
+                  "@babel/plugin-transform-modules-commonjs"
+                  "@babel/preset-env"
+                  "@babel/register"
+                  "@mysticatea/eslint-plugin"
+                  "@mysticatea/spy"
+                  "@types/mocha"
+                  "@types/node"
+                  "assert"
+                  "codecov"
+                  "dts-bundle-generator"
+                  "eslint"
+                  "karma"
+                  "karma-chrome-launcher"
+                  "karma-coverage"
+                  "karma-firefox-launcher"
+                  "karma-growl-reporter"
+                  "karma-ie-launcher"
+                  "karma-mocha"
+                  "karma-rollup-preprocessor"
+                  "mocha"
+                  "npm-run-all"
+                  "nyc"
+                  "opener"
+                  "rimraf"
+                  "rollup"
+                  "rollup-plugin-babel"
+                  "rollup-plugin-babel-minify"
+                  "rollup-plugin-commonjs"
+                  "rollup-plugin-node-resolve"
+                  "rollup-plugin-sourcemaps"
+                  "rollup-plugin-typescript"
+                  "rollup-watch"
+                  "ts-node"
+                  "type-tester"
+                  "typescript"))))))))
     (inputs (list node-event-target-shim))
     (home-page "https://github.com/mysticatea/abort-controller")
     (synopsis "An implementation of WHATWG AbortController interface.")
@@ -12266,7 +12457,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "tape"))))))))
     (home-page "https://github.com/alexindigo/asynckit")
     (synopsis "Minimal async jobs utility library, with streams support")
-    (description "Minimal async jobs utility library, with streams support")
+    (description "Minimal async jobs utility library, with streams support.")
     (license license:expat)))
 
 (define-public node-delayed-stream
@@ -12276,8 +12467,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz")
+       (uri "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz")
        (sha256
         (base32 "1lr98585rayrc5xfj599hg6mxqvks38diir74ivivyvx47jgqf5c"))))
     (build-system node-build-system)
@@ -12304,8 +12494,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz")
+       (uri "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz")
        (sha256
         (base32 "04hm5rrkwda2qgy1afwhrz42asmflw5hxkbpxddn741ywnmmmgmn"))))
     (build-system node-build-system)
@@ -12332,8 +12521,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz")
+       (uri "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz")
        (sha256
         (base32 "0yzgy2kkf5z4w3x68r1ymm3aln7ji4ndfis7z1qn56hpy7ip876w"))))
     (build-system node-build-system)
@@ -12362,9 +12550,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-has-symbols))
     (home-page "https://github.com/inspect-js/has-tostringtag")
     (synopsis
-     "Determine if the JS environment has `Symbol.toStringTag` support. Supports spec, or shams.")
+     (string-append "Determine if the JS environment has `Symbol.toStringTag` support. "
+                    "Supports spec, or shams."))
     (description
-     "Determine if the JS environment has `Symbol.toStringTag` support. Supports spec, or shams.")
+     "Determine if the JS environment has @code{Symbol.toStringTag} support.  Supports
+spec, or shams.")
     (license license:expat)))
 
 (define-public node-es-set-tostringtag
@@ -12375,7 +12565,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz")
+        (string-append "https://registry.npmjs.org/es-set-tostringtag/-/"
+                       "es-set-tostringtag-2.1.0.tgz"))
        (sha256
         (base32 "0gdrn28p1xnj8j98b6f1sf15xy4h0cd38alazwml1vikbhdgaxan"))))
     (build-system node-build-system)
@@ -12449,7 +12640,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/mime-db")
     (synopsis "Media Type Database")
-    (description "Media Type Database")
+    (description "Media Type Database.")
     (license license:expat)))
 
 (define-public node-mime-types-2
@@ -12530,9 +12721,12 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-asynckit))
     (home-page "https://github.com/form-data/form-data")
     (synopsis
-     "A library to create readable \"multipart/form-data\" streams. Can be used to submit forms and file uploads to other web applications.")
+     (string-append "A library to create readable \"multipart/form-data\" streams. Can "
+                    "be used to submit forms and file uploads to other web "
+                    "applications."))
     (description
-     "A library to create readable \"multipart/form-data\" streams. Can be used to submit forms and file uploads to other web applications.")
+     "A library to create readable \"multipart/form-data\" streams.  Can be used to
+submit forms and file uploads to other web applications.")
     (license license:expat)))
 
 (define-public node-undici-types
@@ -12542,8 +12736,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz")
+       (uri "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz")
        (sha256
         (base32 "0vfidx8iwc7ab1p13fxy6bf35njqkii6nkwgah78b249w6jsk8fg"))))
     (build-system node-build-system)
@@ -12555,7 +12748,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://undici.nodejs.org")
     (synopsis "A stand-alone types package for Undici")
-    (description "A stand-alone types package for Undici")
+    (description "A stand-alone types package for Undici.")
     (license license:expat)))
 
 (define-public node-types-node
@@ -12577,9 +12770,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (inputs (list node-undici-types))
     (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node")
+     (string-append "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/"
+                    "types/node"))
     (synopsis "TypeScript definitions for node")
-    (description "TypeScript definitions for node")
+    (description "TypeScript definitions for node.")
     (license license:expat)))
 
 (define-public node-types-node-fetch
@@ -12606,9 +12800,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               #t)))))
     (inputs (list node-types-node-18 node-form-data))
     (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node-fetch")
+     (string-append "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/"
+                    "types/node-fetch"))
     (synopsis "TypeScript definitions for node-fetch")
-    (description "TypeScript definitions for node-fetch")
+    (description "TypeScript definitions for node-fetch.")
     (license license:expat)))
 
 (define-public node-form-data-encoder
@@ -12618,8 +12813,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/form-data-encoder/-/form-data-encoder-1.7.2.tgz")
+       (uri "https://registry.npmjs.org/form-data-encoder/-/form-data-encoder-1.7.2.tgz")
        (sha256
         (base32 "1gnv4l5d3i8fvpwvjk5dk1mmhk6j87zh4ifq1hrdahzi7r3h1zhh"))))
     (build-system node-build-system)
@@ -12631,28 +12825,30 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "ava"
-                                                  "husky"
-                                                  "pinst"
-                                                  "eslint"
-                                                  "ts-node"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "lint-staged"
-                                                  "ttypescript"
-                                                  "formdata-node"
-                                                  "@types/mime-types"
-                                                  "eslint-plugin-ava"
-                                                  "eslint-plugin-react"
-                                                  "eslint-plugin-jsx-a11y"
-                                                  "@typescript-eslint/parser"
-                                                  "@octetstream/eslint-config"
-                                                  "eslint-config-airbnb-typescript"
-                                                  "@typescript-eslint/eslint-plugin"
-                                                  "@zoltu/typescript-transformer-append-js-extension"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "ava"
+                  "husky"
+                  "pinst"
+                  "eslint"
+                  "ts-node"
+                  "typescript"
+                  "@types/node"
+                  "lint-staged"
+                  "ttypescript"
+                  "formdata-node"
+                  "@types/mime-types"
+                  "eslint-plugin-ava"
+                  "eslint-plugin-react"
+                  "eslint-plugin-jsx-a11y"
+                  "@typescript-eslint/parser"
+                  "@octetstream/eslint-config"
+                  "eslint-config-airbnb-typescript"
+                  "@typescript-eslint/eslint-plugin"
+                  "@zoltu/typescript-transformer-append-js-extension"))))))))
     (home-page "https://github.com/octet-stream/form-data-encoder")
     (synopsis "Encode FormData content into the multipart/form-data format")
-    (description "Encode FormData content into the multipart/form-data format")
+    (description "Encode FormData content into the multipart/form-data format.")
     (license license:expat)))
 
 (define-public node-openai
@@ -12731,7 +12927,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/vary")
     (synopsis "Manipulate the HTTP Vary header")
-    (description "Manipulate the HTTP Vary header")
+    (description "Manipulate the HTTP Vary header.")
     (license license:expat)))
 
 (define-public node-cookie
@@ -12762,7 +12958,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-markdown"))))))))
     (home-page "https://github.com/jshttp/cookie")
     (synopsis "HTTP server cookie parsing and serialization")
-    (description "HTTP server cookie parsing and serialization")
+    (description "HTTP server cookie parsing and serialization.")
     (license license:expat)))
 
 (define-public node-is-promise
@@ -12784,7 +12980,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://github.com/then/is-promise")
     (synopsis "Test whether an object looks like a promises-a+ promise")
-    (description "Test whether an object looks like a promises-a+ promise")
+    (description "Test whether an object looks like a promises-a+ promise.")
     (license license:expat)))
 
 (define-public node-path-to-regexp
@@ -12835,7 +13031,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (native-inputs (list node-typescript))
     (home-page "https://github.com/pillarjs/path-to-regexp")
     (synopsis "Express style path to RegExp utility")
-    (description "Express style path to RegExp utility")
+    (description "Express style path to RegExp utility.")
     (license license:expat)))
 
 (define-public node-router
@@ -12881,7 +13077,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-debug))
     (home-page "https://github.com/pillarjs/router")
     (synopsis "Simple middleware-style router")
-    (description "Simple middleware-style router")
+    (description "Simple middleware-style router.")
     (license license:expat)))
 
 (define-public node-negotiator
@@ -12907,7 +13103,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-markdown"))))))))
     (home-page "https://github.com/jshttp/negotiator")
     (synopsis "HTTP content negotiation")
-    (description "HTTP content negotiation")
+    (description "HTTP content negotiation.")
     (license license:expat)))
 
 (define-public node-accepts
@@ -12941,7 +13137,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-negotiator node-mime-types))
     (home-page "https://github.com/jshttp/accepts")
     (synopsis "Higher-level content negotiation")
-    (description "Higher-level content negotiation")
+    (description "Higher-level content negotiation.")
     (license license:expat)))
 
 (define-public node-forwarded
@@ -12975,7 +13171,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/forwarded")
     (synopsis "Parse HTTP X-Forwarded-For header")
-    (description "Parse HTTP X-Forwarded-For header")
+    (description "Parse HTTP X-Forwarded-For header.")
     (license license:expat)))
 
 (define-public node-ipaddr-js
@@ -13039,7 +13235,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-ipaddr-js node-forwarded))
     (home-page "https://github.com/jshttp/proxy-addr")
     (synopsis "Determine address of proxied request")
-    (description "Determine address of proxied request")
+    (description "Determine address of proxied request.")
     (license license:expat)))
 
 (define-public node-side-channel-list
@@ -13049,8 +13245,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.0.tgz")
+       (uri "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.0.tgz")
        (sha256
         (base32 "1k8wgnr29504nxwmh9p5d88462zdvc2y9nswjjlsrj7bqaq4w1sq"))))
     (build-system node-build-system)
@@ -13083,7 +13278,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Store information about any JS value in a side channel, using a linked list")
     (description
-     "Store information about any JS value in a side channel, using a linked list")
+     "Store information about any JS value in a side channel, using a linked list.")
     (license license:expat)))
 
 (define-public node-call-bound
@@ -13131,7 +13326,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Robust call-bound JavaScript intrinsics, using `call-bind` and `get-intrinsic`.")
     (description
-     "Robust call-bound JavaScript intrinsics, using `call-bind` and `get-intrinsic`.")
+     "Robust call-bound JavaScript intrinsics, using @code{call-bind} and
+@code{get-intrinsic}.")
     (license license:expat)))
 
 (define-public node-es-define-property
@@ -13142,7 +13338,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz")
+        (string-append "https://registry.npmjs.org/es-define-property/-/"
+                       "es-define-property-1.0.1.tgz"))
        (sha256
         (base32 "1xw50gnqd3d7nyfcl5a5lzrhxa0sjq7qyzaw1n5hld1166qvi1jr"))))
     (build-system node-build-system)
@@ -13171,7 +13368,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript"))))))))
     (home-page "https://github.com/ljharb/es-define-property")
     (synopsis "`Object.defineProperty`, but not IE 8's broken one.")
-    (description "`Object.defineProperty`, but not IE 8's broken one.")
+    (description "@code{Object.defineProperty}, but not IE 8's broken one.")
     (license license:expat)))
 
 (define-public node-call-bind-apply-helpers
@@ -13182,7 +13379,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz")
+        (string-append "https://registry.npmjs.org/call-bind-apply-helpers/-/"
+                       "call-bind-apply-helpers-1.0.2.tgz"))
        (sha256
         (base32 "0b3xqfkmcxhancq8h4cd3282ryg9h5rnf2h2530zbvdbvgwrygh7"))))
     (build-system node-build-system)
@@ -13220,7 +13418,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Helper functions around Function call/apply/bind, for use in `call-bind`")
     (description
-     "Helper functions around Function call/apply/bind, for use in `call-bind`")
+     "Helper functions around Function call/apply/bind, for use in @code{call-bind}.")
     (license license:expat)))
 
 (define-public node-dunder-proto
@@ -13261,7 +13459,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "If available, the `Object.prototype.__proto__` accessor and mutator, call-bound")
     (description
-     "If available, the `Object.prototype.__proto__` accessor and mutator, call-bound")
+     "If available, the @code{Object.prototype.__proto__} accessor and mutator,
+call-bound.")
     (license license:expat)))
 
 (define-public node-es-errors
@@ -13308,8 +13507,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz")
+       (uri "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz")
        (sha256
         (base32 "1kkrwpp6nz2nc32zxin52xnngyg7qg38c5ljy5xyx2l1azby861y"))))
     (build-system node-build-system)
@@ -13340,7 +13538,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "ES Object-related atoms: Object, ToObject, RequireObjectCoercible")
     (description
-     "ES Object-related atoms: Object, ToObject, RequireObjectCoercible")
+     "ES Object-related atoms: Object, ToObject, RequireObjectCoercible.")
     (license license:expat)))
 
 (define-public node-get-proto
@@ -13378,7 +13576,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-es-object-atoms node-dunder-proto))
     (home-page "https://github.com/ljharb/get-proto")
     (synopsis "Robustly get the [[Prototype]] of an object")
-    (description "Robustly get the [[Prototype]] of an object")
+    (description "Robustly get the [[Prototype]] of an object.")
     (license license:expat)))
 
 (define-public node-gopd
@@ -13417,7 +13615,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "`Object.getOwnPropertyDescriptor`, but accounts for IE's broken implementation.")
     (description
-     "`Object.getOwnPropertyDescriptor`, but accounts for IE's broken implementation.")
+     "@code{Object.getOwnPropertyDescriptor}, but accounts for IE's broken
+implementation.")
     (license license:expat)))
 
 (define-public node-has-symbols
@@ -13459,7 +13658,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Determine if the JS environment has Symbol support. Supports spec, or shams.")
     (description
-     "Determine if the JS environment has Symbol support. Supports spec, or shams.")
+     "Determine if the JS environment has Symbol support.  Supports spec, or shams.")
     (license license:expat)))
 
 (define-public node-function-bind
@@ -13469,8 +13668,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz")
+       (uri "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz")
        (sha256
         (base32 "1ah7x13hmwwfslk72h2rs21c5vqnsxyzqifl2x7lb8823djh4i3h"))))
     (build-system node-build-system)
@@ -13493,7 +13691,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "tape"))))))))
     (home-page "https://github.com/Raynos/function-bind")
     (synopsis "Implementation of Function.prototype.bind")
-    (description "Implementation of Function.prototype.bind")
+    (description "Implementation of Function.prototype.bind.")
     (license license:expat)))
 
 (define-public node-hasown
@@ -13545,8 +13743,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz")
+       (uri "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz")
        (sha256
         (base32 "19s3yi9ziz007ymq0r1k2xk1nrg2m5lc9kw8vy3c0ga9fmaw7hmq"))))
     (build-system node-build-system)
@@ -13589,8 +13786,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz")
+       (uri "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz")
        (sha256
         (base32 "0i05g3xvqgv16ss19k3jprfnkqsln2n4m7wgn3xldzh09vjjfbk6"))))
     (build-system node-build-system)
@@ -13634,7 +13830,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Get and robustly cache all JS language-level intrinsics at first require time")
     (description
-     "Get and robustly cache all JS language-level intrinsics at first require time")
+     "Get and robustly cache all JS language-level intrinsics at first require time.")
     (license license:expat)))
 
 (define-public node-object-inspect
@@ -13644,8 +13840,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz")
+       (uri "https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz")
        (sha256
         (base32 "1gwh5vk75w4crskqjsn4ps9z8hqqpjp58d8y82q4b2px79x9c943"))))
     (build-system node-build-system)
@@ -13683,7 +13878,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "tape"))))))))
     (home-page "https://github.com/inspect-js/object-inspect")
     (synopsis "string representations of objects in node and the browser")
-    (description "string representations of objects in node and the browser")
+    (description "String representations of objects in node and the browser.")
     (license license:expat)))
 
 (define-public node-side-channel-map
@@ -13693,8 +13888,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz")
+       (uri "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz")
        (sha256
         (base32 "1mhnf4m2zdv1ikvjk74v6d7fhr2bzn41a6w95nbcq2rh45j6n99v"))))
     (build-system node-build-system)
@@ -13729,7 +13923,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Store information about any JS value in a side channel, using a Map")
     (description
-     "Store information about any JS value in a side channel, using a Map")
+     "Store information about any JS value in a side channel, using a Map.")
     (license license:expat)))
 
 (define-public node-side-channel-weakmap
@@ -13740,7 +13934,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz")
+        (string-append "https://registry.npmjs.org/side-channel-weakmap/-/"
+                       "side-channel-weakmap-1.0.2.tgz"))
        (sha256
         (base32 "0vnhs2whvv59nkqdsfpmd1fwrcjzh2ka5z8giy68kbg7qpq58aiv"))))
     (build-system node-build-system)
@@ -13775,7 +13970,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Store information about any JS value in a side channel. Uses WeakMap if available.")
     (description
-     "Store information about any JS value in a side channel. Uses WeakMap if available.")
+     "Store information about any JS value in a side channel.  Uses WeakMap if
+available.")
     (license license:expat)))
 
 (define-public node-side-channel
@@ -13818,7 +14014,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Store information about any JS value in a side channel. Uses WeakMap if available.")
     (description
-     "Store information about any JS value in a side channel. Uses WeakMap if available.")
+     "Store information about any JS value in a side channel.  Uses WeakMap if
+available.")
     (license license:expat)))
 
 (define-public node-qs
@@ -13876,7 +14073,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "A querystring parser that supports nesting and arrays, with a depth limit")
     (description
-     "A querystring parser that supports nesting and arrays, with a depth limit")
+     "A querystring parser that supports nesting and arrays, with a depth limit.")
     (license license:bsd-3)))
 
 (define-public node-bytes
@@ -13903,7 +14100,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "mocha" "nyc"))))))))
     (home-page "https://github.com/visionmedia/bytes.js")
     (synopsis "Utility to parse a string bytes to bytes and vice-versa")
-    (description "Utility to parse a string bytes to bytes and vice-versa")
+    (description "Utility to parse a string bytes to bytes and vice-versa.")
     (license license:expat)))
 
 (define-public node-safer-buffer
@@ -13928,7 +14125,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("standard" "tape"))))))))
     (home-page "https://github.com/ChALkeR/safer-buffer")
     (synopsis "Modern Buffer API polyfill without footguns")
-    (description "Modern Buffer API polyfill without footguns")
+    (description "Modern Buffer API polyfill without footguns.")
     (license license:expat)))
 
 (define-public node-iconv-lite
@@ -13986,7 +14183,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "readable-stream"))))))))
     (home-page "https://github.com/stream-utils/unpipe")
     (synopsis "Unpipe a stream from all destinations")
-    (description "Unpipe a stream from all destinations")
+    (description "Unpipe a stream from all destinations.")
     (license license:expat)))
 
 (define-public node-raw-body
@@ -14054,7 +14251,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/media-typer")
     (synopsis "Simple RFC 6838 media type parser and formatter")
-    (description "Simple RFC 6838 media type parser and formatter")
+    (description "Simple RFC 6838 media type parser and formatter.")
     (license license:expat)))
 
 (define-public node-type-is
@@ -14131,7 +14328,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-bytes))
     (home-page "https://github.com/expressjs/body-parser")
     (synopsis "Node.js body parsing middleware")
-    (description "Node.js body parsing middleware")
+    (description "Node.js body parsing middleware.")
     (license license:expat)))
 
 (define-public node-content-type
@@ -14163,7 +14360,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/content-type")
     (synopsis "Create and parse HTTP Content-Type header")
-    (description "Create and parse HTTP Content-Type header")
+    (description "Create and parse HTTP Content-Type header.")
     (license license:expat)))
 
 (define-public node-finalhandler
@@ -14202,7 +14399,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-debug))
     (home-page "https://github.com/pillarjs/finalhandler")
     (synopsis "Node.js final http responder")
-    (description "Node.js final http responder")
+    (description "Node.js final http responder.")
     (license license:expat)))
 
 (define-public node-parseurl
@@ -14236,7 +14433,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/pillarjs/parseurl")
     (synopsis "parse a url with memoization")
-    (description "parse a url with memoization")
+    (description "Parse a url with memoization.")
     (license license:expat)))
 
 (define-public node-encodeurl
@@ -14269,7 +14466,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Encode a URL to a percent-encoded form, excluding already-encoded sequences")
     (description
-     "Encode a URL to a percent-encoded form, excluding already-encoded sequences")
+     "Encode a URL to a percent-encoded form, excluding already-encoded sequences.")
     (license license:expat)))
 
 (define-public node-escape-html
@@ -14295,7 +14492,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "beautify-benchmark"))))))))
     (home-page "https://github.com/component/escape-html")
     (synopsis "Escape string for use in HTML")
-    (description "Escape string for use in HTML")
+    (description "Escape string for use in HTML.")
     (license license:expat)))
 
 (define-public node-etag
@@ -14331,7 +14528,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/etag")
     (synopsis "Create simple HTTP ETags")
-    (description "Create simple HTTP ETags")
+    (description "Create simple HTTP ETags.")
     (license license:expat)))
 
 (define-public node-fresh
@@ -14365,7 +14562,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/fresh")
     (synopsis "HTTP response freshness testing")
-    (description "HTTP response freshness testing")
+    (description "HTTP response freshness testing.")
     (license license:expat)))
 
 (define-public node-depd
@@ -14402,7 +14599,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "uid-safe"))))))))
     (home-page "https://github.com/dougwilson/nodejs-depd")
     (synopsis "Deprecate all the things")
-    (description "Deprecate all the things")
+    (description "Deprecate all the things.")
     (license license:expat)))
 
 (define-public node-toidentifier
@@ -14435,7 +14632,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "nyc"))))))))
     (home-page "https://github.com/component/toidentifier")
     (synopsis "Convert a string of words to a JavaScript identifier")
-    (description "Convert a string of words to a JavaScript identifier")
+    (description "Convert a string of words to a JavaScript identifier.")
     (license license:expat)))
 
 (define-public node-setprototypeof
@@ -14445,8 +14642,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz")
+       (uri "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz")
        (sha256
         (base32 "1qnzx8bl8h1vga28pf59mjd52wvh1hf3ma18d4zpwmijlrpcqfy8"))))
     (build-system node-build-system)
@@ -14461,7 +14657,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("mocha" "standard"))))))))
     (home-page "https://github.com/wesleytodd/setprototypeof")
     (synopsis "A small polyfill for Object.setprototypeof")
-    (description "A small polyfill for Object.setprototypeof")
+    (description "A small polyfill for Object.setprototypeof.")
     (license license:isc)))
 
 (define-public node-http-errors
@@ -14495,7 +14691,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-inherits node-depd))
     (home-page "https://github.com/jshttp/http-errors")
     (synopsis "Create HTTP error objects")
-    (description "Create HTTP error objects")
+    (description "Create HTTP error objects.")
     (license license:expat)))
 
 (define-public node-mime-db
@@ -14531,7 +14727,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/mime-db")
     (synopsis "Media Type Database")
-    (description "Media Type Database")
+    (description "Media Type Database.")
     (license license:expat)))
 
 (define-public node-mime-types
@@ -14590,7 +14786,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("istanbul" "mocha"))))))))
     (home-page "https://github.com/jonathanong/ee-first")
     (synopsis "return the first event in a set of ee/event pairs")
-    (description "return the first event in a set of ee/event pairs")
+    (description "Return the first event in a set of ee/event pairs.")
     (license license:expat)))
 
 (define-public node-on-finished
@@ -14624,7 +14820,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/jshttp/on-finished")
     (synopsis "Execute a callback when a request closes, finishes, or errors")
     (description
-     "Execute a callback when a request closes, finishes, or errors")
+     "Execute a callback when a request closes, finishes, or errors.")
     (license license:expat)))
 
 (define-public node-range-parser
@@ -14657,7 +14853,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/range-parser")
     (synopsis "Range header field string parser")
-    (description "Range header field string parser")
+    (description "Range header field string parser.")
     (license license:expat)))
 
 (define-public node-statuses
@@ -14692,7 +14888,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-standard"))))))))
     (home-page "https://github.com/jshttp/statuses")
     (synopsis "HTTP status utility")
-    (description "HTTP status utility")
+    (description "HTTP status utility.")
     (license license:expat)))
 
 (define-public node-send
@@ -14739,7 +14935,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Better streaming static file server with Range and conditional-GET support")
     (description
-     "Better streaming static file server with Range and conditional-GET support")
+     "Better streaming static file server with Range and conditional-GET support.")
     (license license:expat)))
 
 (define-public node-serve-static
@@ -14774,7 +14970,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-send node-parseurl node-escape-html node-encodeurl))
     (home-page "https://github.com/expressjs/serve-static")
     (synopsis "Serve static files")
-    (description "Serve static files")
+    (description "Serve static files.")
     (license license:expat)))
 
 (define-public node-cookie-signature
@@ -14784,8 +14980,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz")
+       (uri "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz")
        (sha256
         (base32 "1lsk6l4501i1sil49gdwdkaj0nzr5asm5ybx1ppn17i93jpvlasd"))))
     (build-system node-build-system)
@@ -14800,7 +14995,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("mocha" "should"))))))))
     (home-page "https://github.com/visionmedia/node-cookie-signature")
     (synopsis "Sign and unsign cookies")
-    (description "Sign and unsign cookies")
+    (description "Sign and unsign cookies.")
     (license license:expat)))
 
 (define-public node-merge-descriptors
@@ -14810,8 +15005,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz")
+       (uri "https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz")
        (sha256
         (base32 "1khx20ml70ll3k69qsq8p9ybz967mykrks8ak79m46f7bwm3525f"))))
     (build-system node-build-system)
@@ -14826,7 +15020,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "xo"))))))))
     (home-page "https://github.com/sindresorhus/merge-descriptors")
     (synopsis "Merge objects using their property descriptors")
-    (description "Merge objects using their property descriptors")
+    (description "Merge objects using their property descriptors.")
     (license license:expat)))
 
 (define-public node-content-disposition
@@ -14837,7 +15031,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/content-disposition/-/content-disposition-1.0.0.tgz")
+        (string-append "https://registry.npmjs.org/content-disposition/-/"
+                       "content-disposition-1.0.0.tgz"))
        (sha256
         (base32 "13z85wzrcb7p1pwhcmkf0k13f2x8l849liw91mnp62ra2cjpcdhm"))))
     (build-system node-build-system)
@@ -14861,7 +15056,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-safe-buffer))
     (home-page "https://github.com/jshttp/content-disposition")
     (synopsis "Create and parse Content-Disposition header")
-    (description "Create and parse Content-Disposition header")
+    (description "Create and parse Content-Disposition header.")
     (license license:expat)))
 
 (define-public node-express
@@ -14936,7 +15131,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-qs))
     (home-page "https://expressjs.com/")
     (synopsis "Fast, unopinionated, minimalist web framework")
-    (description "Fast, unopinionated, minimalist web framework")
+    (description "Fast, unopinionated, minimalist web framework.")
     (license license:expat)))
 
 (define-public node-argparse
@@ -14963,8 +15158,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint" "mocha" "nyc"))))))))
     (home-page "https://github.com/nodeca/argparse")
     (synopsis "CLI arguments parser. Native port of python's argparse.")
-    (description "CLI arguments parser. Native port of python's argparse.")
-    (license #f)))
+    (description "CLI arguments parser.  Native port of python's argparse.")
+    (license license:psfl)))
 
 (define-public node-js-yaml
   (package
@@ -15002,7 +15197,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-argparse))
     (home-page "https://github.com/nodeca/js-yaml")
     (synopsis "YAML 1.2 parser and serializer")
-    (description "YAML 1.2 parser and serializer")
+    (description "YAML 1.2 parser and serializer.")
     (license license:expat)))
 
 (define-public node-csstype
@@ -15055,7 +15250,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/frenic/csstype")
     (synopsis "Strict TypeScript and Flow types for style based on MDN data")
     (description
-     "Strict TypeScript and Flow types for style based on MDN data")
+     "Strict TypeScript and Flow types for style based on MDN data.")
     (license license:expat)))
 
 (define-public node-types-react
@@ -15077,9 +15272,10 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (inputs (list node-csstype))
     (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react")
+     (string-append "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/"
+                    "types/react"))
     (synopsis "TypeScript definitions for react")
-    (description "TypeScript definitions for react")
+    (description "TypeScript definitions for react.")
     (license license:expat)))
 
 (define-public node-utf-8-validate-5
@@ -15145,9 +15341,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-plugin-prettier"))))))))
     (home-page "https://github.com/websockets/ws")
     (synopsis
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     (string-append "Simple to use, blazing fast and thoroughly tested websocket client "
+                    "and server for Node.js"))
     (description
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     "Simple to use, blazing fast and thoroughly tested websocket client and server for
+Node.js.")
     (license license:expat)))
 
 (define-public node-react-devtools-core
@@ -15158,7 +15356,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/react-devtools-core/-/react-devtools-core-4.28.5.tgz")
+        (string-append "https://registry.npmjs.org/react-devtools-core/-/"
+                       "react-devtools-core-4.28.5.tgz"))
        (sha256
         (base32 "1bwkgsk59npvsdqg65mc6ygrwvprgpmqmkb1cidvk8k5miaxaz2x"))))
     (build-system node-build-system)
@@ -15176,7 +15375,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-shell-quote node-ws-7))
     (home-page "https://github.com/facebook/react")
     (synopsis "Use react-devtools outside of the browser")
-    (description "Use react-devtools outside of the browser")
+    (description "Use react-devtools outside of the browser.")
     (license license:expat)))
 
 (define-public node-alcalzone-ansi-tokenize
@@ -15187,7 +15386,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/@alcalzone/ansi-tokenize/-/ansi-tokenize-0.1.3.tgz")
+        (string-append "https://registry.npmjs.org/@alcalzone/ansi-tokenize/-/"
+                       "ansi-tokenize-0.1.3.tgz"))
        (sha256
         (base32 "1d0ajnwb7savxgp3rvqhjzl7hn3mbg74wg4a85jmfpaii1f3vdjq"))))
     (build-system node-build-system)
@@ -15199,24 +15399,26 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("ava" "tsx"
-                                                  "eslint"
-                                                  "ts-node"
-                                                  "prettier"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "@tsconfig/node14"
-                                                  "source-map-support"
-                                                  "eslint-config-prettier"
-                                                  "eslint-plugin-prettier"
-                                                  "@alcalzone/release-script"
-                                                  "@typescript-eslint/parser"
-                                                  "@typescript-eslint/eslint-plugin"
-                                                  "@alcalzone/release-script-plugin-license"))))))))
+              (modify-json
+               (delete-dependencies
+                '("ava" "tsx"
+                  "eslint"
+                  "ts-node"
+                  "prettier"
+                  "typescript"
+                  "@types/node"
+                  "@tsconfig/node14"
+                  "source-map-support"
+                  "eslint-config-prettier"
+                  "eslint-plugin-prettier"
+                  "@alcalzone/release-script"
+                  "@typescript-eslint/parser"
+                  "@typescript-eslint/eslint-plugin"
+                  "@alcalzone/release-script-plugin-license"))))))))
     (inputs (list node-is-fullwidth-code-point-4 node-ansi-styles))
     (home-page "https://www.npmjs.com/package/node-alcalzone-ansi-tokenize")
     (synopsis "Efficiently modify strings containing ANSI escape codes")
-    (description "Efficiently modify strings containing ANSI escape codes")
+    (description "Efficiently modify strings containing ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-auto-bind
@@ -15242,7 +15444,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "xo"))))))))
     (home-page "https://github.com/sindresorhus/auto-bind")
     (synopsis "Automatically bind methods to their class instance")
-    (description "Automatically bind methods to their class instance")
+    (description "Automatically bind methods to their class instance.")
     (license license:expat)))
 
 (define-public node-cli-boxes
@@ -15267,7 +15469,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("xo" "ava" "tsd"))))))))
     (home-page "https://github.com/sindresorhus/cli-boxes")
     (synopsis "Boxes for use in the terminal")
-    (description "Boxes for use in the terminal")
+    (description "Boxes for use in the terminal.")
     (license license:expat)))
 
 (define-public node-mimic-fn
@@ -15292,7 +15494,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/mimic-fn")
     (synopsis "Make a function mimic another one")
-    (description "Make a function mimic another one")
+    (description "Make a function mimic another one.")
     (license license:expat)))
 
 (define-public node-onetime
@@ -15318,7 +15520,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-mimic-fn))
     (home-page "https://github.com/sindresorhus/onetime")
     (synopsis "Ensure a function is only called once")
-    (description "Ensure a function is only called once")
+    (description "Ensure a function is only called once.")
     (license license:expat)))
 
 (define-public node-restore-cursor
@@ -15328,8 +15530,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/restore-cursor/-/restore-cursor-4.0.0.tgz")
+       (uri "https://registry.npmjs.org/restore-cursor/-/restore-cursor-4.0.0.tgz")
        (sha256
         (base32 "01zniac8bhsx6h63k02i45sirh828m5kq3f8l47yxllqfxddd6nr"))))
     (build-system node-build-system)
@@ -15345,7 +15546,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-signal-exit node-onetime))
     (home-page "https://github.com/sindresorhus/restore-cursor")
     (synopsis "Gracefully restore the CLI cursor on exit")
-    (description "Gracefully restore the CLI cursor on exit")
+    (description "Gracefully restore the CLI cursor on exit.")
     (license license:expat)))
 
 (define-public node-cli-cursor
@@ -15372,7 +15573,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-restore-cursor))
     (home-page "https://github.com/sindresorhus/cli-cursor")
     (synopsis "Toggle the CLI cursor")
-    (description "Toggle the CLI cursor")
+    (description "Toggle the CLI cursor.")
     (license license:expat)))
 
 (define-public node-is-fullwidth-code-point-4
@@ -15383,7 +15584,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-4.0.0.tgz")
+        (string-append "https://registry.npmjs.org/is-fullwidth-code-point/-/"
+                       "is-fullwidth-code-point-4.0.0.tgz"))
        (sha256
         (base32 "1mhw57bjw8bkyzz15kf1imrizvz3cza31zin1i65m2nvbmdap3cs"))))
     (build-system node-build-system)
@@ -15400,7 +15602,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Check if the character represented by a given Unicode code point is fullwidth")
     (description
-     "Check if the character represented by a given Unicode code point is fullwidth")
+     "Check if the character represented by a given Unicode code point is fullwidth.")
     (license license:expat)))
 
 (define-public node-slice-ansi-5
@@ -15427,7 +15629,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-is-fullwidth-code-point-4 node-ansi-styles))
     (home-page "https://github.com/chalk/slice-ansi")
     (synopsis "Slice a string with ANSI escape codes")
-    (description "Slice a string with ANSI escape codes")
+    (description "Slice a string with ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-cli-truncate
@@ -15453,7 +15655,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-string-width node-slice-ansi-5))
     (home-page "https://github.com/sindresorhus/cli-truncate")
     (synopsis "Truncate a string to a specific width in the terminal")
-    (description "Truncate a string to a specific width in the terminal")
+    (description "Truncate a string to a specific width in the terminal.")
     (license license:expat)))
 
 (define-public node-convert-to-spaces
@@ -15493,7 +15695,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript" "xo"))))))))
     (home-page "https://github.com/vadimdemedes/convert-to-spaces")
     (synopsis "Convert tabs to spaces in a string")
-    (description "Convert tabs to spaces in a string")
+    (description "Convert tabs to spaces in a string.")
     (license license:expat)))
 
 (define-public node-typescript
@@ -15515,54 +15717,56 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "ms"
-                                                  "chai"
-                                                  "diff"
-                                                  "glob"
-                                                  "knip"
-                                                  "chalk"
-                                                  "mocha"
-                                                  "tslib"
-                                                  "which"
-                                                  "dprint"
-                                                  "eslint"
-                                                  "hereby"
-                                                  "esbuild"
-                                                  "globals"
-                                                  "chokidar"
-                                                  "minimist"
-                                                  "@types/ms"
-                                                  "@eslint/js"
-                                                  "playwright"
-                                                  "typescript"
-                                                  "@types/chai"
-                                                  "@types/diff"
-                                                  "@types/node"
-                                                  "@types/mocha"
-                                                  "@types/which"
-                                                  "jsonc-parser"
-                                                  "@octokit/rest"
-                                                  "@types/minimist"
-                                                  "fast-xml-parser"
-                                                  "@dprint/formatter"
-                                                  "@esfx/canceltoken"
-                                                  "typescript-eslint"
-                                                  "@dprint/typescript"
-                                                  "source-map-support"
-                                                  "eslint-plugin-regexp"
-                                                  "azure-devops-node-api"
-                                                  "@typescript-eslint/utils"
-                                                  "@types/source-map-support"
-                                                  "monocart-coverage-reports"
-                                                  "@typescript-eslint/type-utils"
-                                                  "@typescript-eslint/rule-tester"
-                                                  "mocha-fivemat-progress-reporter"
-                                                  "eslint-formatter-autolinkable-stylish"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "ms"
+                  "chai"
+                  "diff"
+                  "glob"
+                  "knip"
+                  "chalk"
+                  "mocha"
+                  "tslib"
+                  "which"
+                  "dprint"
+                  "eslint"
+                  "hereby"
+                  "esbuild"
+                  "globals"
+                  "chokidar"
+                  "minimist"
+                  "@types/ms"
+                  "@eslint/js"
+                  "playwright"
+                  "typescript"
+                  "@types/chai"
+                  "@types/diff"
+                  "@types/node"
+                  "@types/mocha"
+                  "@types/which"
+                  "jsonc-parser"
+                  "@octokit/rest"
+                  "@types/minimist"
+                  "fast-xml-parser"
+                  "@dprint/formatter"
+                  "@esfx/canceltoken"
+                  "typescript-eslint"
+                  "@dprint/typescript"
+                  "source-map-support"
+                  "eslint-plugin-regexp"
+                  "azure-devops-node-api"
+                  "@typescript-eslint/utils"
+                  "@types/source-map-support"
+                  "monocart-coverage-reports"
+                  "@typescript-eslint/type-utils"
+                  "@typescript-eslint/rule-tester"
+                  "mocha-fivemat-progress-reporter"
+                  "eslint-formatter-autolinkable-stylish"))))))))
     (home-page "https://www.typescriptlang.org/")
     (synopsis
      "TypeScript is a language for application scale JavaScript development")
     (description
-     "TypeScript is a language for application scale JavaScript development")
+     "TypeScript is a language for application scale JavaScript development.")
     (license license:asl2.0)))
 
 (define-public node-code-excerpt
@@ -15604,7 +15808,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-convert-to-spaces))
     (home-page "https://github.com/vadimdemedes/code-excerpt")
     (synopsis "Extract code excerpts")
-    (description "Extract code excerpts")
+    (description "Extract code excerpts.")
     (license license:expat)))
 
 (define-public node-es-toolkit
@@ -15664,9 +15868,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "vitest"))))))))
     (home-page "https://es-toolkit.slash.page")
     (synopsis
-     "A state-of-the-art, high-performance JavaScript utility library with a small bundle size and strong type annotations.")
+     (string-append "A state-of-the-art, high-performance JavaScript utility library "
+                    "with a small bundle size and strong type annotations."))
     (description
-     "A state-of-the-art, high-performance JavaScript utility library with a small bundle size and strong type annotations.")
+     "A state-of-the-art, high-performance JavaScript utility library with a small
+bundle size and strong type annotations.")
     (license license:expat)))
 
 (define-public node-indent-string
@@ -15676,8 +15882,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/indent-string/-/indent-string-5.0.0.tgz")
+       (uri "https://registry.npmjs.org/indent-string/-/indent-string-5.0.0.tgz")
        (sha256
         (base32 "1rppkdg82z148nzmli0hdyhy3w7ba5sgzi397m47cbilwpd8li6x"))))
     (build-system node-build-system)
@@ -15692,7 +15897,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/indent-string")
     (synopsis "Indent each line in a string")
-    (description "Indent each line in a string")
+    (description "Indent each line in a string.")
     (license license:expat)))
 
 (define-public node-is-in-ci
@@ -15719,7 +15924,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Check if the process is running in a Continuous Integration (CI) environment")
     (description
-     "Check if the process is running in a Continuous Integration (CI) environment")
+     "Check if the process is running in a Continuous Integration (CI) environment.")
     (license license:expat)))
 
 (define-public node-patch-console
@@ -15729,8 +15934,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/patch-console/-/patch-console-2.0.0.tgz")
+       (uri "https://registry.npmjs.org/patch-console/-/patch-console-2.0.0.tgz")
        (sha256
         (base32 "0rxp7jx30hv8hrhy71h76cz2z7n7jb2r9s38fsbd1rg5j4qqnvd1"))))
     (build-system node-build-system)
@@ -15761,7 +15965,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "xo"))))))))
     (home-page "https://github.com/vadimdemedes/patch-console")
     (synopsis "Patch console methods to intercept output")
-    (description "Patch console methods to intercept output")
+    (description "Patch console methods to intercept output.")
     (license license:expat)))
 
 (define-public node-scheduler
@@ -15793,8 +15997,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/react-reconciler/-/react-reconciler-0.32.0.tgz")
+       (uri "https://registry.npmjs.org/react-reconciler/-/react-reconciler-0.32.0.tgz")
        (sha256
         (base32 "1l4fs54g18fjxmim33b8c0a93xlzg5sg6nbffwrkkaa6zgj6z4l5"))))
     (build-system node-build-system)
@@ -15863,9 +16066,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-js-tokens))
     (home-page "https://github.com/zertosh/loose-envify")
     (synopsis
-     "Fast (and loose) selective `process.env` replacer using js-tokens instead of an AST")
+     (string-append "Fast (and loose) selective `process.env` replacer using js-tokens "
+                    "instead of an AST"))
     (description
-     "Fast (and loose) selective `process.env` replacer using js-tokens instead of an AST")
+     "Fast (and loose) selective @code{process.env} replacer using js-tokens instead of
+an AST.")
     (license license:expat)))
 
 (define-public node-scheduler-0.23.2
@@ -15915,8 +16120,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/tapjs/signal-exit")
     (synopsis "when you want to fire an event no matter how a process exits.")
     (description
-     "when you want to fire an event no matter how a process exits.")
-    (license license:isc)))
+     "When you want to fire an event no matter how a process exits.")
+    (license license:isc)
+    (properties '((hidden? . #t)))))
 
 (define-public node-is-fullwidth-code-point
   (package
@@ -15926,7 +16132,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-5.0.0.tgz")
+        (string-append "https://registry.npmjs.org/is-fullwidth-code-point/-/"
+                       "is-fullwidth-code-point-5.0.0.tgz"))
        (sha256
         (base32 "05bvj6y5774jvww8r9in17qwj3w72rvyjcq6fl2fz3mylidhlf2y"))))
     (build-system node-build-system)
@@ -15944,7 +16151,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Check if the character represented by a given Unicode code point is fullwidth")
     (description
-     "Check if the character represented by a given Unicode code point is fullwidth")
+     "Check if the character represented by a given Unicode code point is fullwidth.")
     (license license:expat)))
 
 (define-public node-slice-ansi
@@ -15971,7 +16178,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-is-fullwidth-code-point node-ansi-styles))
     (home-page "https://github.com/chalk/slice-ansi")
     (synopsis "Slice a string with ANSI escape codes")
-    (description "Slice a string with ANSI escape codes")
+    (description "Slice a string with ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-escape-string-regexp
@@ -15982,7 +16189,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-2.0.0.tgz")
+        (string-append "https://registry.npmjs.org/escape-string-regexp/-/"
+                       "escape-string-regexp-2.0.0.tgz"))
        (sha256
         (base32 "05ivsfsg6yc214fw0r8kaf3590jfvgl81m5l1n5ivxcpyv0xpn3m"))))
     (build-system node-build-system)
@@ -15997,7 +16205,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/escape-string-regexp")
     (synopsis "Escape RegExp special characters")
-    (description "Escape RegExp special characters")
+    (description "Escape RegExp special characters.")
     (license license:expat)))
 
 (define-public node-stack-utils
@@ -16028,7 +16236,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-escape-string-regexp))
     (home-page "https://github.com/tapjs/stack-utils")
     (synopsis "Captures and cleans stack traces")
-    (description "Captures and cleans stack traces")
+    (description "Captures and cleans stack traces.")
     (license license:expat)))
 
 (define-public node-type-fest
@@ -16054,8 +16262,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "tsd" "typescript" "xo"))))))))
     (home-page "https://github.com/sindresorhus/type-fest")
     (synopsis "A collection of essential TypeScript types")
-    (description "A collection of essential TypeScript types")
-    (license #f)))
+    (description "A collection of essential TypeScript types.")
+    (license (list license:expat license:cc0))))
 
 (define-public node-widest-line
   (package
@@ -16080,9 +16288,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-string-width))
     (home-page "https://github.com/sindresorhus/widest-line")
     (synopsis
-     "Get the visual width of the widest line in a string - the number of columns required to display it")
+     (string-append "Get the visual width of the widest line in a string - the number of "
+                    "columns required to display it"))
     (description
-     "Get the visual width of the widest line in a string - the number of columns required to display it")
+     "Get the visual width of the widest line in a string - the number of columns
+required to display it.")
     (license license:expat)))
 
 (define-public node-ansi-styles
@@ -16108,7 +16318,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "xo"))))))))
     (home-page "https://github.com/chalk/ansi-styles")
     (synopsis "ANSI escape codes for styling strings in the terminal")
-    (description "ANSI escape codes for styling strings in the terminal")
+    (description "ANSI escape codes for styling strings in the terminal.")
     (license license:expat)))
 
 (define-public node-emoji-regex
@@ -16148,7 +16358,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.3.0.tgz")
+        (string-append "https://registry.npmjs.org/get-east-asian-width/-/"
+                       "get-east-asian-width-1.3.0.tgz"))
        (sha256
         (base32 "03642lmlrrs0609dwdmiik6y3s2g1ir69y6rw6m1g1m96hvgzi97"))))
     (build-system node-build-system)
@@ -16165,7 +16376,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript" "xo"))))))))
     (home-page "https://github.com/sindresorhus/get-east-asian-width")
     (synopsis "Determine the East Asian Width of a Unicode character")
-    (description "Determine the East Asian Width of a Unicode character")
+    (description "Determine the East Asian Width of a Unicode character.")
     (license license:expat)))
 
 (define-public node-string-width
@@ -16193,7 +16404,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Get the visual width of a string - the number of columns required to display it")
     (description
-     "Get the visual width of a string - the number of columns required to display it")
+     "Get the visual width of a string - the number of columns required to display it.")
     (license license:expat)))
 
 (define-public node-wrap-ansi
@@ -16224,7 +16435,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-strip-ansi node-string-width node-ansi-styles))
     (home-page "https://github.com/chalk/wrap-ansi")
     (synopsis "Wordwrap a string with ANSI escape codes")
-    (description "Wordwrap a string with ANSI escape codes")
+    (description "Wordwrap a string with ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-bufferutil
@@ -16251,8 +16462,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-node-gyp-build))
     (home-page "https://github.com/websockets/bufferutil")
     (synopsis "WebSocket buffer utils")
-    (description "WebSocket buffer utils")
-    (license license:expat)))
+    (description "WebSocket buffer utils.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-node-gyp-build
   (package
@@ -16261,8 +16473,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz")
+       (uri "https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz")
        (sha256
         (base32 "095c5d6s3c5kc6f66nsqdamxg91qffk34r0mmqixrgaq87xm014l"))))
     (build-system node-build-system)
@@ -16280,7 +16491,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Build tool and bindings loader for node-gyp that supports prebuilds")
     (description
-     "Build tool and bindings loader for node-gyp that supports prebuilds")
+     "Build tool and bindings loader for node-gyp that supports prebuilds.")
     (license license:expat)))
 
 (define-public node-utf-8-validate
@@ -16345,9 +16556,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "utf-8-validate"))))))))
     (home-page "https://github.com/websockets/ws")
     (synopsis
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     (string-append "Simple to use, blazing fast and thoroughly tested websocket client "
+                    "and server for Node.js"))
     (description
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     "Simple to use, blazing fast and thoroughly tested websocket client and server for
+Node.js.")
     (license license:expat)))
 
 (define-public node-yoga-layout
@@ -16385,9 +16598,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "which"))))))))
     (home-page "https://yogalayout.dev/")
     (synopsis
-     "An embeddable and performant flexbox layout engine with bindings for multiple languages")
+     (string-append "An embeddable and performant flexbox layout engine with bindings "
+                    "for multiple languages"))
     (description
-     "An embeddable and performant flexbox layout engine with bindings for multiple languages")
+     "An embeddable and performant flexbox layout engine with bindings for multiple
+languages.")
     (license license:expat)))
 
 (define-public node-ink
@@ -16477,7 +16692,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-types-react))
     (home-page "https://github.com/vadimdemedes/ink")
     (synopsis "React for CLI")
-    (description "React for CLI")
+    (description "React for CLI.")
     (license license:expat)))
 
 (define-public node-cli-spinners
@@ -16504,7 +16719,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "xo"))))))))
     (home-page "https://github.com/sindresorhus/cli-spinners")
     (synopsis "Spinners for use in the terminal")
-    (description "Spinners for use in the terminal")
+    (description "Spinners for use in the terminal.")
     (license license:expat)))
 
 (define-public node-deepmerge
@@ -16540,7 +16755,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/TehShrike/deepmerge")
     (synopsis "A library for deep (recursive) merging of Javascript objects")
     (description
-     "A library for deep (recursive) merging of Javascript objects")
+     "A library for deep (recursive) merging of Javascript objects.")
     (license license:expat)))
 
 (define-public node-is-unicode-supported
@@ -16551,7 +16766,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-2.1.0.tgz")
+        (string-append "https://registry.npmjs.org/is-unicode-supported/-/"
+                       "is-unicode-supported-2.1.0.tgz"))
        (sha256
         (base32 "0qnkzlhkxra98ahzbpcr0w3sd2h22wrffn26gg5zjbz61r0c09jr"))))
     (build-system node-build-system)
@@ -16566,7 +16782,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/is-unicode-supported")
     (synopsis "Detect whether the terminal supports Unicode")
-    (description "Detect whether the terminal supports Unicode")
+    (description "Detect whether the terminal supports Unicode.")
     (license license:expat)))
 
 (define-public node-figures
@@ -16592,7 +16808,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-is-unicode-supported))
     (home-page "https://github.com/sindresorhus/figures")
     (synopsis "Unicode symbols with fallbacks for older terminals")
-    (description "Unicode symbols with fallbacks for older terminals")
+    (description "Unicode symbols with fallbacks for older terminals.")
     (license license:expat)))
 
 (define-public node-inkjs-ui
@@ -16646,7 +16862,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Collection of customizable UI components for CLIs made with Ink")
     (description
-     "Collection of customizable UI components for CLIs made with Ink")
+     "Collection of customizable UI components for CLIs made with Ink.")
     (license license:expat)))
 
 (define-public node-peek-readable
@@ -16656,8 +16872,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/peek-readable/-/peek-readable-7.0.0.tgz")
+       (uri "https://registry.npmjs.org/peek-readable/-/peek-readable-7.0.0.tgz")
        (sha256
         (base32 "0rgzz9bl4hm72m3nwhy7fq8jlzky4lwl6lkfyvpyhjqpwdqkxip7"))))
     (build-system node-build-system)
@@ -16687,7 +16902,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript"))))))))
     (home-page "https://github.com/Borewit/peek-readable")
     (synopsis "Read and peek from a readable stream")
-    (description "Read and peek from a readable stream")
+    (description "Read and peek from a readable stream.")
     (license license:expat)))
 
 (define-public node-strtok3
@@ -16730,7 +16945,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-peek-readable node-tokenizer-token))
     (home-page "https://github.com/Borewit/strtok3")
     (synopsis "A promise based streaming tokenizer")
-    (description "A promise based streaming tokenizer")
+    (description "A promise based streaming tokenizer.")
     (license license:expat)))
 
 (define-public node-uint8array-extras
@@ -16740,8 +16955,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.4.0.tgz")
+       (uri "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.4.0.tgz")
        (sha256
         (base32 "1ah4sfv1r16v92gdw2xq7ss9dm4h2kx021b6vg5b3bh6hhyy8alc"))))
     (build-system node-build-system)
@@ -16757,7 +16971,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "benchmark"))))))))
     (home-page "https://github.com/sindresorhus/uint8array-extras")
     (synopsis "Useful utilities for working with Uint8Array (and Buffer)")
-    (description "Useful utilities for working with Uint8Array (and Buffer)")
+    (description "Useful utilities for working with Uint8Array (and Buffer).")
     (license license:expat)))
 
 (define-public node-fflate
@@ -16801,7 +17015,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "uzip"))))))))
     (home-page "https://101arrowz.github.io/fflate")
     (synopsis "High performance (de)compression in an 8kB package")
-    (description "High performance (de)compression in an 8kB package")
+    (description "High performance (de)compression in an 8kB package.")
     (license license:expat)))
 
 (define-public node-tokenizer-token
@@ -16826,7 +17040,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("@types/node"))))))))
     (home-page "https://github.com/Borewit/tokenizer-token")
     (synopsis "TypeScript definition for strtok3 token")
-    (description "TypeScript definition for strtok3 token")
+    (description "TypeScript definition for strtok3 token.")
     (license license:expat)))
 
 (define-public node-token-types
@@ -16873,7 +17087,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Common token types for decoding and encoding numeric and string values")
     (description
-     "Common token types for decoding and encoding numeric and string values")
+     "Common token types for decoding and encoding numeric and string values.")
     (license license:expat)))
 
 (define-public node-tokenizer-inflate
@@ -16883,8 +17097,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.2.7.tgz")
+       (uri "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.2.7.tgz")
        (sha256
         (base32 "199v02px6n80gmgvhqbm0sjh7yzn4252hnsijqzzxqb05xpb8vwz"))))
     (build-system node-build-system)
@@ -16913,7 +17126,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-token-types node-fflate node-debug))
     (home-page "https://github.com/Borewit/tokenizer-inflate")
     (synopsis "Tokenized zip support")
-    (description "Tokenized zip support")
+    (description "Tokenized zip support.")
     (license license:expat)))
 
 (define-public node-file-type
@@ -16946,7 +17159,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-token-types node-strtok3))
     (home-page "https://github.com/sindresorhus/file-type")
     (synopsis "Detect the file type of a file, stream, or data")
-    (description "Detect the file type of a file, stream, or data")
+    (description "Detect the file type of a file, stream, or data.")
     (license license:expat)))
 
 (define-public node-strip-ansi
@@ -16972,7 +17185,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-ansi-regex))
     (home-page "https://github.com/chalk/strip-ansi")
     (synopsis "Strip ANSI escape codes from a string")
-    (description "Strip ANSI escape codes from a string")
+    (description "Strip ANSI escape codes from a string.")
     (license license:expat)))
 
 (define-public node-to-rotated
@@ -16997,7 +17210,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "xo"))))))))
     (home-page "https://github.com/sindresorhus/to-rotated")
     (synopsis "Rotate an array by a given number of steps")
-    (description "Rotate an array by a given number of steps")
+    (description "Rotate an array by a given number of steps.")
     (license license:expat)))
 
 (define-public node-shell-quote
@@ -17032,7 +17245,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "tape"))))))))
     (home-page "https://github.com/ljharb/shell-quote")
     (synopsis "quote and parse shell commands")
-    (description "quote and parse shell commands")
+    (description "Quote and parse shell commands.")
     (license license:expat)))
 
 (define-public node-react
@@ -17099,7 +17312,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/Hermanya/use-interval")
     (synopsis "React hook for setting an interval as posted on overreacted.io")
     (description
-     "React hook for setting an interval as posted on overreacted.io")
+     "React hook for setting an interval as posted on overreacted.io.")
     (license license:expat)))
 
 (define-public node-fast-npm-meta
@@ -17109,8 +17322,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/fast-npm-meta/-/fast-npm-meta-0.4.3.tgz")
+       (uri "https://registry.npmjs.org/fast-npm-meta/-/fast-npm-meta-0.4.3.tgz")
        (sha256
         (base32 "0vrk6c9j9d5j2xsr1hl2j5c52vzadrc91h4lnaxsaahywpncwzwy"))))
     (build-system node-build-system)
@@ -17122,7 +17334,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://github.com/antfu/fast-npm-meta")
     (synopsis "Get npm package metadata")
-    (description "Get npm package metadata")
+    (description "Get npm package metadata.")
     (license license:expat)))
 
 (define-public node-fast-deep-equal
@@ -17132,8 +17344,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz")
+       (uri "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz")
        (sha256
         (base32 "13vvwib6za4zh7054n3fg86y127ig3jb0djqz31qsqr71yca06dh"))))
     (build-system node-build-system)
@@ -17156,7 +17367,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript"))))))))
     (home-page "https://github.com/epoberezkin/fast-deep-equal")
     (synopsis "Fast deep equal")
-    (description "Fast deep equal")
+    (description "Fast deep equal.")
     (license license:expat)))
 
 (define-public node-marked
@@ -17178,33 +17389,35 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("@arethetypeswrong/cli"
-                                                  "@markedjs/eslint-config"
-                                                  "@markedjs/testutils"
-                                                  "@semantic-release/commit-analyzer"
-                                                  "@semantic-release/git"
-                                                  "@semantic-release/github"
-                                                  "@semantic-release/npm"
-                                                  "@semantic-release/release-notes-generator"
-                                                  "cheerio"
-                                                  "commonmark"
-                                                  "cross-env"
-                                                  "dts-bundle-generator"
-                                                  "esbuild"
-                                                  "esbuild-plugin-umd-wrapper"
-                                                  "eslint"
-                                                  "highlight.js"
-                                                  "markdown-it"
-                                                  "marked-highlight"
-                                                  "marked-man"
-                                                  "recheck"
-                                                  "semantic-release"
-                                                  "titleize"
-                                                  "tslib"
-                                                  "typescript"))))))))
+              (modify-json
+               (delete-dependencies
+                '("@arethetypeswrong/cli"
+                  "@markedjs/eslint-config"
+                  "@markedjs/testutils"
+                  "@semantic-release/commit-analyzer"
+                  "@semantic-release/git"
+                  "@semantic-release/github"
+                  "@semantic-release/npm"
+                  "@semantic-release/release-notes-generator"
+                  "cheerio"
+                  "commonmark"
+                  "cross-env"
+                  "dts-bundle-generator"
+                  "esbuild"
+                  "esbuild-plugin-umd-wrapper"
+                  "eslint"
+                  "highlight.js"
+                  "markdown-it"
+                  "marked-highlight"
+                  "marked-man"
+                  "recheck"
+                  "semantic-release"
+                  "titleize"
+                  "tslib"
+                  "typescript"))))))))
     (home-page "https://marked.js.org")
     (synopsis "A markdown parser built for speed")
-    (description "A markdown parser built for speed")
+    (description "A markdown parser built for speed.")
     (license license:expat)))
 
 (define-public node-environment
@@ -17229,9 +17442,11 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("ava" "typescript" "xo"))))))))
     (home-page "https://github.com/sindresorhus/environment")
     (synopsis
-     "Check which JavaScript environment your code is running in at runtime: browser, Node.js, Bun, etc")
+     (string-append "Check which JavaScript environment your code is running in at "
+                    "runtime: browser, Node.js, Bun, etc"))
     (description
-     "Check which JavaScript environment your code is running in at runtime: browser, Node.js, Bun, etc")
+     "Check which JavaScript environment your code is running in at runtime: browser,
+Node.js, Bun, etc.")
     (license license:expat)))
 
 (define-public node-ansi-escapes
@@ -17258,7 +17473,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-environment))
     (home-page "https://github.com/sindresorhus/ansi-escapes")
     (synopsis "ANSI escape codes for manipulating the terminal")
-    (description "ANSI escape codes for manipulating the terminal")
+    (description "ANSI escape codes for manipulating the terminal.")
     (license license:expat)))
 
 (define-public node-ansi-regex
@@ -17284,7 +17499,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "xo"))))))))
     (home-page "https://github.com/chalk/ansi-regex")
     (synopsis "Regular expression for matching ANSI escape codes")
-    (description "Regular expression for matching ANSI escape codes")
+    (description "Regular expression for matching ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-chalk
@@ -17317,7 +17532,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "yoctodelay"))))))))
     (home-page "https://github.com/chalk/chalk")
     (synopsis "Terminal string styling done right")
-    (description "Terminal string styling done right")
+    (description "Terminal string styling done right.")
     (license license:expat)))
 
 (define-public node-chalk-4
@@ -17350,8 +17565,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-supports-color node-ansi-styles-4))
     (home-page "https://github.com/chalk/chalk")
     (synopsis "Terminal string styling done right")
-    (description "Terminal string styling done right")
-    (license license:expat)))
+    (description "Terminal string styling done right.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-highlight-js
   (package
@@ -17360,8 +17576,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/highlight.js/-/highlight.js-10.7.3.tgz")
+       (uri "https://registry.npmjs.org/highlight.js/-/highlight.js-10.7.3.tgz")
        (sha256
         (base32 "07m9prr3bz7vygcl80kfbwg65pwvinlp6k9fvl7r2vqh3p1nha99"))))
     (build-system node-build-system)
@@ -17373,35 +17588,37 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("del" "glob"
-                                                  "refa"
-                                                  "jsdom"
-                                                  "mocha"
-                                                  "colors"
-                                                  "eslint"
-                                                  "lodash"
-                                                  "rollup"
-                                                  "should"
-                                                  "terser"
-                                                  "clean-css"
-                                                  "cli-table"
-                                                  "commander"
-                                                  "handlebars"
-                                                  "typescript"
-                                                  "tiny-worker"
-                                                  "@types/mocha"
-                                                  "glob-promise"
-                                                  "deep-freeze-es6"
-                                                  "eslint-plugin-node"
-                                                  "@rollup/plugin-json"
-                                                  "dependency-resolver"
-                                                  "eslint-plugin-import"
-                                                  "eslint-plugin-promise"
-                                                  "eslint-config-standard"
-                                                  "@rollup/plugin-commonjs"
-                                                  "@typescript-eslint/parser"
-                                                  "@rollup/plugin-node-resolve"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("del" "glob"
+                  "refa"
+                  "jsdom"
+                  "mocha"
+                  "colors"
+                  "eslint"
+                  "lodash"
+                  "rollup"
+                  "should"
+                  "terser"
+                  "clean-css"
+                  "cli-table"
+                  "commander"
+                  "handlebars"
+                  "typescript"
+                  "tiny-worker"
+                  "@types/mocha"
+                  "glob-promise"
+                  "deep-freeze-es6"
+                  "eslint-plugin-node"
+                  "@rollup/plugin-json"
+                  "dependency-resolver"
+                  "eslint-plugin-import"
+                  "eslint-plugin-promise"
+                  "eslint-config-standard"
+                  "@rollup/plugin-commonjs"
+                  "@typescript-eslint/parser"
+                  "@rollup/plugin-node-resolve"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://highlightjs.org/")
     (synopsis "Syntax highlighting with language autodetection.")
     (description "Syntax highlighting with language autodetection.")
@@ -17414,8 +17631,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz")
+       (uri "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz")
        (sha256
         (base32 "1v999sycxcp74j2pikdhyinm2d80p2bsy4nnrrnb59rv4rm74bbq"))))
     (build-system node-build-system)
@@ -17430,7 +17646,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("xo" "ava" "lodash" "matcha"))))))))
     (home-page "https://github.com/sindresorhus/object-assign")
     (synopsis "ES2015 `Object.assign()` ponyfill")
-    (description "ES2015 `Object.assign()` ponyfill")
+    (description "ES2015 @code{Object.assign()} ponyfill.")
     (license license:expat)))
 
 (define-public node-any-promise
@@ -17468,7 +17684,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "zuul"))))))))
     (home-page "http://github.com/kevinbeaty/any-promise")
     (synopsis "Resolve any installed ES6 compatible promise")
-    (description "Resolve any installed ES6 compatible promise")
+    (description "Resolve any installed ES6 compatible promise.")
     (license license:expat)))
 
 (define-public node-thenify
@@ -17495,7 +17711,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-any-promise))
     (home-page "https://github.com/thenables/thenify")
     (synopsis "Promisify a callback-based function")
-    (description "Promisify a callback-based function")
+    (description "Promisify a callback-based function.")
     (license license:expat)))
 
 (define-public node-thenify-all
@@ -17522,7 +17738,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-thenify))
     (home-page "https://github.com/thenables/thenify-all")
     (synopsis "Promisifies all the selected functions in an object")
-    (description "Promisifies all the selected functions in an object")
+    (description "Promisifies all the selected functions in an object.")
     (license license:expat)))
 
 (define-public node-mz
@@ -17549,7 +17765,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-thenify-all node-object-assign node-any-promise))
     (home-page "https://github.com/normalize/mz")
     (synopsis "modernize node.js to current ECMAScript standards")
-    (description "modernize node.js to current ECMAScript standards")
+    (description "Modernize node.js to current ECMAScript standards.")
     (license license:expat)))
 
 (define-public node-parse5-5
@@ -17604,7 +17820,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/parse5-htmlparser2-tree-adapter/-/parse5-htmlparser2-tree-adapter-6.0.1.tgz")
+        (string-append "https://registry.npmjs.org/parse5-htmlparser2-tree-adapter/-/"
+                       "parse5-htmlparser2-tree-adapter-6.0.1.tgz"))
        (sha256
         (base32 "0qpkkiqv9999sn0p3j6qljh1vbqn7731a4kbmla4mfvn9vq941z7"))))
     (build-system node-build-system)
@@ -17617,7 +17834,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-parse5))
     (home-page "https://github.com/inikulin/parse5")
     (synopsis "htmlparser2 tree adapter for parse5.")
-    (description "htmlparser2 tree adapter for parse5.")
+    (description "@code{htmlparser2} tree adapter for parse5.")
     (license license:expat)))
 
 (define-public node-y18n
@@ -17660,7 +17877,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                          pkg-meta))))))))
     (home-page "https://github.com/yargs/y18n")
     (synopsis "the bare-bones internationalization library used by yargs")
-    (description "the bare-bones internationalization library used by yargs")
+    (description "The bare-bones internationalization library used by yargs.")
     (license license:isc)))
 
 (define-public node-color-name
@@ -17682,8 +17899,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build))))
     (home-page "https://github.com/colorjs/color-name")
     (synopsis "A list of color names and its values")
-    (description "A list of color names and its values")
-    (license license:expat)))
+    (description "A list of color names and its values.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-color-convert
   (package
@@ -17692,8 +17910,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz")
+       (uri "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz")
        (sha256
         (base32 "1qbw9rwfzcp7y0cpa8gmwlj7ccycf9pwn15zvf2s06f070ss83wj"))))
     (build-system node-build-system)
@@ -17709,8 +17926,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-color-name))
     (home-page "https://github.com/Qix-/color-convert")
     (synopsis "Plain color conversion functions")
-    (description "Plain color conversion functions")
-    (license license:expat)))
+    (description "Plain color conversion functions.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-ansi-styles-4
   (package
@@ -17736,8 +17954,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-color-convert))
     (home-page "https://github.com/chalk/ansi-styles")
     (synopsis "ANSI escape codes for styling strings in the terminal")
-    (description "ANSI escape codes for styling strings in the terminal")
-    (license license:expat)))
+    (description "ANSI escape codes for styling strings in the terminal.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-wrap-ansi-7
   (package
@@ -17763,7 +17982,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-strip-ansi-6 node-string-width-4 node-ansi-styles-4))
     (home-page "https://github.com/chalk/wrap-ansi")
     (synopsis "Wordwrap a string with ANSI escape codes")
-    (description "Wordwrap a string with ANSI escape codes")
+    (description "Wordwrap a string with ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-cliui
@@ -17785,26 +18004,28 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "gts"
-                                                  "chai"
-                                                  "chalk"
-                                                  "mocha"
-                                                  "eslint"
-                                                  "rimraf"
-                                                  "rollup"
-                                                  "cross-env"
-                                                  "standardx"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "eslint-plugin-node"
-                                                  "eslint-plugin-import"
-                                                  "@typescript-eslint/parser"
-                                                  "@wessberg/rollup-plugin-ts"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "gts"
+                  "chai"
+                  "chalk"
+                  "mocha"
+                  "eslint"
+                  "rimraf"
+                  "rollup"
+                  "cross-env"
+                  "standardx"
+                  "typescript"
+                  "@types/node"
+                  "eslint-plugin-node"
+                  "eslint-plugin-import"
+                  "@typescript-eslint/parser"
+                  "@wessberg/rollup-plugin-ts"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (inputs (list node-string-width-4 node-strip-ansi-6 node-wrap-ansi-7))
     (home-page "https://github.com/yargs/cliui")
     (synopsis "easily create complex multi-column command-line-interfaces")
-    (description "easily create complex multi-column command-line-interfaces")
+    (description "Easily create complex multi-column command-line-interfaces.")
     (license license:isc)))
 
 (define-public node-escalade
@@ -17831,7 +18052,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "A tiny (183B to 210B) and fast utility to ascend parent directories")
     (description
-     "A tiny (183B to 210B) and fast utility to ascend parent directories")
+     "A tiny (183B to 210B) and fast utility to ascend parent directories.")
     (license license:expat)))
 
 (define-public node-yargs-parser
@@ -17896,8 +18117,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz")
+       (uri "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz")
        (sha256
         (base32 "0pwk4r8iyyq2j0xpxavdm3ldb4h4k4s4xb74m8dlrzs9374f24vv"))))
     (build-system node-build-system)
@@ -17926,9 +18146,9 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript"))))))))
     (home-page "https://github.com/stefanpenner/get-caller-file")
     (synopsis
-     "[![Build Status](https://travis-ci.org/stefanpenner/get-caller-file.svg?branch=master)](https://travis-ci.org/stefanpenner/get-caller-file) [![Build status](https://ci.appveyor.com/api/projects/status/ol2q94g1932cy14a/branch/master?svg=true)](https://ci.a")
+     "Find the file that called the current function")
     (description
-     "[![Build Status](https://travis-ci.org/stefanpenner/get-caller-file.svg?branch=master)](https://travis-ci.org/stefanpenner/get-caller-file) [![Build status](https://ci.appveyor.com/api/projects/status/ol2q94g1932cy14a/branch/master?svg=true)](https://ci.a")
+     "Return the path of the file that called the current function.")
     (license license:isc)))
 
 (define-public node-require-directory
@@ -17938,8 +18158,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz")
+       (uri "https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz")
        (sha256
         (base32 "1j46ydacaai73mx5krskl0k78r32lnjx94l79bz860rn8h4fwfvh"))))
     (build-system node-build-system)
@@ -17954,9 +18173,12 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("jshint" "mocha"))))))))
     (home-page "https://github.com/troygoode/node-require-directory/")
     (synopsis
-     "Recursively iterates over specified directory, require()'ing each file, and returning a nested hash structure containing those modules.")
+     (string-append "Recursively iterates over specified directory, require()'ing each "
+                    "file, and returning a nested hash structure containing those "
+                    "modules."))
     (description
-     "Recursively iterates over specified directory, require()'ing each file, and returning a nested hash structure containing those modules.")
+     "Recursively iterates over specified directory, require()'ing each file, and
+returning a nested hash structure containing those modules.")
     (license license:expat)))
 
 (define-public node-yargs
@@ -18016,7 +18238,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-y18n))
     (home-page "https://yargs.js.org/")
     (synopsis "yargs the modern, pirate-themed, successor to optimist.")
-    (description "yargs the modern, pirate-themed, successor to optimist.")
+    (description "Yargs the modern, pirate-themed, successor to optimist.")
     (license license:expat)))
 
 (define-public node-cli-highlight
@@ -18100,7 +18322,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("xo" "ava" "tsd"))))))))
     (home-page "https://github.com/chalk/ansi-regex")
     (synopsis "Regular expression for matching ANSI escape codes")
-    (description "Regular expression for matching ANSI escape codes")
+    (description "Regular expression for matching ANSI escape codes.")
     (license license:expat)))
 
 (define-public node-strip-ansi-6
@@ -18126,7 +18348,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-ansi-regex-5))
     (home-page "https://github.com/chalk/strip-ansi")
     (synopsis "Strip ANSI escape codes from a string")
-    (description "Strip ANSI escape codes from a string")
+    (description "Strip ANSI escape codes from a string.")
     (license license:expat)))
 
 (define-public node-emoji-regex-8
@@ -18148,12 +18370,14 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("mocha" "regexgen"
-                                                  "@babel/cli"
-                                                  "@babel/core"
-                                                  "unicode-12.0.0"
-                                                  "@babel/preset-env"
-                                                  "@babel/plugin-proposal-unicode-property-regex"))))))))
+              (modify-json
+               (delete-dependencies
+                '("mocha" "regexgen"
+                  "@babel/cli"
+                  "@babel/core"
+                  "unicode-12.0.0"
+                  "@babel/preset-env"
+                  "@babel/plugin-proposal-unicode-property-regex"))))))))
     (home-page "https://mths.be/emoji-regex")
     (synopsis
      "A regular expression to match all Emoji-only symbols as per the Unicode Standard.")
@@ -18169,7 +18393,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz")
+        (string-append "https://registry.npmjs.org/is-fullwidth-code-point/-/"
+                       "is-fullwidth-code-point-3.0.0.tgz"))
        (sha256
         (base32 "0jmw03rxmbwbrkx0a8wq05qsjhdrx9jn3vns88dhy1y6bnp5shbg"))))
     (build-system node-build-system)
@@ -18186,7 +18411,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Check if the character represented by a given Unicode code point is fullwidth")
     (description
-     "Check if the character represented by a given Unicode code point is fullwidth")
+     "Check if the character represented by a given Unicode code point is fullwidth.")
     (license license:expat)))
 
 (define-public node-string-width-4
@@ -18215,7 +18440,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Get the visual width of a string - the number of columns required to display it")
     (description
-     "Get the visual width of a string - the number of columns required to display it")
+     "Get the visual width of a string - the number of columns required to display it.")
     (license license:expat)))
 
 (define-public node-cli-table3
@@ -18249,7 +18474,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (synopsis
      "Pretty unicode tables for the command line. Based on the original cli-table.")
     (description
-     "Pretty unicode tables for the command line. Based on the original cli-table.")
+     "Pretty unicode tables for the command line.  Based on the original cli-table.")
     (license license:expat)))
 
 (define-public node-sindresorhus-is
@@ -18276,24 +18501,26 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                  ""))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("xo" "ava"
-                                                  "rxjs"
-                                                  "jsdom"
-                                                  "tempy"
-                                                  "del-cli"
-                                                  "ts-node"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "@types/jsdom"
-                                                  "zen-observable"
-                                                  "@types/zen-observable"
-                                                  "@sindresorhus/tsconfig"
-                                                  "@typescript-eslint/parser"
-                                                  "eslint-config-xo-typescript"
-                                                  "@typescript-eslint/eslint-plugin"))))))))
+              (modify-json
+               (delete-dependencies
+                '("xo" "ava"
+                  "rxjs"
+                  "jsdom"
+                  "tempy"
+                  "del-cli"
+                  "ts-node"
+                  "typescript"
+                  "@types/node"
+                  "@types/jsdom"
+                  "zen-observable"
+                  "@types/zen-observable"
+                  "@sindresorhus/tsconfig"
+                  "@typescript-eslint/parser"
+                  "eslint-config-xo-typescript"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/sindresorhus/is")
     (synopsis "Type check values")
-    (description "Type check values")
+    (description "Type check values.")
     (license license:expat)))
 
 (define-public node-char-regex
@@ -18318,13 +18545,15 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (delete 'build)
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("xo" "ava"
-                                                  "array-uniq"
-                                                  "emoji.json"
-                                                  "@babel/core"
-                                                  "unicode-chars"
-                                                  "eslint-config-richienb"
-                                                  "@babel/plugin-proposal-unicode-property-regex"))))))))
+              (modify-json
+               (delete-dependencies
+                '("xo" "ava"
+                  "array-uniq"
+                  "emoji.json"
+                  "@babel/core"
+                  "unicode-chars"
+                  "eslint-config-richienb"
+                  "@babel/plugin-proposal-unicode-property-regex"))))))))
     (home-page "https://github.com/Richienb/char-regex")
     (synopsis
      "A regex to match any full character, considering weird character ranges.")
@@ -18367,7 +18596,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/unicode-emoji-modifier-base/-/unicode-emoji-modifier-base-1.0.0.tgz")
+        (string-append "https://registry.npmjs.org/unicode-emoji-modifier-base/-/"
+                       "unicode-emoji-modifier-base-1.0.0.tgz"))
        (sha256
         (base32 "1rglbwhwhb53c51imzszvjzqk6p75hyy50ny2nsg4m0zz87qclxp"))))
     (build-system node-build-system)
@@ -18383,9 +18613,12 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "lodash.range" "mocha"))))))))
     (home-page "https://github.com/mathiasbynens/unicode-emoji-modifier-base")
     (synopsis
-     "The set of Unicode symbols that can serve as a base for emoji modifiers, i.e. those with the `Emoji_Modifier_Base` property set to `Yes`.")
+     (string-append "The set of Unicode symbols that can serve as a base for emoji "
+                    "modifiers, i.e. those with the `Emoji_Modifier_Base` property set "
+                    "to `Yes`."))
     (description
-     "The set of Unicode symbols that can serve as a base for emoji modifiers, i.e. those with the `Emoji_Modifier_Base` property set to `Yes`.")
+     "The set of Unicode symbols that can serve as a base for emoji modifiers, i.e.
+those with the @code{Emoji_Modifier_Base} property set to @code{Yes}.")
     (license license:expat)))
 
 (define-public node-skin-tone
@@ -18412,8 +18645,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/sindresorhus/skin-tone")
     (synopsis "Change the skin tone of emoji characters")
     (description
-     "This package provides functionality to modify the skin tone of emoji
-characters using Unicode emoji modifier bases.")
+     "This package provides functionality to modify the skin tone of emoji characters
+using Unicode emoji modifier bases.")
     (license license:expat)))
 
 (define-public node-node-emoji
@@ -18494,7 +18727,7 @@ characters using Unicode emoji modifier bases.")
                   node-sindresorhus-is))
     (home-page "https://github.com/omnidan/node-emoji")
     (synopsis "Friendly emoji lookups and parsing utilities for Node.js")
-    (description "Friendly emoji lookups and parsing utilities for Node.js")
+    (description "Friendly emoji lookups and parsing utilities for Node.js.")
     (license license:expat)))
 
 (define-public node-has-flag
@@ -18519,8 +18752,9 @@ characters using Unicode emoji modifier bases.")
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
     (home-page "https://github.com/sindresorhus/has-flag")
     (synopsis "Check if argv has a specific flag")
-    (description "Check if argv has a specific flag")
-    (license license:expat)))
+    (description "Check if argv has a specific flag.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-supports-color
   (package
@@ -18529,8 +18763,7 @@ characters using Unicode emoji modifier bases.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz")
+       (uri "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz")
        (sha256
         (base32 "0jjyglzdzscmhgidn43zc218q5jf9h03hmaaq9h4wqil2vywlspi"))))
     (build-system node-build-system)
@@ -18546,7 +18779,7 @@ characters using Unicode emoji modifier bases.")
     (inputs (list node-has-flag))
     (home-page "https://github.com/chalk/supports-color")
     (synopsis "Detect whether a terminal supports color")
-    (description "Detect whether a terminal supports color")
+    (description "Detect whether a terminal supports color.")
     (license license:expat)))
 
 (define-public node-supports-hyperlinks
@@ -18557,7 +18790,8 @@ characters using Unicode emoji modifier bases.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/supports-hyperlinks/-/supports-hyperlinks-3.2.0.tgz")
+        (string-append "https://registry.npmjs.org/supports-hyperlinks/-/"
+                       "supports-hyperlinks-3.2.0.tgz"))
        (sha256
         (base32 "1nqyhzi7w4q59mzhmxw17ry27qbi3v8cpsfvj1hg9pgcsckn4rz5"))))
     (build-system node-build-system)
@@ -18576,7 +18810,7 @@ characters using Unicode emoji modifier bases.")
     (inputs (list node-supports-color node-has-flag))
     (home-page "https://github.com/chalk/supports-hyperlinks")
     (synopsis "Detect whether a terminal supports hyperlinks")
-    (description "Detect whether a terminal supports hyperlinks")
+    (description "Detect whether a terminal supports hyperlinks.")
     (license license:expat)))
 
 (define-public node-marked-terminal
@@ -18586,8 +18820,7 @@ characters using Unicode emoji modifier bases.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/marked-terminal/-/marked-terminal-7.3.0.tgz")
+       (uri "https://registry.npmjs.org/marked-terminal/-/marked-terminal-7.3.0.tgz")
        (sha256
         (base32 "101pa6v4587as0xa02z2p3zs29j71x0pgjzvkzxn55fmw6j62f8x"))))
     (build-system node-build-system)
@@ -18623,7 +18856,7 @@ characters using Unicode emoji modifier bases.")
                   node-marked))
     (home-page "https://github.com/mikaelbr/marked-terminal")
     (synopsis "A custom render for marked to output to the Terminal")
-    (description "A custom render for marked to output to the Terminal")
+    (description "A custom render for marked to output to the Terminal.")
     (license license:expat)))
 
 (define-public node-agent-base
@@ -18657,8 +18890,9 @@ characters using Unicode emoji modifier bases.")
                                                   "tsconfig"))))))))
     (home-page "https://github.com/TooTallNate/proxy-agents")
     (synopsis "Turn a function into an `http.Agent` instance")
-    (description "Turn a function into an `http.Agent` instance")
-    (license license:expat)))
+    (description "Turn a function into an @code{http.Agent} instance.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-debug
   (package
@@ -18692,7 +18926,7 @@ characters using Unicode emoji modifier bases.")
     (inputs (list node-ms))
     (home-page "https://github.com/debug-js/debug")
     (synopsis "Lightweight debugging utility for Node.js and the browser")
-    (description "Lightweight debugging utility for Node.js and the browser")
+    (description "Lightweight debugging utility for Node.js and the browser.")
     (license license:expat)))
 
 (define-public node-https-proxy-agent
@@ -18702,8 +18936,7 @@ characters using Unicode emoji modifier bases.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz")
+       (uri "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz")
        (sha256
         (base32 "1q603cjw6z348j2i7k7s5zb3kp91hi9lml298bv84214wpl8j3wn"))))
     (build-system node-build-system)
@@ -18729,8 +18962,9 @@ characters using Unicode emoji modifier bases.")
     (inputs (list node-debug node-agent-base))
     (home-page "https://github.com/TooTallNate/proxy-agents")
     (synopsis "An HTTP(s) proxy `http.Agent` implementation for HTTPS")
-    (description "An HTTP(s) proxy `http.Agent` implementation for HTTPS")
-    (license license:expat)))
+    (description "An HTTP(s) proxy @code{http.Agent} implementation for HTTPS.")
+    (license license:expat)
+    (properties '((hidden? . #t)))))
 
 (define-public node-package-manager-detector
   (package
@@ -18740,7 +18974,8 @@ characters using Unicode emoji modifier bases.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/package-manager-detector/-/package-manager-detector-1.3.0.tgz")
+        (string-append "https://registry.npmjs.org/package-manager-detector/-/"
+                       "package-manager-detector-1.3.0.tgz"))
        (sha256
         (base32 "0d39zvjvgy697y42y6y7qbr4dlvr17dbxha8hkr9zdf3aq1g38kh"))))
     (build-system node-build-system)
@@ -18764,7 +18999,7 @@ characters using Unicode emoji modifier bases.")
                                                   "vitest-package-exports"))))))))
     (home-page "https://github.com/antfu-collective/package-manager-detector")
     (synopsis "Package manager detector")
-    (description "Package manager detector")
+    (description "Package manager detector.")
     (license license:expat)))
 
 (define-public node-openai-codex
@@ -18979,7 +19214,7 @@ characters using Unicode emoji modifier bases.")
                                                   "webpack-cli"))))))))
     (home-page "https://github.com/Microsoft/pyright")
     (synopsis "Type checker for the Python language")
-    (description "Type checker for the Python language")
+    (description "Type checker for the Python language.")
     (license license:expat)))
 
 (define-public node-anthropic-ai-claude-code
@@ -19051,10 +19286,15 @@ characters using Unicode emoji modifier bases.")
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (home-page "https://github.com/anthropics/claude-code")
     (synopsis
-     "Use Claude, Anthropic's AI assistant, right from your terminal. Claude can understand your codebase, edit files, run terminal commands, and handle entire workflows for you.")
+     (string-append "Use Claude, Anthropic's AI assistant, right from your terminal. "
+                    "Claude can understand your codebase, edit files, run terminal "
+                    "commands, and handle entire workflows for you."))
     (description
-     "Use Claude, Anthropic's AI assistant, right from your terminal. Claude can understand your codebase, edit files, run terminal commands, and handle entire workflows for you.")
-    (license #f)))
+     "Use Claude, Anthropic's AI assistant, right from your terminal.  Claude can
+understand your codebase, edit files, run terminal commands, and handle entire
+workflows for you.")
+    (license (nonfree "https://www.anthropic.com/legal/commercial-terms"))))
+
 (define-public node-zod-4.4.3
   (package
     (name "node-zod")
@@ -19074,9 +19314,11 @@ characters using Unicode emoji modifier bases.")
           (delete 'build))))
     (home-page "https://zod.dev")
     (synopsis
-     "TypeScript-first schema declaration and validation library with static type inference")
+     (string-append "TypeScript-first schema declaration and validation library with "
+                    "static type inference"))
     (description
-     "TypeScript-first schema declaration and validation library with static type inference")
+     "TypeScript-first schema declaration and validation library with static type
+inference.")
     (license license:expat)))
 
 (define-public node-zod-to-json-schema-3.25.2
@@ -19087,7 +19329,8 @@ characters using Unicode emoji modifier bases.")
      (origin
        (method url-fetch)
        (uri
-        "https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz")
+        (string-append "https://registry.npmjs.org/zod-to-json-schema/-/"
+                       "zod-to-json-schema-3.25.2.tgz"))
        (sha256
         (base32 "1x4kiprzcpvwmzyw9i1h1m4lqjyxy23z3j8rq7b4zzralfsrm4d4"))))
     (build-system node-build-system)
@@ -19112,5 +19355,5 @@ characters using Unicode emoji modifier bases.")
                                                   "zod"))))))))
     (home-page "https://github.com/StefanTerdell/zod-to-json-schema#readme")
     (synopsis "Converts Zod schemas to Json Schemas")
-    (description "Converts Zod schemas to Json Schemas")
+    (description "Converts Zod schemas to Json Schemas.")
     (license license:isc)))

@@ -10,7 +10,6 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (srfi srfi-1)
-  #:use-module (srfi srfi-13)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages elf)
@@ -47,7 +46,7 @@
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/mcollina/split2")
     (synopsis "split a Text Stream into a Line Stream, using Stream 3")
-    (description "split a Text Stream into a Line Stream, using Stream 3.")
+    (description "Split a Text Stream into a Line Stream, using Stream 3.")
     (license license:isc)))
 
 (define node-pgpass-1.0.5
@@ -100,8 +99,7 @@
             (lambda _
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
-    (home-page
-     "https://github.com/brianc/node-postgres/tree/master/packages/pg-pool")
+    (home-page "https://github.com/brianc/node-postgres/tree/master/packages/pg-pool")
     (synopsis "Connection pool for node-postgres")
     (description "Connection pool for node-postgres.")
     (license license:expat)))
@@ -130,7 +128,8 @@
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/brianc/node-postgres")
     (synopsis
-     "socket implementation that can run on Cloudflare Workers using native TCP connections.")
+     (string-append "socket implementation that can run on Cloudflare Workers using "
+                    "native TCP connections."))
     (description
      "This package provides a socket implementation that can run on Cloudflare Workers
 using native TCP connections.")
@@ -159,7 +158,8 @@ using native TCP connections.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (home-page
-     "https://github.com/brianc/node-postgres/tree/master/packages/pg-connection-string")
+     (string-append "https://github.com/brianc/node-postgres/tree/master/packages/"
+                    "pg-connection-string"))
     (synopsis "Functions for dealing with a PostgreSQL connection string")
     (description
      "This package provides functions for dealing with a @code{PostgreSQL} connection
@@ -224,10 +224,11 @@ string.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/websockets/ws")
     (synopsis
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     (string-append "Simple to use, blazing fast and thoroughly tested websocket client "
+                    "and server for Node.js"))
     (description
-     "Simple to use, blazing fast and thoroughly tested websocket client and server
-for Node.js.")
+     "Simple to use, blazing fast and thoroughly tested websocket client and server for
+Node.js.")
     (license license:expat)))
 
 (define node-glob-13.0.7
@@ -259,7 +260,7 @@ for Node.js.")
     (synopsis
      "the most correct and second fastest glob implementation in JavaScript")
     (description
-     "the most correct and second fastest glob implementation in @code{JavaScript}.")
+     "The most correct and second fastest glob implementation in @code{JavaScript}.")
     (license license:blue-oak1.0.0)))
 
 (define node-archy-1.0.0
@@ -287,7 +288,7 @@ for Node.js.")
     (home-page "https://github.com/substack/node-archy")
     (synopsis "render nested hierarchies `npm ls` style with unicode pipes")
     (description
-     "render nested hierarchies `npm ls` style with unicode pipes.")
+     "Render nested hierarchies @code{npm ls} style with unicode pipes.")
     (license license:expat)))
 
 (define node-cidr-regex-7.1.2
@@ -314,7 +315,8 @@ for Node.js.")
                            (delete-dev-dependencies)))))))
     (home-page "https://www.npmjs.com/package/node-cidr-regex")
     (synopsis
-     "Regular expression for matching IP addresses in CIDR notation and bare IP addresses")
+     (string-append "Regular expression for matching IP addresses in CIDR notation and "
+                    "bare IP addresses"))
     (description
      "Regular expression for matching IP addresses in CIDR notation and bare IP
 addresses.")
@@ -373,7 +375,7 @@ addresses.")
     (inputs (list node-npm-registry-fetch-20.0.2 node-aproba-2.1.0))
     (home-page "https://npmjs.com/package/libnpmorg")
     (synopsis "Programmatic api for `npm org` commands")
-    (description "Programmatic api for `npm org` commands.")
+    (description "Programmatic api for @code{npm org} commands.")
     (license license:isc)))
 
 (define node-binary-extensions-3.2.0
@@ -474,7 +476,7 @@ addresses.")
                   node-read-6.0.0))
     (home-page "https://github.com/npm/cli")
     (synopsis "npm exec (npx) programmatic API")
-    (description "npm exec (npx) programmatic API.")
+    (description "@code{npm} exec (npx) programmatic API.")
     (license license:isc)))
 
 (define node-libnpmfund-8.0.5
@@ -560,8 +562,8 @@ addresses.")
     (synopsis
      "ridiculously light-weight argument validator (now browser friendly)")
     (description
-     "This package provides a ridiculously light-weight argument validator (now
-browser friendly).")
+     "This package provides a ridiculously light-weight argument validator (now browser
+friendly).")
     (license license:isc)))
 
 (define node-libnpmteam-9.0.0
@@ -589,7 +591,7 @@ browser friendly).")
     (inputs (list node-npm-registry-fetch-20.0.2 node-aproba-2.1.0))
     (home-page "https://npmjs.com/package/libnpmteam")
     (synopsis "npm Team management APIs")
-    (description "npm Team management APIs.")
+    (description "@code{npm} Team management APIs.")
     (license license:isc)))
 
 (define node-text-table-0.2.0
@@ -616,7 +618,7 @@ browser friendly).")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/substack/text-table")
     (synopsis "borderless text tables with alignment")
-    (description "borderless text tables with alignment.")
+    (description "Borderless text tables with alignment.")
     (license license:expat)))
 
 (define node-npm-profile-13.0.2
@@ -672,7 +674,7 @@ browser friendly).")
     (inputs (list node-npm-registry-fetch-20.0.2 node-npm-package-arg-14.0.0))
     (home-page "https://npmjs.com/package/libnpmaccess")
     (synopsis "programmatic library for `npm access` commands")
-    (description "programmatic library for `npm access` commands.")
+    (description "Programmatic library for @code{npm access} commands.")
     (license license:isc)))
 
 (define node-libnpmsearch-10.0.0
@@ -768,7 +770,7 @@ browser friendly).")
                   node-proc-log-7.0.0 node-semver-7.8.6))
     (home-page "https://github.com/npm/cli")
     (synopsis "library to do the things that 'npm version' does")
-    (description "library to do the things that npm version does.")
+    (description "Library to do the things that npm version does.")
     (license license:isc)))
 
 (define node-ci-info-4.5.0
@@ -967,7 +969,8 @@ browser friendly).")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/npm/read-cmd-shim")
     (synopsis
-     "Figure out what a cmd-shim is pointing at. This acts as the equivalent of fs.readlink")
+     (string-append "Figure out what a cmd-shim is pointing at. This acts as the "
+                    "equivalent of fs.readlink"))
     (description
      "Figure out what a cmd-shim is pointing at.  This acts as the equivalent of
 fs.readlink.")
@@ -1055,7 +1058,8 @@ fs.readlink.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/npm/treeverse")
     (synopsis
-     "Walk any kind of tree structure depth- or breadth-first. Supports promises and advanced map-reduce operations with a very small API")
+     (string-append "Walk any kind of tree structure depth- or breadth-first. Supports "
+                    "promises and advanced map-reduce operations with a very small API"))
     (description
      "Walk any kind of tree structure depth- or breadth-first.  Supports promises and
 advanced map-reduce operations with a very small API.")
@@ -1085,7 +1089,8 @@ advanced map-reduce operations with a very small API.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/isaacs/walk-up-path")
     (synopsis
-     "Given a path string, return a generator that walks up the path, emitting each dirname")
+     (string-append "Given a path string, return a generator that walks up the path, "
+                    "emitting each dirname"))
     (description
      "Given a path string, return a generator that walks up the path, emitting each
 dirname.")
@@ -1147,7 +1152,7 @@ dirname.")
     (inputs (list node-postcss-selector-parser-7.2.1))
     (home-page "https://github.com/npm/query")
     (synopsis "npm query parser and tools")
-    (description "npm query parser and tools.")
+    (description "@code{npm} query parser and tools.")
     (license license:isc)))
 
 (define node-promise-call-limit-3.0.2
@@ -1174,7 +1179,8 @@ dirname.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/isaacs/promise-call-limit")
     (synopsis
-     "Call an array of promise-returning functions, restricting concurrency to a specified limit")
+     (string-append "Call an array of promise-returning functions, restricting "
+                    "concurrency to a specified limit"))
     (description
      "Call an array of promise-returning functions, restricting concurrency to a
 specified limit.")
@@ -1204,7 +1210,8 @@ specified limit.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/isaacs/json-stringify-nice")
     (synopsis
-     "Stringify an object sorting scalars before objects, and defaulting to 2-space indent")
+     (string-append "Stringify an object sorting scalars before objects, and defaulting "
+                    "to 2-space indent"))
     (description
      "Stringify an object sorting scalars before objects, and defaulting to 2-space
 indent.")
@@ -1355,7 +1362,8 @@ indent.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/npm/npm-audit-report")
     (synopsis
-     "Given a response from the npm security api, render it into a variety of security reports")
+     (string-append "Given a response from the npm security api, render it into a "
+                    "variety of security reports"))
     (description
      "Given a response from the npm security api, render it into a variety of security
 reports.")
@@ -1413,7 +1421,7 @@ reports.")
     (inputs (list node-mute-stream-4.0.0))
     (home-page "https://github.com/npm/read")
     (synopsis "read(1) for node programs")
-    (description "read(1) for node programs.")
+    (description "@code{read(1)} for node programs.")
     (license license:isc)))
 
 (define node-promzard-4.0.0
@@ -1441,7 +1449,7 @@ reports.")
     (inputs (list node-read-6.0.0))
     (home-page "https://github.com/npm/promzard")
     (synopsis "prompting wizardly")
-    (description "prompting wizardly.")
+    (description "Prompting wizardly.")
     (license license:isc)))
 
 (define node-init-package-json-9.0.1
@@ -1552,7 +1560,8 @@ reports.")
           (delete 'build))))
     (home-page "https://github.com/angus-c/just")
     (synopsis
-     "Return an object representing the diffs between two objects. Supports jsonPatch protocol")
+     (string-append "Return an object representing the diffs between two objects. "
+                    "Supports jsonPatch protocol"))
     (description
      "Return an object representing the diffs between two objects.  Supports
 @code{jsonPatch} protocol.")
@@ -1692,7 +1701,8 @@ reports.")
       #~(modify-phases %standard-phases
           (delete 'build))))
     (home-page
-     "https://github.com/theupdateframework/tuf-js/tree/main/packages/canonical-json")
+     (string-append "https://github.com/theupdateframework/tuf-js/tree/main/packages/"
+                    "canonical-json"))
     (synopsis "OLPC JSON canonicalization")
     (description "OLPC JSON canonicalization.")
     (license license:expat)))
@@ -1716,8 +1726,7 @@ reports.")
       #~(modify-phases %standard-phases
           (delete 'build))))
     (inputs (list node-tufjs-canonical-json-2.0.0 node-minimatch-11.0.9))
-    (home-page
-     "https://github.com/theupdateframework/tuf-js/tree/main/packages/models")
+    (home-page "https://github.com/theupdateframework/tuf-js/tree/main/packages/models")
     (synopsis "TUF metadata models")
     (description "TUF metadata models.")
     (license license:expat)))
@@ -1746,8 +1755,7 @@ reports.")
                            (delete-dev-dependencies)))))))
     (inputs (list node-gar-promise-retry-1.0.3 node-tufjs-models-5.0.3
                   (existing-node 'node-debug-4.4.3)))
-    (home-page
-     "https://github.com/theupdateframework/tuf-js/tree/main/packages/client")
+    (home-page "https://github.com/theupdateframework/tuf-js/tree/main/packages/client")
     (synopsis "JavaScript implementation of The Update Framework (TUF)")
     (description
      "@code{JavaScript} implementation of The Update Framework (TUF).")
@@ -1776,8 +1784,7 @@ reports.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (inputs (list node-sigstore-protobuf-specs-0.5.2 node-tuf-js-6.0.3))
-    (home-page
-     "https://github.com/sigstore/sigstore-js/tree/main/packages/tuf")
+    (home-page "https://github.com/sigstore/sigstore-js/tree/main/packages/tuf")
     (synopsis "Client for the Sigstore TUF repository")
     (description "Client for the Sigstore TUF repository.")
     (license license:asl2.0)))
@@ -1810,8 +1817,7 @@ reports.")
                   node-sigstore-bundle-5.0.1
                   node-sigstore-core-4.0.2
                   node-proc-log-7.0.0))
-    (home-page
-     "https://github.com/sigstore/sigstore-js/tree/main/packages/sign")
+    (home-page "https://github.com/sigstore/sigstore-js/tree/main/packages/sign")
     (synopsis "Sigstore signing library")
     (description "Sigstore signing library.")
     (license license:asl2.0)))
@@ -1834,8 +1840,7 @@ reports.")
       #:phases
       #~(modify-phases %standard-phases
           (delete 'build))))
-    (home-page
-     "https://github.com/sigstore/sigstore-js/tree/main/packages/core")
+    (home-page "https://github.com/sigstore/sigstore-js/tree/main/packages/core")
     (synopsis "Base library for Sigstore")
     (description "Base library for Sigstore.")
     (license license:asl2.0)))
@@ -1859,8 +1864,7 @@ reports.")
       #~(modify-phases %standard-phases
           (delete 'build))))
     (inputs (list node-sigstore-protobuf-specs-0.5.2))
-    (home-page
-     "https://github.com/sigstore/sigstore-js/tree/main/packages/bundle")
+    (home-page "https://github.com/sigstore/sigstore-js/tree/main/packages/bundle")
     (synopsis "Sigstore bundle type")
     (description "Sigstore bundle type.")
     (license license:asl2.0)))
@@ -1885,8 +1889,7 @@ reports.")
           (delete 'build))))
     (inputs (list node-sigstore-protobuf-specs-0.5.2
                   node-sigstore-bundle-5.0.1 node-sigstore-core-4.0.2))
-    (home-page
-     "https://github.com/sigstore/sigstore-js/tree/main/packages/verify")
+    (home-page "https://github.com/sigstore/sigstore-js/tree/main/packages/verify")
     (synopsis "Verification of Sigstore signatures")
     (description "Verification of Sigstore signatures.")
     (license license:asl2.0)))
@@ -1916,7 +1919,7 @@ reports.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/sigstore/protobuf-specs")
     (synopsis "code-signing for npm packages")
-    (description "code-signing for npm packages.")
+    (description "Code-signing for npm packages.")
     (license license:asl2.0)))
 
 (define node-sigstore-5.0.1
@@ -1947,10 +1950,9 @@ reports.")
                   node-sigstore-sign-5.1.0
                   node-sigstore-core-4.0.2
                   node-sigstore-tuf-5.0.1))
-    (home-page
-     "https://github.com/sigstore/sigstore-js/tree/main/packages/client")
+    (home-page "https://github.com/sigstore/sigstore-js/tree/main/packages/client")
     (synopsis "code-signing for npm packages")
-    (description "code-signing for npm packages.")
+    (description "Code-signing for npm packages.")
     (license license:asl2.0)))
 
 (define node-ignore-walk-9.0.1
@@ -1980,7 +1982,7 @@ reports.")
     (synopsis
      "Nested/recursive `.gitignore`/`.npmignore` parsing and filtering")
     (description
-     "Nested/recursive `.gitignore`/`.npmignore` parsing and filtering.")
+     "Nested/recursive @code{.gitignore}/@code{.npmignore} parsing and filtering.")
     (license license:isc)))
 
 (define node-npm-packlist-11.3.2
@@ -2042,7 +2044,7 @@ reports.")
                   (existing-node 'node-chownr-3.0.0)))
     (home-page "https://github.com/isaacs/node-tar")
     (synopsis "tar for node")
-    (description "tar for node.")
+    (description "Tar for node.")
     (license license:blue-oak1.0.0)))
 
 (define node-abbrev-5.0.0
@@ -2153,7 +2155,8 @@ reports.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/thecodrr/fdir")
     (synopsis
-     "The fastest directory crawler & globbing alternative to glob, fast-glob, & tiny-glob. Crawls 1m files in < 1s")
+     (string-append "The fastest directory crawler & globbing alternative to glob, "
+                    "fast-glob, & tiny-glob. Crawls 1m files in < 1s"))
     (description
      "The fastest directory crawler & globbing alternative to glob, fast-glob, &
 tiny-glob.  Crawls 1m files in < 1s.")
@@ -2184,7 +2187,10 @@ tiny-glob.  Crawls 1m files in < 1s.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/micromatch/picomatch")
     (synopsis
-     "Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including braces, extglobs, POSIX brackets, and regular expressions")
+     (string-append "Blazing fast and accurate glob matcher written in JavaScript, with "
+                    "no dependencies and full support for standard and extended Bash "
+                    "glob features, including braces, extglobs, POSIX brackets, and "
+                    "regular expressions"))
     (description
      "Blazing fast and accurate glob matcher written in @code{JavaScript}, with no
 dependencies and full support for standard and extended Bash glob features,
@@ -2272,7 +2278,8 @@ including braces, extglobs, POSIX brackets, and regular expressions.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/coveooss/exponential-backoff")
     (synopsis
-     "utility that allows retrying a function with an exponential delay between attempts.")
+     (string-append "utility that allows retrying a function with an exponential delay "
+                    "between attempts."))
     (description
      "This package provides a utility that allows retrying a function with an
 exponential delay between attempts.")
@@ -2428,7 +2435,7 @@ exponential delay between attempts.")
                   (existing-node 'node-debug-4.4.3)))
     (home-page "https://github.com/TooTallNate/proxy-agents")
     (synopsis "An HTTP(s) proxy `http.Agent` implementation for HTTP")
-    (description "An HTTP(s) proxy `http.Agent` implementation for HTTP.")
+    (description "An HTTP(s) proxy @code{http.Agent} implementation for HTTP.")
     (license license:expat)))
 
 (define node-proxy-agent-negotiate-1.1.0
@@ -2484,7 +2491,7 @@ exponential delay between attempts.")
                   (existing-node 'node-debug-4.4.3)))
     (home-page "https://github.com/TooTallNate/proxy-agents")
     (synopsis "An HTTP(s) proxy `http.Agent` implementation for HTTPS")
-    (description "An HTTP(s) proxy `http.Agent` implementation for HTTPS.")
+    (description "An HTTP(s) proxy @code{http.Agent} implementation for HTTPS.")
     (license license:expat)))
 
 (define node-socks-2.8.11
@@ -2513,7 +2520,8 @@ exponential delay between attempts.")
                   node-ip-address-10.7.7))
     (home-page "https://github.com/JoshGlazebrook/socks/")
     (synopsis
-     "Fully featured SOCKS proxy client supporting SOCKSv4, SOCKSv4a, and SOCKSv5. Includes Bind and Associate functionality")
+     (string-append "Fully featured SOCKS proxy client supporting SOCKSv4, SOCKSv4a, and "
+                    "SOCKSv5. Includes Bind and Associate functionality"))
     (description
      "Fully featured SOCKS proxy client supporting SOCKSv4, SOCKSv4a, and SOCKSv5.
 Includes Bind and Associate functionality.")
@@ -2543,7 +2551,7 @@ Includes Bind and Associate functionality.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/TooTallNate/proxy-agents")
     (synopsis "Turn a function into an `http.Agent` instance")
-    (description "Turn a function into an `http.Agent` instance.")
+    (description "Turn a function into an @code{http.Agent} instance.")
     (license license:expat)))
 
 (define node-socks-proxy-agent-10.1.0
@@ -2573,7 +2581,7 @@ Includes Bind and Associate functionality.")
     (home-page "https://github.com/TooTallNate/proxy-agents")
     (synopsis "SOCKS proxy `http.Agent` implementation for HTTP and HTTPS")
     (description
-     "This package provides a SOCKS proxy `http.Agent` implementation for HTTP and
+     "This package provides a SOCKS proxy @code{http.Agent} implementation for HTTP and
 HTTPS.")
     (license license:expat)))
 
@@ -2604,7 +2612,7 @@ HTTPS.")
                   node-lru-cache-11.5.3))
     (home-page "https://github.com/npm/agent")
     (synopsis "the http/https agent used by the npm cli")
-    (description "the http/https agent used by the npm cli.")
+    (description "The http/https agent used by the npm cli.")
     (license license:isc)))
 
 (define node-npmcli-redact-5.0.0
@@ -2659,7 +2667,8 @@ HTTPS.")
     (inputs (list (existing-node 'node-minipass-7.1.3)))
     (home-page "https://github.com/isaacs/minipass-sized")
     (synopsis
-     "Minipass stream that raises an error if you get a different number of bytes than expected")
+     (string-append "Minipass stream that raises an error if you get a different number "
+                    "of bytes than expected"))
     (description
      "This package provides a Minipass stream that raises an error if you get a
 different number of bytes than expected.")
@@ -2721,7 +2730,8 @@ different number of bytes than expected.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/kornelski/http-cache-semantics")
     (synopsis
-     "Parses Cache-Control and other headers. Helps building correct HTTP caches and proxies")
+     (string-append "Parses Cache-Control and other headers. Helps building correct HTTP "
+                    "caches and proxies"))
     (description
      "Parses Cache-Control and other headers.  Helps building correct HTTP caches and
 proxies.")
@@ -2885,7 +2895,7 @@ proxies.")
                   node-semver-7.8.6))
     (home-page "https://github.com/npm/npm-package-arg")
     (synopsis "Parse the things that can be arguments to `npm install`")
-    (description "Parse the things that can be arguments to `npm install`.")
+    (description "Parse the things that can be arguments to @code{npm install}.")
     (license license:isc)))
 
 (define node-npm-install-checks-9.0.0
@@ -2943,7 +2953,8 @@ proxies.")
                   node-semver-7.8.6))
     (home-page "https://github.com/npm/npm-pick-manifest")
     (synopsis
-     "Resolves a matching manifest from a package metadata document according to standard npm semver resolution rules")
+     (string-append "Resolves a matching manifest from a package metadata document "
+                    "according to standard npm semver resolution rules"))
     (description
      "Resolves a matching manifest from a package metadata document according to
 standard npm semver resolution rules.")
@@ -2969,7 +2980,8 @@ standard npm semver resolution rules.")
           (delete 'build))))
     (home-page "https://github.com/wraithgar/node-promise-retry")
     (synopsis
-     "Retries a function that returns a promise, leveraging the power of the retry module")
+     (string-append "Retries a function that returns a promise, leveraging the power of "
+                    "the retry module"))
     (description
      "Retries a function that returns a promise, leveraging the power of the retry
 module.")
@@ -3007,7 +3019,7 @@ module.")
                   node-ini-7.0.0))
     (home-page "https://github.com/npm/git")
     (synopsis "a util for spawning git from npm CLI contexts")
-    (description "a util for spawning git from npm CLI contexts.")
+    (description "A util for spawning git from npm CLI contexts.")
     (license license:isc)))
 
 (define node-spdx-exceptions-2.5.0
@@ -3030,7 +3042,7 @@ module.")
           (delete 'build))))
     (home-page "https://github.com/kemitchell/spdx-exceptions.json")
     (synopsis "list of SPDX standard license exceptions")
-    (description "list of SPDX standard license exceptions.")
+    (description "List of SPDX standard license exceptions.")
     (license license:cc-by3.0)))
 
 (define node-spdx-license-ids-3.0.24
@@ -3081,7 +3093,7 @@ module.")
     (inputs (list node-spdx-license-ids-3.0.24 node-spdx-exceptions-2.5.0))
     (home-page "https://github.com/jslicense/spdx-expression-parse.js")
     (synopsis "parse SPDX license expressions")
-    (description "parse SPDX license expressions.")
+    (description "Parse SPDX license expressions.")
     (license license:expat)))
 
 (define node-npmcli-package-json-8.0.1
@@ -3172,8 +3184,7 @@ module.")
     (synopsis
      "Like which(1) unix command. Find the first instance of an executable in the PATH")
     (description
-     "Like which(1) unix command.  Find the first instance of an executable in the
-PATH.")
+     "Like which(1) unix command.  Find the first instance of an executable in the PATH.")
     (license license:isc)))
 
 (define node-npmcli-promise-spawn-10.0.1
@@ -3201,7 +3212,7 @@ PATH.")
     (inputs (list node-which-7.0.0))
     (home-page "https://github.com/npm/promise-spawn")
     (synopsis "spawn processes the way the npm cli likes to do")
-    (description "spawn processes the way the npm cli likes to do.")
+    (description "Spawn processes the way the npm cli likes to do.")
     (license license:isc)))
 
 (define node-npm-bundled-6.0.0
@@ -3229,9 +3240,10 @@ PATH.")
     (inputs (list node-npm-normalize-package-bin-6.0.0))
     (home-page "https://github.com/npm/npm-bundled")
     (synopsis
-     "list things in node_modules that are bundledDependencies, or transitive dependencies thereof")
+     (string-append "list things in node_modules that are bundledDependencies, or "
+                    "transitive dependencies thereof"))
     (description
-     "list things in node_modules that are @code{bundledDependencies}, or transitive
+     "List things in node_modules that are @code{bundledDependencies}, or transitive
 dependencies thereof.")
     (license license:isc)))
 
@@ -3291,7 +3303,8 @@ dependencies thereof.")
     (inputs (list node-npm-normalize-package-bin-6.0.0 node-npm-bundled-6.0.0))
     (home-page "https://github.com/npm/installed-package-contents")
     (synopsis
-     "Get the list of files installed in a package in node_modules, including bundled dependencies")
+     (string-append "Get the list of files installed in a package in node_modules, "
+                    "including bundled dependencies"))
     (description
      "Get the list of files installed in a package in node_modules, including bundled
 dependencies.")
@@ -3364,12 +3377,11 @@ dependencies.")
             (lambda _
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
-    (home-page
-     "https://www.npmjs.com/package/node-isaacs-nonrecursive-glob-match")
+    (home-page "https://www.npmjs.com/package/node-isaacs-nonrecursive-glob-match")
     (synopsis
      "a single-path-portion glob matcher not subject to recursive backtracking ReDoS")
     (description
-     "a single-path-portion glob matcher not subject to recursive backtracking
+     "A single-path-portion glob matcher not subject to recursive backtracking
 @code{ReDoS}.")
     (license license:blue-oak1.0.0)))
 
@@ -3399,7 +3411,7 @@ dependencies.")
                   node-brace-expansion-5.1.0))
     (home-page "https://github.com/isaacs/minimatch")
     (synopsis "a glob matcher in javascript")
-    (description "a glob matcher in javascript.")
+    (description "A glob matcher in javascript.")
     (license license:blue-oak1.0.0)))
 
 (define node-path-scurry-3.0.0
@@ -3428,7 +3440,7 @@ dependencies.")
                   (existing-node 'node-minipass-7.1.3)))
     (home-page "https://github.com/isaacs/path-scurry")
     (synopsis "walk paths fast and efficiently")
-    (description "walk paths fast and efficiently.")
+    (description "Walk paths fast and efficiently.")
     (license license:blue-oak1.0.0)))
 
 (define node-glob-14.0.6
@@ -3459,7 +3471,7 @@ dependencies.")
     (synopsis
      "the most correct and second fastest glob implementation in JavaScript")
     (description
-     "the most correct and second fastest glob implementation in @code{JavaScript}.")
+     "The most correct and second fastest glob implementation in @code{JavaScript}.")
     (license license:blue-oak1.0.0)))
 
 (define node-ssri-14.0.0
@@ -3487,7 +3499,9 @@ dependencies.")
     (inputs (list (existing-node 'node-minipass-7.1.3)))
     (home-page "https://github.com/npm/ssri")
     (synopsis
-     "Standard Subresource Integrity library -- parses, serializes, generates, and verifies integrity metadata according to the SRI spec")
+     (string-append "Standard Subresource Integrity library -- parses, serializes, "
+                    "generates, and verifies integrity metadata according to the SRI "
+                    "spec"))
     (description
      "Standard Subresource Integrity library -- parses, serializes, generates, and
 verifies integrity metadata according to the SRI spec.")
@@ -3518,7 +3532,7 @@ verifies integrity metadata according to the SRI spec.")
     (inputs (list node-semver-7.8.6))
     (home-page "https://github.com/npm/fs")
     (synopsis "filesystem utilities for the npm cli")
-    (description "filesystem utilities for the npm cli.")
+    (description "Filesystem utilities for the npm cli.")
     (license license:isc)))
 
 (define node-fs-minipass-3.0.3
@@ -3546,7 +3560,7 @@ verifies integrity metadata according to the SRI spec.")
     (inputs (list (existing-node 'node-minipass-7.1.3)))
     (home-page "https://github.com/npm/fs-minipass")
     (synopsis "fs read and write streams based on minipass")
-    (description "fs read and write streams based on minipass.")
+    (description "@code{fs} read and write streams based on minipass.")
     (license license:isc)))
 
 (define node-minipass-flush-1.0.7
@@ -3662,7 +3676,7 @@ chunk.")
     (inputs (list node-yallist-4.0.0))
     (home-page "https://github.com/isaacs/minipass")
     (synopsis "minimal implementation of a PassThrough stream")
-    (description "minimal implementation of a @code{PassThrough} stream.")
+    (description "Minimal implementation of a @code{PassThrough} stream.")
     (license license:isc)))
 
 (define node-minipass-pipeline-1.2.4
@@ -3690,7 +3704,7 @@ chunk.")
     (inputs (list node-minipass-3.3.6))
     (home-page "https://www.npmjs.com/package/node-minipass-pipeline")
     (synopsis "create a pipeline of streams using Minipass")
-    (description "create a pipeline of streams using Minipass.")
+    (description "Create a pipeline of streams using Minipass.")
     (license license:isc)))
 
 (define node-cacache-21.0.2
@@ -3727,7 +3741,8 @@ chunk.")
                   node-glob-14.0.6))
     (home-page "https://github.com/npm/cacache")
     (synopsis
-     "Fast, fault-tolerant, cross-platform, disk-based, data-agnostic, content-addressable cache")
+     (string-append "Fast, fault-tolerant, cross-platform, disk-based, data-agnostic, "
+                    "content-addressable cache"))
     (description
      "Fast, fault-tolerant, cross-platform, disk-based, data-agnostic,
 content-addressable cache.")
@@ -3757,7 +3772,7 @@ content-addressable cache.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/npm/proc-log")
     (synopsis "just emit 'log' events on the process object")
-    (description "just emit log events on the process object.")
+    (description "Just emit log events on the process object.")
     (license license:isc)))
 
 (define node-npmcli-metavuln-calculator-10.0.0
@@ -3817,7 +3832,8 @@ content-addressable cache.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/isaacs/string-locale-compare")
     (synopsis
-     "Compare strings with Intl.Collator if available, falling back to String.localeCompare otherwise")
+     (string-append "Compare strings with Intl.Collator if available, falling back to "
+                    "String.localeCompare otherwise"))
     (description
      "Compare strings with Intl.Collator if available, falling back to
 String.@code{localeCompare} otherwise.")
@@ -3943,7 +3959,7 @@ String.@code{localeCompare} otherwise.")
                   (existing-node 'node-ms-2.1.3)))
     (home-page "https://docs.npmjs.com/")
     (synopsis "a package manager for JavaScript")
-    (description "a package manager for @code{JavaScript}.")
+    (description "A package manager for @code{JavaScript}.")
     (license license:artistic2.0)))
 
 (define node-tar-7.5.22
@@ -3975,7 +3991,7 @@ String.@code{localeCompare} otherwise.")
                   (existing-node 'node-chownr-3.0.0)))
     (home-page "https://github.com/isaacs/node-tar")
     (synopsis "tar for node")
-    (description "tar for node.")
+    (description "Tar for node.")
     (license license:blue-oak1.0.0)))
 
 (define node-diff-9.0.0
@@ -4135,7 +4151,7 @@ String.@code{localeCompare} otherwise.")
     (inputs (list node-parse-ms-4.0.0))
     (home-page "https://github.com/sindresorhus/pretty-ms")
     (synopsis "Format milliseconds as a human-readable duration")
-    (description "Format milliseconds as a human-readable duration")
+    (description "Format milliseconds as a human-readable duration.")
     (license license:expat)))
 
 (define node-sec-ant-readable-stream-0.4.1
@@ -4163,7 +4179,8 @@ String.@code{localeCompare} otherwise.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/Sec-ant/readable-stream")
     (synopsis
-     "tiny, zero-dependency yet spec-compliant asynchronous iterator polyfill/ponyfill for ReadableStreams.")
+     (string-append "tiny, zero-dependency yet spec-compliant asynchronous iterator "
+                    "polyfill/ponyfill for ReadableStreams."))
     (description
      "This package provides a tiny, zero-dependency yet spec-compliant asynchronous
 iterator polyfill/ponyfill for @code{ReadableStreams}.")
@@ -4250,7 +4267,7 @@ iterator polyfill/ponyfill for @code{ReadableStreams}.")
     (home-page "https://github.com/tapjs/signal-exit")
     (synopsis "when you want to fire an event no matter how a process exits")
     (description
-     "when you want to fire an event no matter how a process exits.")
+     "When you want to fire an event no matter how a process exits.")
     (license license:isc)))
 
 (define node-yoctocolors-2.2.0
@@ -4418,7 +4435,8 @@ iterator polyfill/ponyfill for @code{ReadableStreams}.")
     (synopsis
      "Find the absolute path to a command's executable, like the Unix `which` command")
     (description
-     "Find the absolute path to a command's executable, like the Unix `which` command.")
+     "Find the absolute path to a command's executable, like the Unix @code{which}
+command.")
     (license license:expat)))
 
 (define node-strip-final-newline-4.0.0
@@ -4545,8 +4563,8 @@ iterator polyfill/ponyfill for @code{ReadableStreams}.")
     (home-page "https://github.com/Stuk/jszip")
     (synopsis
      "Create, read and edit .zip files with JavaScript http://stuartk.com/jszip")
-    (description "Create, read and edit .zip files with @code{JavaScript}
-http://stuartk.com/jszip.")
+    (description
+     "Create, read and edit .zip files with @code{JavaScript} http://stuartk.com/jszip.")
     (license (list license:expat license:gpl3+))))
 
 (define node-p-map-7.1.1
@@ -4709,7 +4727,8 @@ http://stuartk.com/jszip.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/kaelzhang/node-ignore")
     (synopsis
-     "Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others")
+     (string-append "Ignore is a manager and filter for .gitignore rules, the one used "
+                    "by eslint, gitbook and many others"))
     (description
      "Ignore is a manager and filter for .gitignore rules, the one used by eslint,
 gitbook and many others.")
@@ -5204,7 +5223,7 @@ gitbook and many others.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/Raynos/xtend")
     (synopsis "extend like a boss")
-    (description "extend like a boss.")
+    (description "Extend like a boss.")
     (license license:expat)))
 
 (define node-postgres-interval-1.2.0
@@ -5314,8 +5333,7 @@ gitbook and many others.")
           (delete 'build))))
     (inputs (list node-pg-protocol-1.16.1 node-types-node-26.6.11
                   node-pg-types-2.2.0))
-    (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/pg")
+    (home-page "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/pg")
     (synopsis "TypeScript definitions for pg")
     (description "@code{TypeScript} definitions for pg.")
     (license license:expat)))
@@ -5344,7 +5362,7 @@ gitbook and many others.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/tj/commander.js")
     (synopsis "the complete solution for node.js command-line programs")
-    (description "the complete solution for node.js command-line programs.")
+    (description "The complete solution for node.js command-line programs.")
     (license license:expat)))
 
 (define node-uint8array-extras-1.6.0
@@ -5572,7 +5590,7 @@ gitbook and many others.")
     (inputs (list node-brace-expansion-5.1.0))
     (home-page "https://github.com/isaacs/minimatch")
     (synopsis "a glob matcher in javascript")
-    (description "a glob matcher in javascript.")
+    (description "A glob matcher in javascript.")
     (license license:blue-oak1.0.0)))
 
 (define node-rastermill-0.4.1
@@ -5689,7 +5707,8 @@ gitbook and many others.")
                   node-opentelemetry-resources-2.12.1
                   node-opentelemetry-core-2.12.1 node-opentelemetry-api-1.9.1))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/opentelemetry-sdk-trace-base")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "packages/opentelemetry-sdk-trace-base"))
     (synopsis "OpenTelemetry Tracing")
     (description "@code{OpenTelemetry} Tracing.")
     (license license:asl2.0)))
@@ -5719,7 +5738,8 @@ gitbook and many others.")
                            (delete-dev-dependencies)))))))
     (inputs (list node-opentelemetry-api-1.10.0))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/api-logs")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "experimental/packages/api-logs"))
     (synopsis "Public logs API for OpenTelemetry")
     (description "Public logs API for @code{OpenTelemetry}.")
     (license license:asl2.0)))
@@ -5752,7 +5772,8 @@ gitbook and many others.")
                   node-opentelemetry-api-logs-0.223.2
                   node-opentelemetry-core-2.12.1 node-opentelemetry-api-1.9.1))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/sdk-logs")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "experimental/packages/sdk-logs"))
     (synopsis "OpenTelemetry logs SDK")
     (description "@code{OpenTelemetry} logs SDK.")
     (license license:asl2.0)))
@@ -5784,7 +5805,8 @@ gitbook and many others.")
                   node-opentelemetry-resources-2.12.1
                   node-opentelemetry-core-2.12.1 node-opentelemetry-api-1.9.1))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/sdk-trace")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "packages/sdk-trace"))
     (synopsis "OpenTelemetry Tracing")
     (description "@code{OpenTelemetry} Tracing.")
     (license license:asl2.0)))
@@ -5811,8 +5833,7 @@ gitbook and many others.")
             (lambda _
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
-    (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/api")
+    (home-page "https://github.com/open-telemetry/opentelemetry-js/tree/main/api")
     (synopsis "Public API for OpenTelemetry")
     (description "Public API for @code{OpenTelemetry}.")
     (license license:asl2.0)))
@@ -5842,9 +5863,11 @@ gitbook and many others.")
     (inputs (list node-opentelemetry-semantic-conventions-1.45.0
                   node-opentelemetry-api-1.9.1))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/opentelemetry-core")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "packages/opentelemetry-core"))
     (synopsis
-     "OpenTelemetry Core provides constants and utilities shared by all OpenTelemetry SDK packages")
+     (string-append "OpenTelemetry Core provides constants and utilities shared by all "
+                    "OpenTelemetry SDK packages"))
     (description
      "@code{OpenTelemetry} Core provides constants and utilities shared by all
 @code{OpenTelemetry} SDK packages.")
@@ -5874,7 +5897,8 @@ gitbook and many others.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/semantic-conventions")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "semantic-conventions"))
     (synopsis "OpenTelemetry semantic conventions")
     (description "@code{OpenTelemetry} semantic conventions.")
     (license license:asl2.0)))
@@ -5905,7 +5929,8 @@ gitbook and many others.")
     (inputs (list node-opentelemetry-semantic-conventions-1.45.0
                   node-opentelemetry-core-2.12.1 node-opentelemetry-api-1.9.1))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/opentelemetry-resources")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "packages/opentelemetry-resources"))
     (synopsis "OpenTelemetry SDK resources")
     (description "@code{OpenTelemetry} SDK resources.")
     (license license:asl2.0)))
@@ -5936,7 +5961,8 @@ gitbook and many others.")
     (inputs (list node-opentelemetry-resources-2.12.1
                   node-opentelemetry-core-2.12.1 node-opentelemetry-api-1.9.1))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/sdk-metrics")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "packages/sdk-metrics"))
     (synopsis "OpenTelemetry metrics SDK")
     (description "@code{OpenTelemetry} metrics SDK.")
     (license license:asl2.0)))
@@ -5972,7 +5998,8 @@ gitbook and many others.")
                   node-opentelemetry-core-2.12.1
                   node-opentelemetry-api-1.10.0))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/otlp-transformer")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "experimental/packages/otlp-transformer"))
     (synopsis "Transform OpenTelemetry SDK data into OTLP")
     (description "Transform @code{OpenTelemetry} SDK data into OTLP.")
     (license license:asl2.0)))
@@ -6003,7 +6030,8 @@ gitbook and many others.")
     (inputs (list node-opentelemetry-otlp-transformer-0.223.2
                   node-opentelemetry-core-2.12.1 node-opentelemetry-api-1.10.0))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/otlp-exporter-base")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "experimental/packages/otlp-exporter-base"))
     (synopsis "OpenTelemetry OTLP Exporter base (for internal use only)")
     (description
      "@code{OpenTelemetry} OTLP Exporter base (for internal use only).")
@@ -6037,12 +6065,14 @@ gitbook and many others.")
                   node-opentelemetry-sdk-trace-2.12.1
                   node-opentelemetry-api-1.10.0))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/exporter-trace-otlp-http")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "experimental/packages/exporter-trace-otlp-http"))
     (synopsis
-     "OpenTelemetry Collector Trace Exporter allows user to send collected traces to the OpenTelemetry Collector")
+     (string-append "OpenTelemetry Collector Trace Exporter allows user to send "
+                    "collected traces to the OpenTelemetry Collector"))
     (description
-     "@code{OpenTelemetry} Collector Trace Exporter allows user to send collected
-traces to the @code{OpenTelemetry} Collector.")
+     "@code{OpenTelemetry} Collector Trace Exporter allows user to send collected traces
+to the @code{OpenTelemetry} Collector.")
     (license license:asl2.0)))
 
 (define node-smithy-hash-node-4.5.2
@@ -6069,10 +6099,11 @@ traces to the @code{OpenTelemetry} Collector.")
                            (delete-dev-dependencies)))))))
     (inputs (list node-smithy-core-3.41.1 node-tslib-2.9.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/hash-node")
-    (synopsis "")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/hash-node"))
+    (synopsis "Hash implementation for the Smithy TypeScript runtime")
     (description
-     "This package lacks a description.  Run \"info '(guix) Synopses and Descriptions'\" for more information.")
+     "Hash provider for Node.js in the Smithy TypeScript runtime.")
     (license license:asl2.0)))
 
 (define node-gaxios-8.3.3
@@ -6101,12 +6132,13 @@ traces to the @code{OpenTelemetry} Collector.")
                   (existing-node 'node-node-fetch-3.3.2)
                   (existing-node 'node-extend-3.0.2)))
     (home-page
-     "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/gaxios")
+     (string-append "https://github.com/googleapis/google-cloud-node/tree/main/core/"
+                    "packages/gaxios"))
     (synopsis
      "simple common HTTP client specifically for Google APIs and services.")
     (description
-     "This package provides a simple common HTTP client specifically for Google APIs
-and services.")
+     "This package provides a simple common HTTP client specifically for Google APIs and
+services.")
     (license license:asl2.0)))
 
 (define node-gcp-metadata-9.2.3
@@ -6134,7 +6166,8 @@ and services.")
     (inputs (list node-google-logging-utils-2.2.0
                   (existing-node 'node-json-bigint-1.0.0) node-gaxios-8.3.3))
     (home-page
-     "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/gcp-metadata")
+     (string-append "https://github.com/googleapis/google-cloud-node/tree/main/core/"
+                    "packages/gcp-metadata"))
     (synopsis "Get the metadata from a Google Cloud Platform environment")
     (description "Get the metadata from a Google Cloud Platform environment.")
     (license license:asl2.0)))
@@ -6162,7 +6195,8 @@ and services.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (home-page
-     "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/logging-utils")
+     (string-append "https://github.com/googleapis/google-cloud-node/tree/main/core/"
+                    "packages/logging-utils"))
     (synopsis "debug logger package for other Google libraries")
     (description
      "This package provides a debug logger package for other Google libraries.")
@@ -6197,7 +6231,8 @@ and services.")
                   node-gaxios-8.3.3
                   (existing-node 'node-jws-4.0.1)))
     (home-page
-     "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/google-auth-library-nodejs")
+     (string-append "https://github.com/googleapis/google-cloud-node/tree/main/core/"
+                    "packages/google-auth-library-nodejs"))
     (synopsis "Google APIs Authentication Client Library for Node.js")
     (description "Google APIs Authentication Client Library for Node.js.")
     (license license:asl2.0)))
@@ -6229,12 +6264,12 @@ and services.")
                   node-aws-sdk-core-3.981.2 node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-env")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-env"))
     (synopsis
      "AWS credential provider that sources credentials from known environment variables")
     (description
-     "AWS credential provider that sources credentials from known environment
-variables.")
+     "AWS credential provider that sources credentials from known environment variables.")
     (license license:asl2.0)))
 
 (define node-aws-sdk-credential-provider-login-3.972.94
@@ -6267,7 +6302,8 @@ variables.")
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-login")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-login"))
     (synopsis
      "AWS credential provider that sources credentials from aws login cached tokens")
     (description
@@ -6311,9 +6347,11 @@ variables.")
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-ini")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-ini"))
     (synopsis
-     "AWS credential provider that sources credentials from ~/.aws/credentials and ~/.aws/config")
+     (string-append "AWS credential provider that sources credentials from "
+                    "~/.aws/credentials and ~/.aws/config"))
     (description
      "AWS credential provider that sources credentials from ~/.aws/credentials and
 ~/.aws/config.")
@@ -6348,8 +6386,7 @@ variables.")
                   node-aws-sdk-core-3.981.2
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers")
     (synopsis "collection of token providers")
     (description "This package provides a collection of token providers.")
     (license license:asl2.0)))
@@ -6385,9 +6422,11 @@ variables.")
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-sso")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-sso"))
     (synopsis
-     "AWS credential provider that exchanges a resolved SSO login token file for temporary AWS credentials")
+     (string-append "AWS credential provider that exchanges a resolved SSO login token "
+                    "file for temporary AWS credentials"))
     (description
      "AWS credential provider that exchanges a resolved SSO login token file for
 temporary AWS credentials.")
@@ -6419,9 +6458,11 @@ temporary AWS credentials.")
     (inputs (list node-smithy-types-4.20.0 node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/credential-provider-imds")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/credential-provider-imds"))
     (synopsis
-     "AWS credential provider that sources credentials from the EC2 instance metadata service and ECS container metadata service")
+     (string-append "AWS credential provider that sources credentials from the EC2 "
+                    "instance metadata service and ECS container metadata service"))
     (description
      "AWS credential provider that sources credentials from the EC2 instance metadata
 service and ECS container metadata service.")
@@ -6458,7 +6499,8 @@ service and ECS container metadata service.")
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-http")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-http"))
     (synopsis "AWS credential provider for containers and HTTP sources")
     (description "AWS credential provider for containers and HTTP sources.")
     (license license:asl2.0)))
@@ -6490,9 +6532,11 @@ service and ECS container metadata service.")
                   node-aws-sdk-core-3.981.2 node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-process")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-process"))
     (synopsis
-     "AWS credential provider that sources credential_process from ~/.aws/credentials and ~/.aws/config")
+     (string-append "AWS credential provider that sources credential_process from "
+                    "~/.aws/credentials and ~/.aws/config"))
     (description
      "AWS credential provider that sources credential_process from ~/.aws/credentials
 and ~/.aws/config.")
@@ -6549,7 +6593,8 @@ and ~/.aws/config.")
                            (delete-dev-dependencies)))))))
     (inputs (list node-smithy-types-4.20.0 node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/xml-builder")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/xml-builder"))
     (synopsis "XML utilities for the AWS SDK")
     (description "XML utilities for the AWS SDK.")
     (license license:asl2.0)))
@@ -6614,8 +6659,7 @@ and ~/.aws/config.")
                   node-smithy-core-3.41.1
                   node-bowser-2.15.1
                   node-tslib-2.9.1))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core")
     (synopsis "Core functions & classes shared by multiple AWS SDK clients")
     (description
      "Core functions & classes shared by multiple AWS SDK clients.")
@@ -6647,7 +6691,8 @@ and ~/.aws/config.")
     (inputs (list node-smithy-types-4.20.0 node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/node-http-handler")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/node-http-handler"))
     (synopsis "Provides a way to make requests")
     (description "This package provides a way to make requests.")
     (license license:asl2.0)))
@@ -6678,7 +6723,8 @@ and ~/.aws/config.")
     (inputs (list node-smithy-types-4.20.0 node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/fetch-http-handler")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/fetch-http-handler"))
     (synopsis "Provides a way to make requests")
     (description "This package provides a way to make requests.")
     (license license:asl2.0)))
@@ -6706,8 +6752,7 @@ and ~/.aws/config.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (inputs (list node-smithy-types-4.20.0 node-tslib-2.9.1))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/types")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/types")
     (synopsis "Types for the AWS SDK")
     (description "Types for the AWS SDK.")
     (license license:asl2.0)))
@@ -6735,11 +6780,10 @@ and ~/.aws/config.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (inputs (list node-smithy-types-4.20.0 node-tslib-2.9.1))
-    (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/core")
-    (synopsis "")
+    (home-page "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/core")
+    (synopsis "Core runtime of Smithy TypeScript clients")
     (description
-     "This package lacks a description.  Run \"info '(guix) Synopses and Descriptions'\" for more information.")
+     "Core runtime components shared by Smithy TypeScript generated clients.")
     (license license:asl2.0)))
 
 (define node-smithy-types-4.20.0
@@ -6766,10 +6810,11 @@ and ~/.aws/config.")
                            (delete-dev-dependencies)))))))
     (inputs (list node-tslib-2.9.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/types")
-    (synopsis "")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/types"))
+    (synopsis "Type definitions of the Smithy TypeScript runtime")
     (description
-     "This package lacks a description.  Run \"info '(guix) Synopses and Descriptions'\" for more information.")
+     "Type definitions shared by the Smithy TypeScript runtime packages.")
     (license license:asl2.0)))
 
 (define node-smithy-signature-v4-5.7.5
@@ -6797,12 +6842,13 @@ and ~/.aws/config.")
     (inputs (list node-smithy-types-4.20.0 node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/signature-v4")
+     (string-append "https://github.com/smithy-lang/smithy-typescript/tree/main/"
+                    "packages/signature-v4"))
     (synopsis
      "standalone implementation of the AWS Signature V4 request signing algorithm")
     (description
-     "This package provides a standalone implementation of the AWS Signature V4
-request signing algorithm.")
+     "This package provides a standalone implementation of the AWS Signature V4 request
+signing algorithm.")
     (license license:asl2.0)))
 
 (define node-aws-sdk-signature-v4-multi-region-3.996.52
@@ -6831,14 +6877,12 @@ request signing algorithm.")
     (inputs (list node-smithy-signature-v4-5.7.5 node-aws-sdk-types-3.975.1
                   node-smithy-types-4.20.0 node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/signature-v4-multi-region")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/"
+                    "signature-v4-multi-region"))
     (synopsis
-     "[![NPM version](https://img.shields.io/npm/v/@@aws-sdk/signature-v4-multi-region/latest.svg)](https://www.npmjs.com/package/@@aws-sdk/signature-v4-multi-region) [![NPM downloads](https://img.shields.io/npm/dm/@@aws-sdk/signature-v4-multi-region.svg)](https:/")
+     "Multi-region request signer of the AWS SDK for JavaScript v3")
     (description
-     "[![NPM
-version](https://img.shields.io/npm/v/@@aws-sdk/signature-v4-multi-region/latest.svg)](https://www.npmjs.com/package/@@aws-sdk/signature-v4-multi-region)
-[![NPM
-downloads](https://img.shields.io/npm/dm/@@aws-sdk/signature-v4-multi-region.svg)](https:/.")
+     "Multi-region Signature Version 4 request signer for the AWS SDK for JavaScript v3.")
     (license license:asl2.0)))
 
 (define node-aws-sdk-nested-clients-3.998.5
@@ -6872,8 +6916,7 @@ downloads](https://img.shields.io/npm/dm/@@aws-sdk/signature-v4-multi-region.svg
                   node-aws-sdk-core-3.981.2
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
-    (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients")
+    (home-page "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients")
     (synopsis "Nested clients for AWS SDK packages")
     (description "Nested clients for AWS SDK packages.")
     (license license:asl2.0)))
@@ -6908,7 +6951,8 @@ downloads](https://img.shields.io/npm/dm/@@aws-sdk/signature-v4-multi-region.svg
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-web-identity")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-web-identity"))
     (synopsis
      "AWS credential provider that calls STS assumeRole for temporary AWS credentials")
     (description
@@ -6951,7 +6995,8 @@ credentials.")
                   node-smithy-core-3.41.1
                   node-tslib-2.9.1))
     (home-page
-     "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-node")
+     (string-append "https://github.com/aws/aws-sdk-js-v3/tree/main/"
+                    "packages-internal/credential-provider-node"))
     (synopsis
      "AWS credential provider that sources credentials from a Node.JS environment.")
     (description
@@ -7132,7 +7177,8 @@ credentials.")
           (delete 'build))))
     (inputs (list node-undici-types-8.9.0))
     (home-page
-     "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node")
+     (string-append "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/"
+                    "types/node"))
     (synopsis "TypeScript definitions for node")
     (description "@code{TypeScript} definitions for node.")
     (license license:expat)))
@@ -7230,12 +7276,13 @@ credentials.")
                   (existing-node 'node-node-fetch-3.3.2)
                   (existing-node 'node-extend-3.0.2)))
     (home-page
-     "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/gaxios")
+     (string-append "https://github.com/googleapis/google-cloud-node/tree/main/core/"
+                    "packages/gaxios"))
     (synopsis
      "simple common HTTP client specifically for Google APIs and services.")
     (description
-     "This package provides a simple common HTTP client specifically for Google APIs
-and services.")
+     "This package provides a simple common HTTP client specifically for Google APIs and
+services.")
     (license license:asl2.0)))
 
 (define node-google-auth-library-10.9.1
@@ -7267,7 +7314,8 @@ and services.")
                   node-gaxios-7.3.1
                   (existing-node 'node-jws-4.0.1)))
     (home-page
-     "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/google-auth-library-nodejs")
+     (string-append "https://github.com/googleapis/google-cloud-node/tree/main/core/"
+                    "packages/google-auth-library-nodejs"))
     (synopsis "Google APIs Authentication Client Library for Node.js")
     (description "Google APIs Authentication Client Library for Node.js.")
     (license license:asl2.0)))
@@ -7299,12 +7347,9 @@ and services.")
                   node-modelcontextprotocol-sdk-1.32.2))
     (home-page "https://github.com/googleapis/js-genai")
     (synopsis
-     "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@@google/genai) [![Node Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com/package/@@google/genai)")
+     "Google Gen AI SDK for JavaScript")
     (description
-     "[![NPM
-Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@@google/genai)
-[![Node
-Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com/package/@@google/genai).")
+     "Google Gen AI SDK for JavaScript and TypeScript.")
     (license license:asl2.0)))
 
 (define node-ws-8.23.1
@@ -7331,10 +7376,11 @@ Current](https://img.shields.io/node/v/%40google%2Fgenai)](https://www.npmjs.com
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/websockets/ws")
     (synopsis
-     "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js")
+     (string-append "Simple to use, blazing fast and thoroughly tested websocket client "
+                    "and server for Node.js"))
     (description
-     "Simple to use, blazing fast and thoroughly tested websocket client and server
-for Node.js.")
+     "Simple to use, blazing fast and thoroughly tested websocket client and server for
+Node.js.")
     (license license:expat)))
 
 (define node-yargs-17.7.3
@@ -7368,7 +7414,7 @@ for Node.js.")
                   (existing-node 'node-y18n)))
     (home-page "https://yargs.js.org/")
     (synopsis "yargs the modern, pirate-themed, successor to optimist")
-    (description "yargs the modern, pirate-themed, successor to optimist.")
+    (description "Yargs the modern, pirate-themed, successor to optimist.")
     (license license:expat)))
 
 (define node-node-edge-tts-1.2.12
@@ -7397,9 +7443,10 @@ for Node.js.")
                   node-ws-8.23.1))
     (home-page "https://github.com/SchneeHertz/node-edge-tts")
     (synopsis
-     "node-edge-tts is a module that using Microsoft Edge's online TTS (Text-to-Speech) service on the Node.js")
+     (string-append "node-edge-tts is a module that using Microsoft Edge's online TTS "
+                    "(Text-to-Speech) service on the Node.js"))
     (description
-     "node-edge-tts is a module that using Microsoft Edge's online TTS
+     "@code{node-edge-tts} is a module that using Microsoft Edge's online TTS
 (Text-to-Speech) service on the Node.js.")
     (license license:expat)))
 
@@ -7427,10 +7474,10 @@ for Node.js.")
                            (delete-dev-dependencies)))))))
     (inputs (list (existing-node 'node-fast-wrap-ansi-0.2.2)
                   (existing-node 'node-sisteransi-1.0.5)))
-    (home-page
-     "https://github.com/bombshell-dev/clack/tree/main/packages/core")
+    (home-page "https://github.com/bombshell-dev/clack/tree/main/packages/core")
     (synopsis
-     "Clack contains low-level primitives for implementing your own command-line applications")
+     (string-append "Clack contains low-level primitives for implementing your own "
+                    "command-line applications"))
     (description
      "Clack contains low-level primitives for implementing your own command-line
 applications.")
@@ -7462,10 +7509,9 @@ applications.")
                   (existing-node 'node-fast-wrap-ansi-0.2.2)
                   node-clack-core-1.5.1
                   (existing-node 'node-sisteransi-1.0.5)))
-    (home-page
-     "https://github.com/bombshell-dev/clack/tree/main/packages/prompts")
+    (home-page "https://github.com/bombshell-dev/clack/tree/main/packages/prompts")
     (synopsis "Interactive command-line prompts")
-    (description "Interactive command-line prompts")
+    (description "Interactive command-line prompts.")
     (license license:expat)))
 
 (define node-proxy-from-env-2.1.0
@@ -7492,7 +7538,8 @@ applications.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/Rob--W/proxy-from-env")
     (synopsis
-     "Offers getProxyForUrl to get the proxy URL for a URL, respecting the *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables")
+     (string-append "Offers getProxyForUrl to get the proxy URL for a URL, respecting "
+                    "the *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables"))
     (description
      "Offers @code{getProxyForUrl} to get the proxy URL for a URL, respecting the
 *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables.")
@@ -7522,7 +7569,8 @@ applications.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/sxzz/obug")
     (synopsis
-     "lightweight JavaScript debugging utility, forked from debug, featuring TypeScript and ESM support.")
+     (string-append "lightweight JavaScript debugging utility, forked from debug, "
+                    "featuring TypeScript and ESM support."))
     (description
      "This package provides a lightweight @code{JavaScript} debugging utility, forked
 from debug, featuring @code{TypeScript} and ESM support.")
@@ -7665,8 +7713,8 @@ from debug, featuring @code{TypeScript} and ESM support.")
     (home-page "https://www.npmjs.com/package/node-babel-helper-globals")
     (synopsis "collection of JavaScript globals for Babel internal usage")
     (description
-     "This package provides a collection of @code{JavaScript} globals for Babel
-internal usage.")
+     "This package provides a collection of @code{JavaScript} globals for Babel internal
+usage.")
     (license license:expat)))
 
 (define node-babel-traverse-8.0.10
@@ -7700,10 +7748,11 @@ internal usage.")
                   node-obug-3.0.0))
     (home-page "https://babel.dev/docs/en/next/babel-traverse")
     (synopsis
-     "The Babel Traverse module maintains the overall tree state, and is responsible for replacing, removing, and adding nodes")
+     (string-append "The Babel Traverse module maintains the overall tree state, and is "
+                    "responsible for replacing, removing, and adding nodes"))
     (description
-     "The Babel Traverse module maintains the overall tree state, and is responsible
-for replacing, removing, and adding nodes.")
+     "The Babel Traverse module maintains the overall tree state, and is responsible for
+replacing, removing, and adding nodes.")
     (license license:expat)))
 
 (define node-resvg-resvg-js-2.6.2
@@ -7732,8 +7781,8 @@ for replacing, removing, and adding nodes.")
     (synopsis
      "high-performance SVG renderer and toolkit, powered by Rust based resvg and napi-rs")
     (description
-     "This package provides a high-performance SVG renderer and toolkit, powered by
-Rust based resvg and napi-rs.")
+     "This package provides a high-performance SVG renderer and toolkit, powered by Rust
+based resvg and napi-rs.")
     (license license:mpl2.0)))
 
 (define node-lru-cache-11.5.3
@@ -7789,7 +7838,8 @@ Rust based resvg and napi-rs.")
     (inputs (list node-lru-cache-11.5.3))
     (home-page "https://github.com/npm/hosted-git-info")
     (synopsis
-     "Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab")
+     (string-append "Provides metadata and conversions from repository urls for GitHub, "
+                    "Bitbucket and GitLab"))
     (description
      "This package provides metadata and conversions from repository urls for
 @code{GitHub}, Bitbucket and @code{GitLab}.")
@@ -7870,7 +7920,8 @@ Rust based resvg and napi-rs.")
                            (delete-dev-dependencies)))))))
     (home-page "https://mths.be/jsesc")
     (synopsis
-     "Given some data, jsesc returns the shortest possible stringified & ASCII-safe representation of that data")
+     (string-append "Given some data, jsesc returns the shortest possible stringified & "
+                    "ASCII-safe representation of that data"))
     (description
      "Given some data, jsesc returns the shortest possible stringified & ASCII-safe
 representation of that data.")
@@ -7950,8 +8001,7 @@ representation of that data.")
             (lambda _
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
-    (home-page
-     "https://www.npmjs.com/package/node-babel-helper-validator-identifier")
+    (home-page "https://www.npmjs.com/package/node-babel-helper-validator-identifier")
     (synopsis "Validate identifier/keywords name")
     (description "Validate identifier/keywords name.")
     (license license:expat)))
@@ -8035,8 +8085,7 @@ representation of that data.")
           (delete 'build))))
     (inputs (list node-jridgewell-trace-mapping-0.3.31
                   node-jridgewell-sourcemap-codec-1.6.0))
-    (home-page
-     "https://github.com/jridgewell/sourcemaps/tree/main/packages/gen-mapping")
+    (home-page "https://github.com/jridgewell/sourcemaps/tree/main/packages/gen-mapping")
     (synopsis "Generate source maps")
     (description "Generate source maps.")
     (license license:expat)))
@@ -8089,7 +8138,8 @@ representation of that data.")
       #~(modify-phases %standard-phases
           (delete 'build))))
     (home-page
-     "https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec")
+     (string-append "https://github.com/jridgewell/sourcemaps/tree/main/packages/"
+                    "sourcemap-codec"))
     (synopsis "Encode/decode sourcemap mappings")
     (description "Encode/decode sourcemap mappings.")
     (license license:expat)))
@@ -8116,7 +8166,8 @@ representation of that data.")
     (inputs (list node-jridgewell-sourcemap-codec-1.6.0
                   node-jridgewell-resolve-uri-3.1.3))
     (home-page
-     "https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping")
+     (string-append "https://github.com/jridgewell/sourcemaps/tree/main/packages/"
+                    "trace-mapping"))
     (synopsis "Trace the original position through a source map")
     (description "Trace the original position through a source map.")
     (license license:expat)))
@@ -8204,9 +8255,11 @@ representation of that data.")
                   (existing-node 'node-debug-4.4.3)))
     (home-page "https://github.com/homebridge/ciao")
     (synopsis
-     "ciao is a RFC 6763 compliant dns-sd library, advertising on multicast dns (RFC 6762) implemented in plain Typescript/JavaScript")
+     (string-append "ciao is a RFC 6763 compliant dns-sd library, advertising on "
+                    "multicast dns (RFC 6762) implemented in plain "
+                    "Typescript/JavaScript"))
     (description
-     "ciao is a RFC 6763 compliant dns-sd library, advertising on multicast dns (RFC
+     "Ciao is a RFC 6763 compliant dns-sd library, advertising on multicast dns (RFC
 6762) implemented in plain Typescript/@code{JavaScript}.")
     (license license:expat)))
 
@@ -8257,10 +8310,11 @@ representation of that data.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/dchest/fast-sha256-js")
     (synopsis
-     "SHA-256, HMAC and PBKDF2 implementation with typed arrays for modern browsers and Node.js")
+     (string-append "SHA-256, HMAC and PBKDF2 implementation with typed arrays for "
+                    "modern browsers and Node.js"))
     (description
-     "SHA-256, HMAC and PBKDF2 implementation with typed arrays for modern browsers
-and Node.js.")
+     "SHA-256, HMAC and PBKDF2 implementation with typed arrays for modern browsers and
+Node.js.")
     (license license:unlicense)))
 
 (define node-stablelib-base64-1.0.1
@@ -8285,8 +8339,7 @@ and Node.js.")
             (lambda _
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
-    (home-page
-     "https://github.com/StableLib/stablelib/tree/master/packages/base64")
+    (home-page "https://github.com/StableLib/stablelib/tree/master/packages/base64")
     (synopsis "Base64 encoding and decoding")
     (description "Base64 encoding and decoding.")
     (license license:expat)))
@@ -8315,7 +8368,8 @@ and Node.js.")
                            (delete-dev-dependencies)))))))
     (inputs (list node-stablelib-base64-1.0.1 node-fast-sha256-1.3.0))
     (home-page
-     "https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/javascript")
+     (string-append "https://github.com/standard-webhooks/standard-webhooks/tree/"
+                    "main/libraries/javascript"))
     (synopsis "Standard Webhooks for TypeScript")
     (description "Standard Webhooks for @code{TypeScript}.")
     (license license:expat)))
@@ -8342,8 +8396,7 @@ and Node.js.")
             (lambda _
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
-    (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/api")
+    (home-page "https://github.com/open-telemetry/opentelemetry-js/tree/main/api")
     (synopsis "Public API for OpenTelemetry")
     (description "Public API for @code{OpenTelemetry}.")
     (license license:asl2.0)))
@@ -8403,10 +8456,11 @@ and Node.js.")
                            (delete-dev-dependencies)))))))
     (home-page "https://fs-safe.io")
     (synopsis
-     "Capability-style filesystem roots for Node.js apps that handle untrusted relative paths")
+     (string-append "Capability-style filesystem roots for Node.js apps that handle "
+                    "untrusted relative paths"))
     (description
-     "Capability-style filesystem roots for Node.js apps that handle untrusted
-relative paths.")
+     "Capability-style filesystem roots for Node.js apps that handle untrusted relative
+paths.")
     (license license:expat)))
 
 (define node-ubjs-core-0.31.0-3
@@ -8457,9 +8511,10 @@ relative paths.")
       #~(modify-phases %standard-phases
           (delete 'build))))
     (home-page
-     "https://github.com/jhugman/uniffi-bindgen-react-native/tree/main/runtimes/napi")
+     (string-append "https://github.com/jhugman/uniffi-bindgen-react-native/tree/"
+                    "main/runtimes/napi"))
     (synopsis "N-API runtime for UniFFI JavaScript bindings")
-    (description "N-API runtime for UniFFI JavaScript bindings")
+    (description "N-API runtime for UniFFI JavaScript bindings.")
     (license license:mpl2.0)))
 
 (define node-trycua-cua-driver-0.37.0
@@ -8594,7 +8649,7 @@ relative paths.")
                            (delete-dev-dependencies)))))))
     (home-page "https://toonformat.dev")
     (synopsis "Compact JSON serialization for language-model prompts")
-    (description "Compact JSON serialization for language-model prompts")
+    (description "Compact JSON serialization for language-model prompts.")
     (license license:expat)))
 
 (define node-blackwell-systems-gcf-2.6.1
@@ -8621,10 +8676,12 @@ relative paths.")
                            (delete-dev-dependencies)))))))
     (home-page "https://gcformat.com/")
     (synopsis
-     "The AI-native wire format for structured data. 50-92% fewer tokens than JSON, with multi-turn delta encoding for agent loops. 100% comprehension on every frontier model. Zero dependencies")
+     (string-append "The AI-native wire format for structured data. 50-92% fewer tokens "
+                    "than JSON, with multi-turn delta encoding for agent loops. 100% "
+                    "comprehension on every frontier model. Zero dependencies"))
     (description
-     "The AI-native wire format for structured data.  50-92% fewer tokens than JSON,
-with multi-turn delta encoding for agent loops.  100% comprehension on every
+     "The AI-native wire format for structured data. 50-92% fewer tokens than JSON, with
+multi-turn delta encoding for agent loops. 100% comprehension on every
 frontier model.  Zero dependencies.")
     (license license:expat)))
 
@@ -8680,7 +8737,7 @@ frontier model.  Zero dependencies.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/wooorm/import-meta-resolve")
     (synopsis "Resolve module specifiers like Node.js")
-    (description "Resolve module specifiers like Node.js")
+    (description "Resolve module specifiers like Node.js.")
     (license license:expat)))
 
 (define node-marked-18.0.11
@@ -8734,10 +8791,11 @@ frontier model.  Zero dependencies.")
                            (delete-dev-dependencies)))))))
     (home-page "https://www.npmjs.com/package/node-marked-cjk-friendly")
     (synopsis
-     "Marked.js extension to make Markdown emphasis (`**`) in CommonMark more friendly with Chinese, Japanese, and Korean (CJK)")
+     (string-append "Marked.js extension to make Markdown emphasis (`**`) in CommonMark "
+                    "more friendly with Chinese, Japanese, and Korean (CJK)"))
     (description
-     "Marked.js extension to make Markdown emphasis (`**`) in @code{CommonMark} more
-friendly with Chinese, Japanese, and Korean (CJK).")
+     "Marked.js extension to make Markdown emphasis (@code{**}) in @code{CommonMark}
+more friendly with Chinese, Japanese, and Korean (CJK).")
     (license license:expat)
     (inputs (list node-marked-18.0.11))))
 
@@ -8767,7 +8825,8 @@ friendly with Chinese, Japanese, and Korean (CJK).")
                   node-marked-cjk-friendly-0.1.2 node-marked-18.0.11))
     (home-page "https://github.com/earendil-works/pi")
     (synopsis
-     "Terminal User Interface library with differential rendering for efficient text-based applications")
+     (string-append "Terminal User Interface library with differential rendering for "
+                    "efficient text-based applications"))
     (description
      "Terminal User Interface library with differential rendering for efficient
 text-based applications.")
@@ -8798,7 +8857,10 @@ text-based applications.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/agentclientprotocol/typescript-sdk")
     (synopsis
-     "The Agent Client Protocol (ACP) is a protocol that standardizes communication between *code editors* (interactive programs for viewing and editing source code) and *coding agents* (programs that use generative AI to autonomously modify code)")
+     (string-append "The Agent Client Protocol (ACP) is a protocol that standardizes "
+                    "communication between *code editors* (interactive programs for "
+                    "viewing and editing source code) and *coding agents* (programs "
+                    "that use generative AI to autonomously modify code)"))
     (description
      "The Agent Client Protocol (ACP) is a protocol that standardizes communication
 between *code editors* (interactive programs for viewing and editing source
@@ -8830,12 +8892,14 @@ modify code).")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (home-page
-     "https://github.com/cfworker/cfworker/tree/master/packages/json-schema/README.md")
+     (string-append "https://github.com/cfworker/cfworker/tree/master/packages/"
+                    "json-schema/README.md"))
     (synopsis
-     "JSON schema validator that will run on Cloudflare workers. Supports drafts 4, 7, 2019-09, and 2020-12.")
+     (string-append "JSON schema validator that will run on Cloudflare workers. Supports "
+                    "drafts 4, 7, 2019-09, and 2020-12."))
     (description
-     "This package provides a JSON schema validator that will run on Cloudflare
-workers.  Supports drafts 4, 7, 2019-09, and 2020-12.")
+     "This package provides a JSON schema validator that will run on Cloudflare workers.
+Supports drafts 4, 7, 2019-09, and 2020-12.")
     (license license:expat)))
 
 (define node-path-to-regexp-8.4.2
@@ -9009,7 +9073,7 @@ workers.  Supports drafts 4, 7, 2019-09, and 2020-12.")
                            (delete-dev-dependencies)))))))
     (home-page "https://github.com/inspect-js/object-inspect")
     (synopsis "string representations of objects in node and the browser")
-    (description "string representations of objects in node and the browser.")
+    (description "String representations of objects in node and the browser.")
     (license license:expat)))
 
 (define node-side-channel-1.1.1
@@ -9074,8 +9138,8 @@ available.")
     (synopsis
      "querystring parser that supports nesting and arrays, with a depth limit")
     (description
-     "This package provides a querystring parser that supports nesting and arrays,
-with a depth limit.")
+     "This package provides a querystring parser that supports nesting and arrays, with
+a depth limit.")
     (license license:bsd-3)))
 
 (define node-body-parser-2.4.0
@@ -9334,8 +9398,8 @@ with a depth limit.")
     (synopsis
      "library for parsing IPv4 and IPv6 IP addresses in node and the browser.")
     (description
-     "This package provides a library for parsing IPv4 and IPv6 IP addresses in node
-and the browser.")
+     "This package provides a library for parsing IPv4 and IPv6 IP addresses in node and
+the browser.")
     (license license:expat)))
 
 (define node-express-rate-limit-8.7.5
@@ -9364,10 +9428,12 @@ and the browser.")
                   (existing-node 'node-debug-4.4.3) node-express-5.3.0))
     (home-page "https://github.com/express-rate-limit/express-rate-limit")
     (synopsis
-     "Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints such as password reset")
+     (string-append "Basic IP rate-limiting middleware for Express. Use to limit "
+                    "repeated requests to public APIs and/or endpoints such as password "
+                    "reset"))
     (description
-     "Basic IP rate-limiting middleware for Express.  Use to limit repeated requests
-to public APIs and/or endpoints such as password reset.")
+     "Basic IP rate-limiting middleware for Express.  Use to limit repeated requests to
+public APIs and/or endpoints such as password reset.")
     (license license:expat)))
 
 (define node-modelcontextprotocol-sdk-1.32.2
@@ -9502,8 +9568,7 @@ to public APIs and/or endpoints such as password reset.")
     (synopsis
      "Model Context Protocol implementation for TypeScript - Node.js middleware")
     (description
-     "Model Context Protocol implementation for @code{TypeScript} - Node.js
-middleware.")
+     "Model Context Protocol implementation for @code{TypeScript} - Node.js middleware.")
     (license license:asl2.0)))
 
 (define node-jose-6.2.18
@@ -9526,10 +9591,11 @@ middleware.")
           (delete 'build))))
     (home-page "https://github.com/panva/jose")
     (synopsis
-     "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes")
+     (string-append "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare "
+                    "Workers, Deno, Bun, and other Web-interoperable runtimes"))
     (description
-     "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno,
-Bun, and other Web-interoperable runtimes.")
+     "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun,
+and other Web-interoperable runtimes.")
     (license license:expat)))
 
 (define node-pkce-challenge-5.0.2
@@ -9647,10 +9713,11 @@ Bun, and other Web-interoperable runtimes.")
           (delete 'build))))
     (home-page "https://zod.dev")
     (synopsis
-     "TypeScript-first schema declaration and validation library with static type inference")
+     (string-append "TypeScript-first schema declaration and validation library with "
+                    "static type inference"))
     (description
-     "@code{TypeScript-first} schema declaration and validation library with static
-type inference.")
+     "@code{TypeScript-first} schema declaration and validation library with static type
+inference.")
     (license license:expat)))
 
 (define node-modelcontextprotocol-core-2.4.0
@@ -9679,7 +9746,7 @@ type inference.")
     (inputs (list node-zod-4.6.7))
     (home-page "https://modelcontextprotocol.io")
     (synopsis "Core Model Context Protocol schemas and utilities")
-    (description "Core Model Context Protocol schemas and utilities")
+    (description "Core Model Context Protocol schemas and utilities.")
     (license license:asl2.0)))
 
 (define node-modelcontextprotocol-server-2.4.0
@@ -9765,7 +9832,8 @@ type inference.")
               (modify-json "package.json"
                            (delete-dev-dependencies)))))))
     (home-page
-     "https://github.com/open-telemetry/opentelemetry-js/tree/main/semantic-conventions")
+     (string-append "https://github.com/open-telemetry/opentelemetry-js/tree/main/"
+                    "semantic-conventions"))
     (synopsis "OpenTelemetry semantic conventions")
     (description "@code{OpenTelemetry} semantic conventions.")
     (license license:asl2.0)))
@@ -9811,7 +9879,12 @@ type inference.")
                                           (assoc-ref inputs "glibc") "/lib:"
                                           (assoc-ref inputs "gcc") "/lib"
                                           #$@(map (lambda (library)
-                                                    #~(string-append ":" (assoc-ref inputs #$(package-name library)) "/lib"))
+                                                    #~(string-append
+                                                       ":"
+                                                       (assoc-ref
+                                                        inputs
+                                                        #$(package-name library))
+                                                       "/lib"))
                                                   extra-libraries))
                            file))
                  (find-files (assoc-ref outputs "out") "\\.(node|so)$"))))))))
@@ -9916,7 +9989,12 @@ type inference.")
                 (uri "https://registry.npmjs.org/sqlite-vec/-/sqlite-vec-0.1.9.tgz")
                 (sha256 (base32 "0yrhcy5my1gq0pcmb5rgmxq86ir1xzc0fyvb32h2abdab4hqpblr"))))
       (build-system node-build-system)
-      (arguments (list #:tests? #f #:phases #~(modify-phases %standard-phases (delete 'build))))
+      (arguments
+       (list
+        #:tests? #f
+        #:phases
+        #~(modify-phases %standard-phases
+            (delete 'build))))
       (home-page "https://github.com/asg017/sqlite-vec")
       (synopsis "Vector search extension for SQLite")
       (description "SQLite vector search extension and its Node.js loader.")
