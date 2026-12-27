@@ -1495,6 +1495,29 @@ documented in the respective processor revision guides.")
                        "https://git.kernel.org/pub/scm/linux/kernel/git/"
                        "firmware/linux-firmware.git/plain/LICENSE.amd-ucode")))))
 
+(define-public installer-firmware
+  (package
+    (inherit linux-firmware)
+    (name "installer-firmware")
+    (arguments
+     (cons* #:license-file-regexp "^LICEN[CS]E"
+            (substitute-keyword-arguments (package-arguments linux-firmware)
+              ((#:phases phases
+                #~%standard-phases)
+               #~(modify-phases #$phases
+                   (add-after 'unpack 'select-firmware
+                     #$(select-firmware
+                        (string-append "^(intel/iwlwifi|i915|xe|amdgpu|mediatek"
+                                       "|ath9k_htc|ath1[012]k|rtl_nic|rtl_bt"
+                                       "|rtlwifi|rtw8[89]|brcm)/"))))))))
+    (synopsis "Nonfree firmware for installation images")
+    (description
+     "This package provides the nonfree firmware that installation images
+need for the graphics and network chips of most x86 laptops and desktops:
+Intel and AMD graphics, and Intel, MediaTek, Qualcomm Atheros, Realtek and
+Broadcom network chips.  It is a subset of @code{linux-firmware}, a fraction
+of its size.")))
+
 (define-public sof-firmware
   (package
     (name "sof-firmware")
