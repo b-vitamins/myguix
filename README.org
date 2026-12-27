@@ -274,6 +274,35 @@ For Guix Home, =home-sops-secrets-service-type= from =(myguix home services
 secrets)= takes the same =sops-secret= records, decrypts them with your own
 key into =$XDG_RUNTIME_DIR/secrets=, and ignores owners.
 
+* Containers
+
+=(myguix services oci-containers)= runs GROBID, Meilisearch, MinIO, Neo4j and
+Qdrant in OCI containers on top of =oci-service-type=; the system also needs
+Docker, for instance through =docker-service-type=.  Each service creates its
+data directory under =/var/lib=.  Services that require authentication take
+their credentials as an environment file outside the store, usually a
+=sops-secret=, which they add to the secrets service and wait for:
+
+#+BEGIN_SRC scheme
+(use-modules (myguix services oci-containers)
+             (myguix services secrets))
+
+;; /etc/sops/secrets/minio.env defines MINIO_ROOT_USER and
+;; MINIO_ROOT_PASSWORD.
+(service oci-minio-service-type
+         (oci-minio-configuration
+          (credentials
+           (sops-secret
+            (name "minio")
+            (file "/etc/sops/secrets/minio.env")))))
+
+(service oci-grobid-service-type)
+#+END_SRC
+
+Containers share the host network.  MinIO, Meilisearch, Neo4j and Qdrant
+listen on the loopback interface unless you set =address=, for example to
+="0.0.0.0"=.
+
 * Free as in speech
 
 The four essential freedoms that define [[https://www.gnu.org/philosophy/free-sw.html][Free Software]] are foundational principles, not just abstract ideals. These freedoms—freedom to run, study, distribute, and modify software—ensure that users retain control over the software they use, rather than ceding power to developers or corporations. When you opt for nonfree software, you compromise these freedoms, trading them for convenience or compatibility, and in doing so, you reinforce a system that perpetuates user dependency and centralized control.

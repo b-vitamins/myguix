@@ -1,0 +1,210 @@
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; Run with: guix repl -L . tests/oci-containers
+
+(use-modules (gnu services)
+             (gnu services containers)
+             (gnu services dbus)
+             (gnu services desktop)
+             (gnu services docker)
+             (gnu services networking)
+             (gnu services shepherd)
+             (gnu system)
+             (gnu tests)
+             (guix diagnostics)
+             (guix gexp)
+             (guix monads)
+             (guix store)
+             (guix derivations)
+             (myguix services oci-containers)
+             (myguix services secrets)
+             (srfi srfi-1)
+             (srfi srfi-34)
+             (srfi srfi-64))
+
+(define runner (test-runner-simple))
+(test-runner-current runner)
+
+(define (credentials name)
+  (sops-secret
+   (name name)
+   (file "/etc/secrets/containers.env")))
+
+(define %meilisearch-key (credentials "meilisearch"))
+(define %minio-credentials (credentials "minio"))
+(define %neo4j-credentials (credentials "neo4j"))
+(define %qdrant-key (credentials "qdrant"))
+
+(define (env-file container)
+  "Return the file name following --env-file in CONTAINER's arguments."
+  (let ((arguments (oci-container-configuration-extra-arguments container)))
+    (and=> (member "--env-file" arguments) cadr)))
+
+(define %store (open-connection))
+
+(define (entry->string entry)
+  ;; 'oci-container-configuration' turns environment pairs into gexps that
+  ;; build "NAME=VALUE" strings.
+  (if (string? entry)
+      entry
+      (eval (lowered-gexp-sexp (run-with-store %store (lower-gexp entry)))
+            (resolve-module '(guile)))))
+
+(define (variable container name)
+  (let ((prefix (string-append name "=")))
+    (any (lambda (entry)
+           (let ((string (entry->string entry)))
+             (and (string-prefix? prefix string)
+                  (string-drop string (string-length prefix)))))
+         (oci-container-configuration-environment container))))
+
+(define (rejects? thunk)
+  (guard (c ((formatted-message? c) #t)
+            ((error? c) #t))
+    (thunk)
+    #f))
+
+(define os
+  (simple-operating-system
+   (service dbus-root-service-type)
+   (service elogind-service-type)
+   (service dhcpcd-service-type)
+   (service containerd-service-type)
+   (service docker-service-type)
+   (service oci-grobid-service-type)
+   (service oci-meilisearch-service-type
+            (oci-meilisearch-configuration (credentials %meilisearch-key)))
+   (service oci-minio-service-type
+            (oci-minio-configuration (credentials %minio-credentials)))
+   (service oci-neo4j-service-type
+            (oci-neo4j-configuration
+             (credentials %neo4j-credentials)
+             (plugins '("apoc" "graph-data-science"))))
+   (service oci-qdrant-service-type
+            (oci-qdrant-configuration (credentials %qdrant-key)))))
+
+(define (folded type)
+  (service-value
+   (fold-services (operating-system-services os) #:target-type type)))
+
+(test-begin "oci-containers")
+
+;; Credentials are required, and must live outside the store.
+(test-assert "Meilisearch requires credentials"
+  (rejects? (lambda () (oci-meilisearch-configuration))))
+(test-assert "MinIO requires credentials"
+  (rejects? (lambda () (oci-minio-configuration))))
+(test-assert "Neo4j requires credentials"
+  (rejects? (lambda () (oci-neo4j-configuration))))
+(test-assert "Qdrant requires credentials"
+  (rejects? (lambda () (oci-qdrant-configuration))))
+(test-assert "relative credentials file is rejected"
+  (rejects? (lambda ()
+              (oci-minio-configuration (credentials "minio.env")))))
+
+;; Each container reads its credentials at run time and waits for them.
+(for-each
+ (lambda (name container secret)
+   (test-equal (string-append name ": credentials file")
+     (sops-secret-target secret)
+     (env-file container))
+   (test-assert (string-append name ": waits for its secret")
+     (memq (sops-secret-shepherd-name secret)
+           (oci-container-configuration-requirement container))))
+ '("Meilisearch" "MinIO" "Neo4j" "Qdrant")
+ (list (oci-meilisearch-configuration->oci-container-configuration
+        (oci-meilisearch-configuration (credentials %meilisearch-key)))
+       (oci-minio-configuration->oci-container-configuration
+        (oci-minio-configuration (credentials %minio-credentials)))
+       (oci-neo4j-configuration->oci-container-configuration
+        (oci-neo4j-configuration (credentials %neo4j-credentials)))
+       (oci-qdrant-configuration->oci-container-configuration
+        (oci-qdrant-configuration (credentials %qdrant-key))))
+ (list %meilisearch-key %minio-credentials %neo4j-credentials %qdrant-key))
+
+(test-equal "credentials given as a file name"
+  '("/etc/minio.env" ())
+  (let ((container (oci-minio-configuration->oci-container-configuration
+                    (oci-minio-configuration
+                     (credentials "/etc/minio.env")))))
+    (list (env-file container)
+          (oci-container-configuration-requirement container))))
+
+;; Containers listen on the loopback interface unless told otherwise.
+(test-equal "Meilisearch listens on loopback"
+  "127.0.0.1:7700"
+  (variable (oci-meilisearch-configuration->oci-container-configuration
+             (oci-meilisearch-configuration (credentials %meilisearch-key)))
+            "MEILI_HTTP_ADDR"))
+(test-equal "MinIO listens on loopback"
+  '("server" "/data" "--address" "127.0.0.1:9000"
+    "--console-address" "127.0.0.1:9001")
+  (oci-container-configuration-command
+   (oci-minio-configuration->oci-container-configuration
+    (oci-minio-configuration (credentials %minio-credentials)))))
+(test-equal "Neo4j listens on loopback"
+  "127.0.0.1"
+  (variable (oci-neo4j-configuration->oci-container-configuration
+             (oci-neo4j-configuration (credentials %neo4j-credentials)))
+            "NEO4J_server_default__listen__address"))
+(test-equal "Qdrant listens where told"
+  "0.0.0.0"
+  (variable (oci-qdrant-configuration->oci-container-configuration
+             (oci-qdrant-configuration (credentials %qdrant-key)
+                                       (address "0.0.0.0")))
+            "QDRANT__SERVICE__HOST"))
+
+(test-equal "Neo4j plugins"
+  "[\"apoc\",\"graph-data-science\"]"
+  (variable (oci-neo4j-configuration->oci-container-configuration
+             (oci-neo4j-configuration (credentials %neo4j-credentials)
+                                      (plugins '("apoc"
+                                                 "graph-data-science"))))
+            "NEO4J_PLUGINS"))
+
+;; In a whole system, the secrets reach the secrets service by themselves.
+(test-equal "secrets are added to the secrets service"
+  '("meilisearch" "minio" "neo4j" "qdrant")
+  (sort (map sops-secret-name
+             (sops-secrets-configuration-secrets
+              (folded sops-secrets-service-type)))
+        string<?))
+
+(test-assert "Shepherd services for containers and secrets"
+  (let ((names (append-map shepherd-service-provision
+                           (shepherd-configuration-services
+                            (folded shepherd-root-service-type)))))
+    (every (lambda (name) (memq name names))
+           '(oci-grobid oci-meilisearch oci-minio oci-neo4j oci-qdrant
+             sops-secret-meilisearch sops-secret-minio sops-secret-neo4j
+             sops-secret-qdrant))))
+
+(test-assert "container stop and actions never exec in Shepherd"
+  ;; 'exec-command' would replace PID 1; Guix uses 'spawn-command' since
+  ;; commit df03c2c050f.
+  (let ((sexp (lambda (gexp)
+                (lowered-gexp-sexp (run-with-store %store (lower-gexp gexp)))))
+        (actions (@@ (gnu services shepherd) shepherd-service-actions)))
+    (define (mentions-exec? tree)
+      (cond ((eq? tree 'exec-command) #t)
+            ((pair? tree) (or (mentions-exec? (car tree))
+                              (mentions-exec? (cdr tree))))
+            (else #f)))
+    (every (lambda (service)
+             (not (or (mentions-exec? (sexp (shepherd-service-stop service)))
+                      (any (lambda (action)
+                             (mentions-exec?
+                              (sexp (shepherd-action-procedure action))))
+                           (actions service)))))
+           (filter (lambda (service)
+                     (any (lambda (name)
+                            (string-prefix? "oci-" (symbol->string name)))
+                          (shepherd-service-provision service)))
+                   (shepherd-configuration-services
+                    (folded shepherd-root-service-type))))))
+
+(test-assert "the system evaluates, with a valid service graph"
+  (derivation? (run-with-store %store (operating-system-derivation os))))
+
+(let ((failures (test-runner-fail-count runner)))
+  (test-end "oci-containers")
+  (exit (zero? failures)))

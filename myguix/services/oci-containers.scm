@@ -1,284 +1,473 @@
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; Copyright © 2024-2026 Ayan Das <bvits@riseup.net>
+
 (define-module (myguix services oci-containers)
-  #:use-module (gnu)
+  #:use-module (gnu services)
+  #:use-module (gnu services configuration)
   #:use-module (gnu services containers)
-  #:use-module (ice-9 rdelim)
-  #:use-module (rnrs files)
-  #:use-module (rnrs io simple)
-  #:use-module (srfi srfi-13)
+  #:use-module (guix diagnostics)
+  #:use-module (guix gexp)
+  #:use-module (guix i18n)
+  #:use-module (myguix services secrets)
+  #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-34)
   #:re-export (oci-service-type)
-  #:export (read-secret oci-cassandra-container
-                        oci-clickhouse-container
-                        oci-embeddings-container
-                        oci-grafana-container
-                        oci-grobid-container
-                        oci-janusgraph-container
-                        oci-meilisearch-container
-                        oci-minio-container
-                        oci-neo4j-container
-                        oci-ollama-container
-                        oci-prometheus-container
-                        oci-qdrant-container
-                        oci-solr-container
-                        oci-weaviate-container))
+  #:export (oci-grobid-configuration
+            oci-grobid-configuration?
+            oci-grobid-configuration-fields
+            oci-grobid-configuration->oci-container-configuration
+            oci-grobid-service-type
 
-;; Common function to read secrets from files
-(define (read-secret path)
-  (if (file-exists? path)
-      (call-with-input-file path
-        (lambda (p)
-          (string-trim-both (read-line p)))) ""))
+            oci-meilisearch-configuration
+            oci-meilisearch-configuration?
+            oci-meilisearch-configuration-fields
+            oci-meilisearch-configuration->oci-container-configuration
+            oci-meilisearch-service-type
 
-;; Define all credentials in one place
-(define grafana-admin-password
-  (read-secret "/root/grafana-admin.credentials"))
-(define meili-master-key
-  (read-secret "/root/meili.credentials"))
-(define minio-secret
-  (read-secret "/root/minio.credentials"))
-(define neo4j-password
-  (read-secret "/root/neo4j.credentials"))
-(define qdrant-api-key
-  (read-secret "/root/qdrant.credentials"))
+            oci-minio-configuration
+            oci-minio-configuration?
+            oci-minio-configuration-fields
+            oci-minio-configuration->oci-container-configuration
+            oci-minio-service-type
 
-;; Define common environment configurations
-(define cassandra-env
-  (list '("CASSANDRA_CLUSTER_NAME" . "NeurIPSCluster")
-        '("CASSANDRA_SEEDS" . "127.0.0.1")
-        '("CASSANDRA_START_RPC" . "true")
-        '("CASSANDRA_RPC_ADDRESS" . "0.0.0.0")
-        '("CASSANDRA_BROADCAST_RPC_ADDRESS" . "127.0.0.1")
-        '("MAX_HEAP_SIZE" . "1G")
-        '("HEAP_NEWSIZE" . "256M")))
+            oci-neo4j-configuration
+            oci-neo4j-configuration?
+            oci-neo4j-configuration-fields
+            oci-neo4j-configuration->oci-container-configuration
+            oci-neo4j-service-type
 
-(define janusgraph-env
-  (list '("JAVA_OPTIONS" . "-Xms8g -Xmx8g -XX:+UseG1GC -XX:MaxGCPauseMillis=200")
-        '("STORAGE_BACKEND" . "cql")
-        '("STORAGE_HOSTNAME" . "localhost:9042")
-        '("STORAGE_CASSANDRA_KEYSPACE" . "janusgraph")
-        '("INDEX_BACKEND" . "solr")
-        '("INDEX_HOSTNAME" . "localhost:8983")))
+            oci-qdrant-configuration
+            oci-qdrant-configuration?
+            oci-qdrant-configuration-fields
+            oci-qdrant-configuration->oci-container-configuration
+            oci-qdrant-service-type))
 
-(define weaviate-modules
-  (string-append "text2vec-cohere,"
-                 "text2vec-huggingface,"
-                 "text2vec-palm,"
-                 "text2vec-openai,"
-                 "generative-openai,"
-                 "generative-cohere,"
-                 "generative-palm,"
-                 "ref2vec-centroid,"
-                 "reranker-cohere,"
-                 "qna-openai"))
+;;; Commentary:
+;;;
+;;; Services running applications in OCI containers, on top of
+;;; 'oci-service-type'.  Each one has a configuration record and creates the
+;;; directories its container keeps data in.
+;;;
+;;; Applications that require authentication take their credentials as an
+;;; environment file outside the store: a 'sops-secret', which the service
+;;; adds to 'sops-secrets-service-type' and waits for, or the absolute name of
+;;; a file provisioned some other way.  Docker or Podman read it when the
+;;; container starts, so credentials never enter the store.  Containers share
+;;; the host network and, by default, listen on the loopback interface only.
+;;;
+;;; Code:
 
-(define weaviate-env
-  (list '("QUERY_DEFAULTS_LIMIT" . "25")
-        '("AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED" . "true")
-        '("PERSISTENCE_DATA_PATH" . "/var/lib/weaviate")
-        '("DEFAULT_VECTORIZER_MODULE" . "none")
-        `("ENABLE_MODULES" unquote weaviate-modules)))
 
-;; Apache Cassandra - NoSQL distributed database
-(define oci-cassandra-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-cassandra")
-                               (image "cassandra:latest")
-                               (network "host")
-                               (ports '(("7000" . "7000") ("7001" . "7001")
-                                        ("7199" . "7199")
-                                        ("9042" . "9042")
-                                        ("9160" . "9160")))
-                               (volumes (list '("/var/lib/cassandra/data" . "/var/lib/cassandra/data")))
-                               (environment cassandra-env)))
+;;;
+;;; Shared definitions.
+;;;
 
-;; ClickHouse - column-oriented SQL database for OLAP
-(define oci-clickhouse-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-clickhouse")
-                               (image "clickhouse:latest")
-                               (network "host")
-                               (ports '(("8123" . "8123") ("9000" . "9000")))
-                               (extra-arguments (list "--ulimit"
-                                                      "nofile=262144:262144"))
-                               (volumes (list '("/var/lib/clickhouse/data" . "/var/lib/clickhouse")
-                                              '("/var/log/clickhouse-server" . "/var/log/clickhouse-server")))))
+(define (credentials? value)
+  (or (sops-secret? value)
+      (string? value)))
 
-;; Embeddings + BM25 sparse inference
-(define oci-embeddings-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-embeddings")
-                               (image
-                                "ghcr.io/huggingface/text-embeddings-inference:cpu-0.7.2")
-                               (network "host")
-                               (ports '(("8081" . "8080"))) ;host 8081 → container 8080
-                               (environment (list '("MODEL_ID" . "allenai/scibert_scivocab_uncased")
-                                                  '("NUM_THREADS" . "8")
-                                                  '("DEVICE" . "cpu")))
-                               (extra-arguments '("--memory=6g"))))
+(define (sanitize-credentials value)
+  (cond ((sops-secret? value) value)
+        ((and (string? value) (absolute-file-name? value)) value)
+        (else
+         (raise (formatted-message
+                 (G_ "container credentials must be a 'sops-secret' or the \
+absolute name of an environment file, but ~s was given")
+                 value)))))
 
-;; Grafana - analytics and monitoring
-(define oci-grafana-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-grafana")
-                               (image "grafana/grafana-oss:11.0.0")
-                               (network "host")
-                               (ports '(("3000" . "3000")))
-                               (volumes (list '("/var/lib/grafana" . "/var/lib/grafana")))
-                               (environment (list (cons
-                                                   "GF_SECURITY_ADMIN_PASSWORD"
-                                                   grafana-admin-password)))))
+(define (credentials-file credentials)
+  "Return the name of the environment file holding CREDENTIALS."
+  (if (sops-secret? credentials)
+      (sops-secret-target credentials)
+      credentials))
 
-;; GROBID - machine learning for scholarly document extraction
-(define oci-grobid-container
-  (oci-container-configuration (provision "oci-grobid")
-                               (image "grobid/grobid:0.9.0-full")
-                               (network "host")
-                               (ports '(("8070" . "8070")))))
+(define (credentials-requirement credentials)
+  "Return the Shepherd services providing CREDENTIALS."
+  (if (sops-secret? credentials)
+      (list (sops-secret-shepherd-name credentials))
+      '()))
 
-;; JanusGraph - scalable graph database
-(define oci-janusgraph-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-janusgraph")
-                               (image "janusgraph/janusgraph:latest")
-                               (network "host")
-                               (ports '(("8182" . "8182") ("8183" . "8183")))
-                               (volumes (list '("/var/lib/janusgraph/data" . "/janusgraph/data")))
-                               (environment janusgraph-env)))
+(define (credentials-secrets credentials)
+  "Return the secrets to add to 'sops-secrets-service-type' for CREDENTIALS."
+  (if (sops-secret? credentials)
+      (list credentials)
+      '()))
 
-;; Meilisearch - open-source search engine
-(define oci-meilisearch-container
-  (oci-container-configuration (provision "oci-meilisearch")
-                               (image "getmeili/meilisearch:v1.37.0")
-                               (network "host")
-                               (ports '(("7700" . "7700")))
-                               (environment `(("MEILI_NO_ANALYTICS" . "true") ("MEILI_MASTER_KEY"
-                                                                               unquote
-                                                                               meili-master-key)))
-                               (volumes (list '("/var/lib/meilisearch/meili_data" . "/meili_data")))))
+(define (environment-variables? value)
+  (and (list? value)
+       (every (lambda (variable)
+                (and (pair? variable)
+                     (string? (car variable))
+                     (string? (cdr variable))))
+              value)))
 
-;; MinIO - object storage
-(define oci-minio-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-minio")
-                               (image
-                                "minio/minio:RELEASE.2025-09-07T16-13-09Z")
-                               (network "host")
-                               (ports '(("9000" . "9000") ("9001" . "9001"))) ;S3 + console
-                               (volumes (list '("/var/lib/minio/data" . "/data")))
-                               (environment `(("MINIO_ROOT_USER" . "root") ("MINIO_ROOT_PASSWORD"
-                                                                            unquote
-                                                                            minio-secret)
-                                              ("MINIO_BROWSER" . "on")))
-                               (command '("server" "/data" "--console-address"
-                                          ":9001"))))
+(define (data-directories-activation directories)
+  "Return an activation gexp creating DIRECTORIES."
+  (with-imported-modules '((guix build utils))
+    #~(begin
+        (use-modules (guix build utils))
+        (for-each mkdir-p '#$directories))))
 
-;; Neo4j - graph database management system
-(define oci-neo4j-container
-  (oci-container-configuration (provision "oci-neo4j")
-                               (image
-                                "docker.io/library/neo4j:5.26.21-community")
-                               (network "host")
-                               (ports '(("7474" . "7474") ;HTTP
-                                        ("7687" . "7687") ;Bolt
-                                        ("7688" . "7688"))) ;Flight
-                               (volumes (list '("/var/lib/neo4j/data" . "/data")
-                                              '("/var/lib/neo4j/logs" . "/logs")
-                                              '("/var/lib/neo4j/import" . "/var/lib/neo4j/import")
-                                              '("/var/lib/neo4j/plugins" . "/plugins")))
-                               (extra-arguments '("--ulimit"
-                                                  "nofile=262144:262144"))
-                               (environment `(("NEO4J_AUTH" unquote
-                                               neo4j-password)
-                                              ("NEO4J_ACCEPT_LICENSE_AGREEMENT" . "yes")
-                                              ("NEO4J_gds_arrow_enabled" . "true")
+(define* (container-service-type name compute
+                                 #:key credentials directories
+                                 default description)
+  "Return a service type called NAME whose value is turned into an
+<oci-container-configuration> by COMPUTE.  CREDENTIALS and DIRECTORIES are
+procedures returning the credentials and the data directories of a value."
+  (service-type
+   (name name)
+   (extensions
+    (append
+     (list (service-extension oci-service-type
+                              (lambda (config)
+                                (oci-extension
+                                 (containers (list (compute config)))))))
+     (if credentials
+         (list (service-extension sops-secrets-service-type
+                                  (compose credentials-secrets credentials)))
+         '())
+     (if directories
+         (list (service-extension activation-service-type
+                                  (compose data-directories-activation
+                                           directories)))
+         '())))
+   (default-value default)
+   (description description)))
 
-                                              ;; Memory
-                                              ("NEO4J_server_memory_heap_initial__size" . "8G")
-                                              ("NEO4J_server_memory_heap_max__size" . "16G")
-                                              ("NEO4J_server_memory_pagecache_size" . "12G")
 
-                                              ;; APOC import / export
-                                              ("NEO4J_apoc_import_file_enabled" . "true")
-                                              ("NEO4J_apoc_export_file_enabled" . "true")
-                                              ("NEO4J_apoc_import_file_use__neo4j__config" . "true")
+;;;
+;;; GROBID.
+;;;
 
-                                              ;; Unrestricted procedures
-                                              ("NEO4J_dbms_security_procedures_unrestricted" . "gds.*,apoc.*")
+(define-configuration/no-serialization oci-grobid-configuration
+  (image
+   (string "grobid/grobid:0.9.0-full")
+   "The GROBID image.  GROBID listens on port 8070 of all interfaces.")
+  (environment
+   (environment-variables '())
+   "Extra environment variables for the container, as pairs of strings.")
+  (extra-arguments
+   (list-of-strings '())
+   "Extra arguments for @command{docker run}, such as GPU options.")
+  (auto-start?
+   (boolean #t)
+   "Whether to start the container at boot.")
+  (requirement
+   (list-of-symbols '())
+   "Extra Shepherd services to wait for."))
 
-                                              ;; Optional – pull plugins automatically
-                                              ("NEO4J_PLUGINS" . "[\"apoc\",\"graph-data-science\"]")))))
+(define (oci-grobid-configuration->oci-container-configuration config)
+  (oci-container-configuration
+   (provision "oci-grobid")
+   (image (oci-grobid-configuration-image config))
+   (network "host")
+   (environment (oci-grobid-configuration-environment config))
+   (extra-arguments (oci-grobid-configuration-extra-arguments config))
+   (auto-start? (oci-grobid-configuration-auto-start? config))
+   (requirement (oci-grobid-configuration-requirement config))))
 
-;; Ollama - LLM inference
-(define oci-ollama-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-ollama")
-                               (image "ollama/ollama:0.1.28")
-                               (network "host")
-                               (ports '(("11434" . "11434")))
-                               (volumes (list '("/var/lib/ollama" . "/root/.ollama")))
-                               (environment (list '("OLLAMA_MODELS" . "llama3")))
-                               (command '("serve"))))
+(define oci-grobid-service-type
+  (container-service-type
+   'oci-grobid
+   oci-grobid-configuration->oci-container-configuration
+   #:default (oci-grobid-configuration)
+   #:description "Run GROBID, which extracts structured data from scholarly
+documents, in an OCI container."))
 
-;; Prometheus - monitoring
-(define oci-prometheus-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-prometheus")
-                               (image "prom/prometheus:v2.52.0")
-                               (network "host")
-                               (ports '(("9090" . "9090")))
-                               (volumes (list '("/var/lib/prometheus" . "/prometheus")
-                                              '("/etc/prometheus/prometheus.yml" . "/etc/prometheus/prometheus.yml")))))
 
-;; Qdrant - vector search engine
-(define oci-qdrant-container
-  (let* ((qdrant-cache "12G")
-         (search-threads "10")
-         (write-threads "2")
-         (data-volume '("/var/lib/qdrant/data" . "/qdrant/storage"))
-         (gpu-enabled? #t)
-         (qdrant-base-env `(("QDRANT__STORAGE__CACHE_SIZE" unquote
-                             qdrant-cache)
-                            ("QDRANT__STORAGE__MMAP_THRESHOLD" . "128M")
-                            ("QDRANT__SERVICE__MAX_SEARCH_THREADS" unquote
-                             search-threads)
-                            ("QDRANT__SERVICE__WRITE_THREADS" unquote
-                             write-threads)
-                            ("QDRANT__SERVICE__API_KEY" unquote qdrant-api-key)))
-         (qdrant-gpu-env '(("CUDA_VISIBLE_DEVICES" . "0") ("QDRANT_GPU" . "1"))))
-    (oci-container-configuration (auto-start? #t)
-                                 (provision "oci-qdrant")
-                                 (image "qdrant/qdrant:v1.17.0")
-                                 (network "host")
-                                 (ports '(("6333" . "6333") ;REST + gRPC
-                                          ("6334" . "6334"))) ;Prometheus metrics
-                                 (volumes (list data-volume))
-                                 (extra-arguments '("--ulimit"
-                                                    "nofile=500000:500000"
-                                                    "--memory=14g"
-                                                    "--memory-swap=14g"))
-                                 (environment (append qdrant-base-env
-                                                      (if gpu-enabled?
-                                                          qdrant-gpu-env
-                                                          '()))))))
+;;;
+;;; Meilisearch.
+;;;
 
-;; Solr - search platform based on Lucene
-(define oci-solr-container
-  (oci-container-configuration (auto-start? #t)
-                               (provision "oci-solr")
-                               (image "solr:latest")
-                               (network "host")
-                               (ports '(("8983" . "8983")))
-                               (volumes (list '("/var/lib/solr/data" . "/var/solr")))
-                               (command '("solr-precreate" "gettingstarted"))
-                               (extra-arguments '("--ulimit"
-                                                  "nofile=262144:262144"))
-                               (environment (list '("SOLR_HEAP" . "800m")))))
+(define-configuration/no-serialization oci-meilisearch-configuration
+  (image
+   (string "getmeili/meilisearch:v1.37.0")
+   "The Meilisearch image.")
+  (address
+   (string "127.0.0.1")
+   "The address Meilisearch listens on.")
+  (port
+   (integer 7700)
+   "The port Meilisearch listens on.")
+  (data-directory
+   (string "/var/lib/meilisearch/meili_data")
+   "The host directory holding the database.")
+  (credentials
+   (credentials)
+   "An environment file defining @env{MEILI_MASTER_KEY}: a @code{sops-secret},
+or the absolute name of a file outside the store."
+   (sanitizer sanitize-credentials))
+  (environment
+   (environment-variables '())
+   "Extra environment variables for the container, as pairs of strings.")
+  (extra-arguments
+   (list-of-strings '())
+   "Extra arguments for @command{docker run}.")
+  (auto-start?
+   (boolean #t)
+   "Whether to start the container at boot.")
+  (requirement
+   (list-of-symbols '())
+   "Extra Shepherd services to wait for."))
 
-;; Weaviate - vector search engine
-(define oci-weaviate-container
-  (oci-container-configuration (provision "oci-weaviate")
-                               (image
-                                "cr.weaviate.io/semitechnologies/weaviate:1.28.4")
-                               (network "host")
-                               (ports '(("50051" . "50051")))
-                               (environment weaviate-env)
-                               (volumes (list '("/var/lib/weaviate/data" . "/var/lib/weaviate")))))
+(define (oci-meilisearch-configuration->oci-container-configuration config)
+  (let ((credentials (oci-meilisearch-configuration-credentials config)))
+    (oci-container-configuration
+     (provision "oci-meilisearch")
+     (image (oci-meilisearch-configuration-image config))
+     (network "host")
+     (volumes `((,(oci-meilisearch-configuration-data-directory config)
+                 . "/meili_data")))
+     (environment
+      (append `(("MEILI_HTTP_ADDR"
+                 . ,(string-append (oci-meilisearch-configuration-address config)
+                                   ":"
+                                   (number->string
+                                    (oci-meilisearch-configuration-port config))))
+                ("MEILI_NO_ANALYTICS" . "true"))
+              (oci-meilisearch-configuration-environment config)))
+     (extra-arguments
+      (append (list "--env-file" (credentials-file credentials))
+              (oci-meilisearch-configuration-extra-arguments config)))
+     (auto-start? (oci-meilisearch-configuration-auto-start? config))
+     (requirement
+      (append (credentials-requirement credentials)
+              (oci-meilisearch-configuration-requirement config))))))
+
+(define oci-meilisearch-service-type
+  (container-service-type
+   'oci-meilisearch
+   oci-meilisearch-configuration->oci-container-configuration
+   #:credentials oci-meilisearch-configuration-credentials
+   #:directories (lambda (config)
+                   (list (oci-meilisearch-configuration-data-directory
+                          config)))
+   #:description "Run the Meilisearch search engine in an OCI container."))
+
+
+;;;
+;;; MinIO.
+;;;
+
+(define-configuration/no-serialization oci-minio-configuration
+  (image
+   (string "minio/minio:RELEASE.2025-09-07T16-13-09Z")
+   "The MinIO image.")
+  (address
+   (string "127.0.0.1")
+   "The address the S3 API and the web console listen on.")
+  (port
+   (integer 9000)
+   "The port of the S3 API.")
+  (console-port
+   (integer 9001)
+   "The port of the web console.")
+  (data-directory
+   (string "/var/lib/minio/data")
+   "The host directory holding the objects.")
+  (credentials
+   (credentials)
+   "An environment file defining @env{MINIO_ROOT_USER} and
+@env{MINIO_ROOT_PASSWORD}: a @code{sops-secret}, or the absolute name of a
+file outside the store."
+   (sanitizer sanitize-credentials))
+  (environment
+   (environment-variables '())
+   "Extra environment variables for the container, as pairs of strings.")
+  (extra-arguments
+   (list-of-strings '())
+   "Extra arguments for @command{docker run}.")
+  (auto-start?
+   (boolean #t)
+   "Whether to start the container at boot.")
+  (requirement
+   (list-of-symbols '())
+   "Extra Shepherd services to wait for."))
+
+(define (oci-minio-configuration->oci-container-configuration config)
+  (let ((credentials (oci-minio-configuration-credentials config))
+        (address (oci-minio-configuration-address config)))
+    (define (listen port)
+      (string-append address ":" (number->string port)))
+
+    (oci-container-configuration
+     (provision "oci-minio")
+     (image (oci-minio-configuration-image config))
+     (network "host")
+     (volumes `((,(oci-minio-configuration-data-directory config) . "/data")))
+     (command
+      (list "server" "/data"
+            "--address" (listen (oci-minio-configuration-port config))
+            "--console-address"
+            (listen (oci-minio-configuration-console-port config))))
+     (environment (oci-minio-configuration-environment config))
+     (extra-arguments
+      (append (list "--env-file" (credentials-file credentials))
+              (oci-minio-configuration-extra-arguments config)))
+     (auto-start? (oci-minio-configuration-auto-start? config))
+     (requirement
+      (append (credentials-requirement credentials)
+              (oci-minio-configuration-requirement config))))))
+
+(define oci-minio-service-type
+  (container-service-type
+   'oci-minio
+   oci-minio-configuration->oci-container-configuration
+   #:credentials oci-minio-configuration-credentials
+   #:directories (lambda (config)
+                   (list (oci-minio-configuration-data-directory config)))
+   #:description "Run the MinIO object store in an OCI container."))
+
+
+;;;
+;;; Neo4j.
+;;;
+
+(define-configuration/no-serialization oci-neo4j-configuration
+  (image
+   (string "docker.io/library/neo4j:5.26.21-community")
+   "The Neo4j image.")
+  (address
+   (string "127.0.0.1")
+   "The address Neo4j listens on, for HTTP on port 7474 and Bolt on port
+7687.")
+  (data-directory
+   (string "/var/lib/neo4j")
+   "The host directory holding the @file{data}, @file{logs}, @file{import},
+and @file{plugins} directories of Neo4j.")
+  (credentials
+   (credentials)
+   "An environment file defining @env{NEO4J_AUTH}, as in
+@samp{NEO4J_AUTH=neo4j/@var{password}}: a @code{sops-secret}, or the absolute
+name of a file outside the store."
+   (sanitizer sanitize-credentials))
+  (plugins
+   (list-of-strings '())
+   "Plugins to install when the container starts, such as @code{\"apoc\"} and
+@code{\"graph-data-science\"}.")
+  (environment
+   (environment-variables '())
+   "Extra environment variables for the container, as pairs of strings, for
+instance to size the heap with @env{NEO4J_server_memory_heap_max__size}.")
+  (extra-arguments
+   (list-of-strings '())
+   "Extra arguments for @command{docker run}.")
+  (auto-start?
+   (boolean #t)
+   "Whether to start the container at boot.")
+  (requirement
+   (list-of-symbols '())
+   "Extra Shepherd services to wait for."))
+
+(define (neo4j-directories config)
+  (let ((directory (oci-neo4j-configuration-data-directory config)))
+    (map (lambda (name)
+           (string-append directory "/" name))
+         '("data" "logs" "import" "plugins"))))
+
+(define (oci-neo4j-configuration->oci-container-configuration config)
+  (let ((credentials (oci-neo4j-configuration-credentials config))
+        (plugins (oci-neo4j-configuration-plugins config)))
+    (oci-container-configuration
+     (provision "oci-neo4j")
+     (image (oci-neo4j-configuration-image config))
+     (network "host")
+     (volumes (map cons
+                   (neo4j-directories config)
+                   '("/data" "/logs" "/var/lib/neo4j/import" "/plugins")))
+     (environment
+      (append `(("NEO4J_server_default__listen__address"
+                 . ,(oci-neo4j-configuration-address config)))
+              (if (null? plugins)
+                  '()
+                  `(("NEO4J_PLUGINS"
+                     . ,(string-append
+                         "["
+                         (string-join (map object->string plugins) ",")
+                         "]"))))
+              (oci-neo4j-configuration-environment config)))
+     (extra-arguments
+      (append (list "--env-file" (credentials-file credentials)
+                    "--ulimit" "nofile=262144:262144")
+              (oci-neo4j-configuration-extra-arguments config)))
+     (auto-start? (oci-neo4j-configuration-auto-start? config))
+     (requirement
+      (append (credentials-requirement credentials)
+              (oci-neo4j-configuration-requirement config))))))
+
+(define oci-neo4j-service-type
+  (container-service-type
+   'oci-neo4j
+   oci-neo4j-configuration->oci-container-configuration
+   #:credentials oci-neo4j-configuration-credentials
+   #:directories neo4j-directories
+   #:description "Run the Neo4j graph database in an OCI container."))
+
+
+;;;
+;;; Qdrant.
+;;;
+
+(define-configuration/no-serialization oci-qdrant-configuration
+  (image
+   (string "qdrant/qdrant:v1.17.0")
+   "The Qdrant image.  For GPU indexing, use a @samp{-gpu-nvidia} image
+along with @code{extra-arguments} such as @code{'(\"--runtime=nvidia\"
+\"--gpus\" \"all\")} and the environment variable
+@env{QDRANT__GPU__INDEXING}.")
+  (address
+   (string "127.0.0.1")
+   "The address Qdrant listens on, for REST on port 6333 and gRPC on port
+6334.")
+  (data-directory
+   (string "/var/lib/qdrant/data")
+   "The host directory holding the collections.")
+  (credentials
+   (credentials)
+   "An environment file defining @env{QDRANT__SERVICE__API_KEY}: a
+@code{sops-secret}, or the absolute name of a file outside the store."
+   (sanitizer sanitize-credentials))
+  (environment
+   (environment-variables '())
+   "Extra environment variables for the container, as pairs of strings.")
+  (extra-arguments
+   (list-of-strings '())
+   "Extra arguments for @command{docker run}.")
+  (auto-start?
+   (boolean #t)
+   "Whether to start the container at boot.")
+  (requirement
+   (list-of-symbols '())
+   "Extra Shepherd services to wait for."))
+
+(define (oci-qdrant-configuration->oci-container-configuration config)
+  (let ((credentials (oci-qdrant-configuration-credentials config)))
+    (oci-container-configuration
+     (provision "oci-qdrant")
+     (image (oci-qdrant-configuration-image config))
+     (network "host")
+     (volumes `((,(oci-qdrant-configuration-data-directory config)
+                 . "/qdrant/storage")))
+     (environment
+      (append `(("QDRANT__SERVICE__HOST"
+                 . ,(oci-qdrant-configuration-address config)))
+              (oci-qdrant-configuration-environment config)))
+     (extra-arguments
+      (append (list "--env-file" (credentials-file credentials)
+                    "--ulimit" "nofile=500000:500000")
+              (oci-qdrant-configuration-extra-arguments config)))
+     (auto-start? (oci-qdrant-configuration-auto-start? config))
+     (requirement
+      (append (credentials-requirement credentials)
+              (oci-qdrant-configuration-requirement config))))))
+
+(define oci-qdrant-service-type
+  (container-service-type
+   'oci-qdrant
+   oci-qdrant-configuration->oci-container-configuration
+   #:credentials oci-qdrant-configuration-credentials
+   #:directories (lambda (config)
+                   (list (oci-qdrant-configuration-data-directory config)))
+   #:description "Run the Qdrant vector database in an OCI container."))
+
+;;; oci-containers.scm ends here
