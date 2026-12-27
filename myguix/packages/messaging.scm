@@ -43,7 +43,7 @@
 (define-public element-desktop
   (package
     (name "element-desktop")
-    (version "1.12.37")
+    (version "1.12.38")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
                            version
                            "_amd64.deb"))
        (sha256
-        (base32 "1gw1fgwi5dfsnspxaf58j0mh4mj8kh3ryc7hmfg3pjla8pa46rc6"))))
+        (base32 "10qmzy8nri9i1nsfqhddgcp0bmqx0lqh0w31m7xnjjh40kv5bs62"))))
     (supported-systems '("x86_64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
