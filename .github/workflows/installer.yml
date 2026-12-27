@@ -70,9 +70,13 @@ jobs:
                     "883B CA6B D275 A5F2 673C  C5DD 2AD3 2FC0 2A50 01F7"))))
                 %default-guix-channel)
           EOF
-          # Git hosts time out now and then; keep trying for half an hour.
+          # Pull with PATH already set to the new profile, so that 'guix pull'
+          # has no setup hints to give.  Git hosts time out now and then; keep
+          # trying for half an hour.
+          guix=$(command -v guix)
           for attempt in 1 2 3 4 5 6; do
-            guix pull --fallback --channels=pull-channels.scm && break
+            PATH="$HOME/.config/guix/current/bin" \
+              "$guix" pull --fallback --channels=pull-channels.scm && break
             [ "$attempt" -lt 6 ] || exit 1
             sleep 300
           done
