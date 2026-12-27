@@ -3,14 +3,12 @@
   #:use-module ((gnu packages regex) #:select (oniguruma))
   #:use-module ((guix licenses)
                 #:prefix license:)
-  #:use-module (gnu packages)
   #:use-module (gnu packages nss)
   #:use-module (gnu packages protobuf)
   #:use-module (gnu packages audio)
   #:use-module (gnu packages digest)
   #:use-module (gnu packages databases)
   #:use-module (gnu packages check)
-  #:use-module (gnu packages graph)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
   #:use-module ((gnu packages python-web)
@@ -20,12 +18,9 @@
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-check)
   #:use-module (gnu packages python-science)
-  #:use-module (gnu packages python-compression)
   #:use-module ((gnu packages machine-learning)
                 #:hide (python-safetensors python-tokenizers python-transformers))
   #:use-module (guix build-system cargo)
-  #:use-module ((guix build-system python)
-                #:hide (pypi-uri))
   #:use-module (guix build-system pyproject)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -35,9 +30,7 @@
   #:use-module (myguix packages)
   #:use-module (myguix packages python-pqrs)
   #:use-module ((myguix packages rust-crates-pqrs)
-                #:select (lookup-myguix-cargo-inputs))
-  #:use-module ((myguix utils)
-                #:select (myguix-cargo-inputs)))
+                #:select (lookup-myguix-cargo-inputs)))
 
 ;; Helper function to use myguix cargo inputs
 (define (myguix-cargo-inputs name)
@@ -85,44 +78,45 @@
     (build-system pyproject-build-system)
     (arguments
      (list
-      #:test-flags '(list
-                     "--ignore=contrib/sentence_transformers/test_sentence_transformers.py"
-                     "--ignore=tests/test_command_delete_cache.py"
-                     "--ignore=contrib/timm/test_timm.py"
-                     "--ignore=contrib/spacy/test_spacy.py"
-                     ;; These all require internet access
-                     "--ignore=tests/test_cache_no_symlinks.py"
-                     "--ignore=tests/test_cache_layout.py"
-                     "--ignore=tests/test_commit_scheduler.py"
-                     "--ignore=tests/test_file_download.py"
-                     "--ignore=tests/test_hf_api.py"
-                     "--ignore=tests/test_hf_file_system.py"
-                     "--ignore=tests/test_inference_api.py"
-                     "--ignore=tests/test_inference_async_client.py"
-                     "--ignore=tests/test_inference_client.py"
-                     "--ignore=tests/test_inference_text_generation.py"
-                     "--ignore=tests/test_login_utils.py"
-                     "--ignore=tests/test_offline_utils.py"
-                     "--ignore=tests/test_repocard.py"
-                     "--ignore=tests/test_repository.py"
-                     "--ignore=tests/test_snapshot_download.py"
-                     "--ignore=tests/test_utils_cache.py"
-                     "--ignore=tests/test_utils_git_credentials.py"
-                     "--ignore=tests/test_utils_http.py"
-                     "--ignore=tests/test_utils_pagination.py"
-                     "--ignore=tests/test_webhooks_server.py"
-                     "--ignore=tests/test_utils_sha.py"
-                     "--ignore=tests/test_auth.py"
-                     "--ignore=tests/test_auth_cli.py"
-                     ;; These fail due to TLS certificate issues
-                     "--ignore=tests/test_inference_providers.py"
-                     "--ignore=tests/test_oauth.py"
-                     "--ignore=tests/test_xet_download.py"
-                     "--ignore=tests/test_xet_upload.py"
-                     "-k"
-                     (string-append "not test_push_to_hub"
-                      " and not test_from_pretrained_model_id_only"
-                      " and not test_from_pretrained_model_id_and_revision"))
+      #:test-flags
+      '(list
+        "--ignore=contrib/sentence_transformers/test_sentence_transformers.py"
+        "--ignore=tests/test_command_delete_cache.py"
+        "--ignore=contrib/timm/test_timm.py"
+        "--ignore=contrib/spacy/test_spacy.py"
+        ;; These all require internet access
+        "--ignore=tests/test_cache_no_symlinks.py"
+        "--ignore=tests/test_cache_layout.py"
+        "--ignore=tests/test_commit_scheduler.py"
+        "--ignore=tests/test_file_download.py"
+        "--ignore=tests/test_hf_api.py"
+        "--ignore=tests/test_hf_file_system.py"
+        "--ignore=tests/test_inference_api.py"
+        "--ignore=tests/test_inference_async_client.py"
+        "--ignore=tests/test_inference_client.py"
+        "--ignore=tests/test_inference_text_generation.py"
+        "--ignore=tests/test_login_utils.py"
+        "--ignore=tests/test_offline_utils.py"
+        "--ignore=tests/test_repocard.py"
+        "--ignore=tests/test_repository.py"
+        "--ignore=tests/test_snapshot_download.py"
+        "--ignore=tests/test_utils_cache.py"
+        "--ignore=tests/test_utils_git_credentials.py"
+        "--ignore=tests/test_utils_http.py"
+        "--ignore=tests/test_utils_pagination.py"
+        "--ignore=tests/test_webhooks_server.py"
+        "--ignore=tests/test_utils_sha.py"
+        "--ignore=tests/test_auth.py"
+        "--ignore=tests/test_auth_cli.py"
+        ;; These fail due to TLS certificate issues
+        "--ignore=tests/test_inference_providers.py"
+        "--ignore=tests/test_oauth.py"
+        "--ignore=tests/test_xet_download.py"
+        "--ignore=tests/test_xet_upload.py"
+        "-k"
+        (string-append "not test_push_to_hub"
+         " and not test_from_pretrained_model_id_only"
+         " and not test_from_pretrained_model_id_and_revision"))
       #:phases '(modify-phases %standard-phases
                   (add-after 'unpack 'remove-hf-xet-requirement
                     (lambda _
@@ -187,7 +181,8 @@ datasets and other repos on the @url{huggingface.co} hub.")
     (build-system cargo-build-system)
     (arguments
      (list
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -214,7 +209,8 @@ datasets and other repos on the @url{huggingface.co} hub.")
     (home-page "https://github.com/huggingface/safetensors")
     (synopsis "Safely store tensors")
     (description
-     "This repository implements a new simple format for storing tensors safely (as opposed to pickle) and that is still fast (zero-copy).")
+     "This repository implements a new simple format for storing tensors
+safely (as opposed to pickle) and that is still fast (zero-copy).")
     (license license:asl2.0)))
 
 (define-public python-accelerate
@@ -363,7 +359,8 @@ with a focus on performance and versatility.")
        #:phases (modify-phases %standard-phases
                   ;; Disable the sanity check, which fails with the following error:
                   ;;
-                  ;; File "/gnu/store/...-python-requests-2.32.2/lib/python3.10/site-packages/requests/adapters.py", line 77, in <module>
+                  ;; File "/gnu/store/...-python-requests-2.32.2/lib/python3.10/
+                  ;; site-packages/requests/adapters.py", line 77, in <module>
                   ;; _preloaded_ssl_context.load_verify_locations(
                   ;; FileNotFoundError: [Errno 2] No such file or directory
                   (delete 'sanity-check))))
@@ -407,7 +404,9 @@ with a focus on performance and versatility.")
        #:phases (modify-phases %standard-phases
                   ;; Disable the sanity check, which fails with the following error:
                   ;;
-                  ;; File "/gnu/store/...-python-diffusers-0.32.2/lib/python3.10/site-packages/diffusers/commands/fp16_safetensors.py", line 27, in <module>
+                  ;; File "/gnu/store/...-python-diffusers-0.32.2/lib/python3.10/
+                  ;; site-packages/diffusers/commands/fp16_safetensors.py",
+                  ;; line 27, in <module>
                   ;; import torch
                   ;; ModuleNotFoundError: No module named 'torch'
                   (delete 'sanity-check))))
@@ -438,9 +437,12 @@ with a focus on performance and versatility.")
     (build-system pyproject-build-system)
     (arguments
      '(#:tests? #f))
-    (propagated-inputs (list python-huggingface-hub python-numpy
-                             python-packaging (@ (myguix packages machine-learning) python-pytorch-cuda)
-                             python-transformers))
+    (propagated-inputs
+     (list python-huggingface-hub
+           python-numpy
+           python-packaging
+           (@ (myguix packages machine-learning) python-pytorch-cuda)
+           python-transformers))
     (native-inputs (list python-black
                          python-einops
                          python-parameterized
@@ -454,8 +456,7 @@ with a focus on performance and versatility.")
                          (@ (myguix packages machine-learning) python-torchvision-cuda)
                          python-wheel))
     (home-page "https://github.com/huggingface/optimum")
-    (synopsis
-     "Optimum Library is an extension of the Hugging Face Transformers library, providing a framework to integrate third-party libraries from Hardware Partners and interface with their specific functionality.")
+    (synopsis "Hardware optimization extensions for Hugging Face Transformers")
     (description
      "Optimum Library is an extension of the Hugging Face Transformers library,
 providing a framework to integrate third-party libraries from Hardware Partners
@@ -475,9 +476,12 @@ and interface with their specific functionality.")
     (build-system pyproject-build-system)
     (arguments
      '(#:tests? #f))
-    (propagated-inputs (list python-huggingface-hub python-pyyaml
-                             python-safetensors (@ (myguix packages machine-learning) python-pytorch-cuda)
-                             (@ (myguix packages machine-learning) python-torchvision-cuda)))
+    (propagated-inputs
+     (list python-huggingface-hub
+           python-pyyaml
+           python-safetensors
+           (@ (myguix packages machine-learning) python-pytorch-cuda)
+           (@ (myguix packages machine-learning) python-torchvision-cuda)))
     (native-inputs (list python-pdm-backend))
     (home-page "https://github.com/huggingface/pytorch-image-models")
     (synopsis "PyTorch Image Models")

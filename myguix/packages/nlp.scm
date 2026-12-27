@@ -1,15 +1,11 @@
 (define-module (myguix packages nlp)
   #:use-module ((gnu packages regex) #:select (oniguruma))
-  #:use-module (gnu packages base)
   #:use-module ((gnu packages bioinformatics)
                 #:select (python-pyahocorasick))
-  #:use-module (gnu packages bootstrap)
   #:use-module (gnu packages nss)
   #:use-module (gnu packages check)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages elf)
-  #:use-module (gnu packages gcc)
-  #:use-module (gnu packages llvm)
   #:use-module ((gnu packages machine-learning)
                 #:hide (python-safetensors python-transformers))
   #:use-module (gnu packages maths)
@@ -25,8 +21,6 @@
   #:use-module ((gnu packages python-xyz)
                 #:hide (python-deprecated))
   #:use-module (gnu packages version-control)
-  #:use-module ((guix build utils)
-                #:hide (delete which))
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system pyproject)
@@ -116,7 +110,9 @@
     (home-page "https://github.com/ggerganov/whisper.cpp")
     (synopsis "Port of OpenAI's Whisper model in C/C++")
     (description
-     "This package provides a port to OpenAI's Whisper Automatic Speech Recognition Models. It requires model parameters to be downloaded independently and to be able to run a Whisper model.")
+     "This package provides a port to OpenAI's Whisper Automatic Speech
+Recognition Models.  It requires model parameters to be downloaded independently
+and to be able to run a Whisper model.")
     (license license:expat)))
 
 (define-public whisper-cpp-cuda
@@ -170,7 +166,9 @@
     (build-system python-build-system)
     (home-page "http://morpho.aalto.fi")
     (synopsis "Morfessor")
-    (description "Morfessor")
+    (description
+     "Morfessor is a tool for unsupervised morphological segmentation of words
+into sub-word units.")
     (license license:bsd-3)))
 
 (define-public python-nmslib
@@ -217,7 +215,9 @@
       (propagated-inputs (list python-numpy python-psutil pybind11-for-nmslib))
       (home-page "https://github.com/nmslib/nmslib")
       (synopsis "Non-Metric Space Library (NMSLIB)")
-      (description "Non-Metric Space Library (NMSLIB)")
+      (description
+       "Non-Metric Space Library (NMSLIB) is an efficient similarity search
+library and a toolkit for the evaluation of similarity search methods.")
       (license license:asl2.0))))
 
 (define-public python-tiktoken
@@ -457,7 +457,8 @@ on your own hardware.  This package uses the pre-built binary distribution.")
      (origin
        (method url-fetch)
        (uri
-        "https://huggingface.co/TheBloke/Llama-2-7B-GGUF/resolve/main/llama-2-7b.Q4_K_M.gguf")
+        (string-append "https://huggingface.co/TheBloke/Llama-2-7B-GGUF/"
+                       "resolve/main/llama-2-7b.Q4_K_M.gguf"))
        (sha256
         (base32 "02qvwm611vd3libkyb4h2027vm4dwmnc4v7d5ngmmni14a620rs5"))))
     (build-system trivial-build-system)
@@ -500,7 +501,8 @@ the 7B parameter model in GGUF format for use with Ollama.")
      (origin
        (method url-fetch)
        (uri
-        "https://huggingface.co/TheBloke/Mistral-7B-v0.1-GGUF/resolve/main/mistral-7b-v0.1.Q4_K_M.gguf")
+        (string-append "https://huggingface.co/TheBloke/Mistral-7B-v0.1-GGUF/"
+                       "resolve/main/mistral-7b-v0.1.Q4_K_M.gguf"))
        (sha256
         (base32 "0374pfy7s638rs02kichrf7s2ks3n08q9cr4b71s1phsx7956qnf"))))
     (build-system trivial-build-system)
@@ -602,7 +604,8 @@ benchmarks and matches Llama 1 34B on many benchmarks.")
      (list
       #:install-source? #f
       #:cargo-test-flags ''("--no-default-features")
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -872,6 +875,7 @@ academic content preserved in markup format.")
 into Kana-Roman.  It provides Python Natural Language Processing (NLP)
 capabilities to transliterate hiragana, katakana and kanji (Japanese text)
 into rōmaji (Latin/Roman alphabet).")
+    (properties '((hidden? . #t)))
     (license license:gpl3+)))
 
 (define-public python-praat-parselmouth
@@ -964,7 +968,7 @@ tools, especially for domain-specific texts.")
                          python-wheel))
     (home-page "https://github.com/xingchensong/S3Tokenizer")
     (synopsis
-     "Reverse Engineering of Supervised Semantic Speech Tokenizer (S3Tokenizer) proposed in CosyVoice")
+     "Supervised semantic speech tokenizer for CosyVoice")
     (description
      "S3Tokenizer is a Supervised Semantic Speech Tokenizer based on the
 pre-trained SenseVoice-Large model, which enhances the semantic relationship
@@ -1080,7 +1084,8 @@ example converting \"you're\" to \"you are\".")
      `(("openfst-source"
         ,(origin
            (method url-fetch)
-           (uri "https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-04-10.tar.gz")
+           (uri (string-append "https://github.com/csukuangfj/openfst/archive/"
+                               "refs/tags/v1.8.5-2026-04-10.tar.gz"))
            (sha256
             (base32 "16d1lsay7kikfjibzc6i5x4q02mxpyqwyawcy6llzgjc7109jm63"))))
        ("pybind11-source"
@@ -1631,7 +1636,8 @@ are downloaded or mounted separately, typically under @file{checkpoints/s2-pro}.
        #:phases (modify-phases %standard-phases
                   (add-after 'unpack 'delete-pyproject-toml
                     (lambda _
-                      ;; Delete conflicting pyproject.toml to let setup.py handle everything
+                      ;; Delete conflicting pyproject.toml to let setup.py
+                      ;; handle everything.
                       (delete-file "pyproject.toml"))))))
     (propagated-inputs (list python-future python-numpy python-scipy))
     (native-inputs (list python-attrs python-setuptools python-wheel))
@@ -1929,4 +1935,5 @@ TorchAudio, TorchCodec, Transformers, and Safetensors packages.")))
                          (replace "python-conformer" python-conformer-cuda)))
     (synopsis "Chatterbox TTS with CUDA support")
     (description
-     "Chatterbox: Open Source TTS and Voice Conversion by Resemble AI, with CUDA acceleration.")))
+     "Chatterbox is an open source text-to-speech and voice conversion
+system by Resemble AI, built here with CUDA acceleration.")))

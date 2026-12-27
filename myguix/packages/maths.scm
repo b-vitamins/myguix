@@ -1,25 +1,20 @@
 (define-module (myguix packages maths)
   #:use-module (gnu packages bison)
-  #:use-module (gnu packages)
-  #:use-module (gnu packages bootstrap)
   #:use-module (gnu packages base)
   #:use-module (gnu packages cpio)
   #:use-module (gnu packages gcc)
-  #:use-module (gnu packages commencement)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages compiler-tools)
   #:use-module (gnu packages guile)
   #:use-module (gnu packages maths)
   #:use-module (gnu packages multiprecision)
   #:use-module (gnu packages elf)
-  #:use-module (gnu packages package-management)
   #:use-module (gnu packages python)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages scheme)
   #:use-module (gnu packages bash)
   #:use-module (guix gexp)
-  #:use-module (guix build-system trivial)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system cmake)
   #:use-module (guix download)
@@ -34,10 +29,7 @@
   #:use-module (myguix build-system bazel)
   #:use-module (myguix packages)
   #:use-module (myguix packages bazel)
-  #:use-module (myguix packages nvidia)
-  #:use-module ((gnu packages bootstrap)
-                #:select (glibc-dynamic-linker))
-  #:use-module (srfi srfi-26))
+  #:use-module (myguix packages nvidia))
 
 
 ;;;
@@ -726,8 +718,8 @@ materials.  This package installs the source tree and provides a
     (synopsis "MAGMA linear algebra library with CUDA support")
     (description
      "MAGMA is a high-performance linear algebra library that uses GPUs for
-optimized calculations. It supports the CUDA backend and is compatible with multiple
-GPU architectures.")
+optimized calculations.  It supports the CUDA backend and is compatible with
+multiple GPU architectures.")
     (home-page "https://bitbucket.org/icl/magma/")
     (license license-gnu:bsd-3)))
 
@@ -810,12 +802,13 @@ GPU architectures.")
     (home-page "https://software.intel.com/en-us/mkl")
     (synopsis "Intel oneAPI Math Kernel Library")
     (description
-     "Intel® Math Kernel Library (MKL) is a proprietary library of
+     "The Intel Math Kernel Library (MKL) is a proprietary library of
 highly optimized, extensively threaded routines for applications that
 require maximum performance.")
-    (license (license:nonfree (string-append
-                               "https://www.intel.com/content/www/us/en/developer/articles/license/"
-                               "end-user-license-agreement.html")))))
+    (license (license:nonfree
+              (string-append
+               "https://www.intel.com/content/www/us/en/developer/articles/"
+               "license/end-user-license-agreement.html")))))
 
 (define-public intel-oneapi-mkl-classic
   (make-intel-oneapi "mkl-classic"

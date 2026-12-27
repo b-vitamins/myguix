@@ -1,21 +1,13 @@
 (define-module (myguix packages llm)
-  #:use-module ((guix build-system python)
-                #:hide (pypi-uri))
   #:use-module (guix build-system pyproject)
   #:use-module (guix download)
   #:use-module (guix gexp)
-  #:use-module (guix git-download)
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (guix packages)
-  #:use-module (guix build-system)
-  #:use-module (guix utils)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages cpp)
-  #:use-module (gnu packages check)
   #:use-module (gnu packages compression)
-  #:use-module (gnu packages databases)
-  #:use-module (gnu packages image)
   #:use-module (gnu packages iso-codes)
   #:use-module ((gnu packages machine-learning)
                 #:hide (python-tokenizers python-transformers))
@@ -27,21 +19,16 @@
   #:use-module (gnu packages monitoring)
   #:use-module (gnu packages oneapi)
   #:use-module (gnu packages protobuf)
-  #:use-module (gnu packages python)
   #:use-module (gnu packages python-build)
   #:use-module ((gnu packages python-build)
                 #:select (python-packaging))
-  #:use-module (gnu packages python-check)
-  #:use-module (gnu packages python-compression)
   #:use-module (gnu packages python-crypto)
   #:use-module (gnu packages python-science)
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
-  #:use-module (gnu packages rpc)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages serialization)
   #:use-module (gnu packages version-control)
-  #:use-module (myguix packages)
   #:use-module (myguix packages huggingface)
   #:use-module (myguix packages python-pqrs)
   #:use-module (myguix packages machine-learning)
@@ -70,7 +57,7 @@
     (native-inputs (list git-minimal python-setuptools python-wheel))
     (home-page "https://github.com/thuml/depyf")
     (synopsis "Decompile python functions, from bytecode to source code!")
-    (description "Decompile python functions, from bytecode to source code!")
+    (description "Decompile Python functions from bytecode to source code.")
     (license license:expat)))
 
 (define-public python-lm-format-enforcer
@@ -258,9 +245,10 @@
                                            (lambda (file stat)
                                              (and (eq? 'regular
                                                        (stat:type stat))
-                                                  (regexp-exec (make-regexp
-                                                                ".*/site-packages/vllm/_C.*\\.so$")
-                                                               file)))))
+                                                  (regexp-exec
+                                                   (make-regexp
+                                                    ".*/site-packages/vllm/_C.*\\.so$")
+                                                   file)))))
                      (py (open-pipe* OPEN_READ "python3" "-c"
                           "import os, torch; print(os.path.join(os.path.dirname(torch.__file__), 'lib'))"))
                      (py-out (read-line py))
@@ -564,9 +552,10 @@ serving engine for LLMs.")
                                            (lambda (file stat)
                                              (and (eq? 'regular
                                                        (stat:type stat))
-                                                  (regexp-exec (make-regexp
-                                                                ".*/site-packages/vllm/_C.*\\.so$")
-                                                               file)))))
+                                                  (regexp-exec
+                                                   (make-regexp
+                                                    ".*/site-packages/vllm/_C.*\\.so$")
+                                                   file)))))
                      ;; Torch lib (via import, fallback to packaged path)
                      (py (open-pipe* OPEN_READ "python3" "-c"
                           "import os, torch; print(os.path.join(os.path.dirname(torch.__file__), 'lib'))"))

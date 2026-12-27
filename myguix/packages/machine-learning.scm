@@ -1,12 +1,9 @@
 (define-module (myguix packages machine-learning)
-  #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bootstrap)
   #:use-module (gnu packages audio)
   #:use-module (gnu packages algebra)
   #:use-module (gnu packages assembly)
-  #:use-module ((gnu packages bioinformatics)
-                #:hide (seek))
   #:use-module (gnu packages c)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages cpp)
@@ -16,7 +13,6 @@
   #:use-module (gnu packages curl)
   #:use-module (gnu packages databases)
   #:use-module ((gnu packages containers) #:select (python-docker-pycreds))
-  #:use-module (gnu packages documentation)
   #:use-module (gnu packages elf)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages game-development)
@@ -40,13 +36,9 @@
   #:use-module (gnu packages build-tools)
   #:use-module (gnu packages oneapi)
   #:use-module (gnu packages gl)
-  #:use-module (gnu packages xorg)
-  #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages package-management)
-  #:use-module (gnu packages parallel)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
-  #:use-module (gnu packages pretty-print)
   #:use-module (gnu packages protobuf)
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-build)
@@ -61,18 +53,14 @@
                 #:hide (python-future python-types-pyyaml))
   #:use-module (gnu packages rpc)
   #:use-module (gnu packages rust)
-  #:use-module ((gnu packages rust-apps)
-                #:select (just))
   #:use-module (gnu packages sdl)
   #:use-module (gnu packages serialization)
   #:use-module (gnu packages sphinx)
   #:use-module (gnu packages swig)
   #:use-module (gnu packages time)
   #:use-module (gnu packages tls)
-  #:use-module (gnu packages valgrind)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages video)
-  #:use-module (gnu packages vulkan)
   #:use-module (gnu packages web)
   #:use-module (gnu packages xml)
   #:use-module (guix build-system gnu)
@@ -91,9 +79,7 @@
   #:use-module (guix utils)
   #:use-module (myguix build-system bazel)
   #:use-module (myguix packages)
-  #:use-module (myguix packages compression)
   #:use-module (myguix packages llvm-pqrs)
-  #:use-module (myguix packages maths)
   #:use-module (myguix packages python-pqrs)
   #:use-module (myguix packages nvidia)
   #:use-module (myguix packages bazel)
@@ -106,6 +92,7 @@
   (package
     (inherit protobuf)
     (name "protobuf-static")
+    (properties '((hidden? . #t)))
     (outputs (list "out"))
     (arguments
      (substitute-keyword-arguments (package-arguments protobuf)
@@ -193,7 +180,9 @@ NumPy @code{dtype} extensions used in machine learning libraries, including:
   @end itemize
 @item @code{int4} and @code{uint4}: low precision integer types.
 @end itemize
-")
+
+These types can be used like any other NumPy data type.")
+    (properties '((hidden? . #t)))
     (license license:asl2.0)))
 
 ;; This one is self-contained to avoid problems when using a
@@ -319,13 +308,21 @@ cleaning up argument parsing scripts.")
     (native-inputs (list cmake-minimal))
     (synopsis "Fuzzy matching library for Python")
     (description
-     "The @code{bitsandbytes} library is a lightweight Python wrapper around CUDA custom functions, in particular 8-bit optimizers, matrix multiplication (LLM.int8()), and 8 & 4-bit quantization functions.
+     "The @code{bitsandbytes} library is a lightweight Python wrapper around
+CUDA custom functions, in particular 8-bit optimizers, matrix multiplication
+(LLM.int8()), and 8 & 4-bit quantization functions.
 
-The library includes quantization primitives for 8-bit & 4-bit operations, through @code{bitsandbytes.nn.Linear8bitLt} and @code{bitsandbytes.nn.Linear4bit} and 8-bit optimizers through @code{bitsandbytes.optim module}.
+The library includes quantization primitives for 8-bit & 4-bit operations,
+through @code{bitsandbytes.nn.Linear8bitLt} and
+@code{bitsandbytes.nn.Linear4bit} and 8-bit optimizers through
+@code{bitsandbytes.optim module}.
 
-There are ongoing efforts to support further hardware backends, i.e. Intel CPU + GPU, AMD GPU, Apple Silicon. Windows support is quite far along and is on its way as well.
+There are ongoing efforts to support further hardware backends, i.e. Intel CPU
++ GPU, AMD GPU, Apple Silicon.  Windows support is quite far along and is on
+its way as well.
 
-Please head to the official documentation page: @url{https://huggingface.co/docs/bitsandbytes/main}")
+Please head to the official documentation page at
+@url{https://huggingface.co/docs/bitsandbytes/main}.")
     (license license:asl2.0)))
 
 (define-public python-bitsandbytes-cuda
@@ -480,7 +477,8 @@ Interchange Format (SARIF)} file format.")
                     ((guix build pyproject-build-system)
                      #:prefix pyproject:)
                     (guix build utils))
-        #:imported-modules `(,@%bazel-build-system-modules ,@%pyproject-build-system-modules)
+        #:imported-modules `(,@%bazel-build-system-modules
+                             ,@%pyproject-build-system-modules)
         #:tests? #t
         #:bazel bazel-8.5.1
         #:jdk openjdk21
@@ -492,8 +490,10 @@ Interchange Format (SARIF)} file format.")
         #~(begin
             ;; Make numpy headers available at expected location.  See
             ;; snippet above for more information.
-            (let ((python-version #$(version-major+minor (package-version (this-package-input
-                                                                           "python-wrapper")))))
+            (let ((python-version
+                   #$(version-major+minor
+                      (package-version
+                       (this-package-input "python-wrapper")))))
               (copy-recursively (string-append #$(this-package-input
                                                   "python-numpy")
                                  "/lib/python" python-version
@@ -601,8 +601,10 @@ Interchange Format (SARIF)} file format.")
                    "'_tensorstore.so'"))
                 ;; Make numpy headers available at expected location.  See
                 ;; snippet above for more information.
-                (let ((python-version #$(version-major+minor (package-version (this-package-input
-                                                                               "python-wrapper")))))
+                (let ((python-version
+                       #$(version-major+minor
+                          (package-version
+                           (this-package-input "python-wrapper")))))
                   (copy-recursively (string-append #$(this-package-input
                                                       "python-numpy")
                                      "/lib/python" python-version
@@ -660,17 +662,17 @@ Interchange Format (SARIF)} file format.")
                        ("python-setuptools" ,python-setuptools)
                        ("python-setuptools-scm" ,python-setuptools-scm)
                        ("python-wheel" ,python-wheel)
-                       ("bazel-platforms" ,(origin
-                                             (method git-fetch)
-                                             (uri (git-reference (url
-                                                                  "https://github.com/bazelbuild/platforms")
-                                                                 (commit
-                                                                  "0.0.11")))
-                                             (file-name (git-file-name
-                                                         "bazel-platforms"
-                                                         "0.0.11"))
-                                             (sha256 (base32
-                                                      "133rps8zq0xg8bl794b3vli7aj71l086xzalmm419si261zm5ry8"))))))
+                       ("bazel-platforms"
+                        ,(origin
+                           (method git-fetch)
+                           (uri (git-reference
+                                 (url "https://github.com/bazelbuild/platforms")
+                                 (commit "0.0.11")))
+                           (file-name (git-file-name "bazel-platforms"
+                                                     "0.0.11"))
+                           (sha256
+                            (base32
+                             "133rps8zq0xg8bl794b3vli7aj71l086xzalmm419si261zm5ry8"))))))
       (home-page "https://github.com/google/tensorstore")
       (synopsis
        "Library for reading and writing large multi-dimensional arrays")
@@ -694,7 +696,8 @@ arrays that:
 @item Supports safe, efficient access from multiple processes and
   machines via optimistic concurrency.
 @end itemize
-")
+
+Further details are available in the upstream documentation.")
       (license license:asl2.0)))
 
 ;; Remember to update python-keras-for-tensorflow when upgrading this
@@ -806,8 +809,10 @@ arrays that:
                   (string-append (getenv "NIX_BUILD_TOP") "/output"))
                 ;; XXX: Our version of protobuf leads to "File already
                 ;; exists in database" when loading in Python.
-                (substitute* (string-append bazel-out
-                              "/external/tf_runtime/third_party/systemlibs/protobuf.BUILD")
+                (substitute*
+                    (string-append
+                     bazel-out
+                     "/external/tf_runtime/third_party/systemlibs/protobuf.BUILD")
                   (("-lprotobuf")
                    "-l:libprotobuf.a")
                   (("-lprotoc")
@@ -968,8 +973,10 @@ subclassing API with an imperative style for advanced research.")
                                                                (this-package-input
                                                                 "cuda-toolkit"))))
                         (string-append "--action_env=TF_CUDNN_VERSION="
-                                       #$(version-major (package-version (this-package-input
-                                                                          "cudnn")))))))
+                                       #$(version-major
+                                          (package-version
+                                           (this-package-input
+                                            "cudnn")))))))
        ((#:phases phases)
         (with-imported-modules (source-module-closure '((guix build utils)
                                                         (guix build union)
@@ -977,101 +984,101 @@ subclassing API with an imperative style for advanced research.")
                                                          gnu-build-system)
                                                         (guix-science build
                                                          bazel-build-system)))
-                               #~(modify-phases #$phases
-                                   (add-before 'configure 'patch-compiler-wrapper
-                                     (lambda _
-                                       (let ((bazel-out (string-append (getenv
-                                                                        "NIX_BUILD_TOP")
-                                                         "/output")))
-                                         (patch-shebang
-                                          "third_party/gpus/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl")
+           #~(modify-phases #$phases
+               (add-before 'configure 'patch-compiler-wrapper
+                 (lambda _
+                   (let ((bazel-out (string-append (getenv
+                                                    "NIX_BUILD_TOP")
+                                     "/output")))
+                     (patch-shebang
+                      "third_party/gpus/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl")
 
-                                         ;; This wrapper insists on passing
-                                         ;; no-canonical-prefixes, which makes it
-                                         ;; impossible for GCC to find
-                                         ;; architecture-specific headers like
-                                         ;; bits/c++config.h.
-                                         (substitute* "third_party/gpus/crosstool/cc_toolchain_config.bzl.tpl"
-                                           (("\"-no-canonical-prefixes\",")
-                                            "")))))
-                                   ;; XXX: this should be a function of the features
-                                   ;; supported by the given CUDA library version.  Our
-                                   ;; CUDA 11 version does not support the virtual
-                                   ;; architecture "compute_90", for example.
-                                   (add-after 'configure 'set-cuda-capabilities
-                                     (lambda _
-                                       (setenv "TF_CUDA_COMPUTE_CAPABILITIES"
-                                        "sm_52,sm_60,sm_70,sm_80,compute_90")))
-                                   (add-after 'set-cuda-capabilities 'configure-with-cuda
-                                     (lambda _
-                                       ;; When building with CUDA, Bazel uses ldconfig and
-                                       ;; complains that it can't open /etc/ld.so.cache.
-                                       ;; So we fake ldconfig.
-                                       (mkdir-p "/tmp/dummy-ldconfig")
-                                       (symlink (which "true")
-                                        "/tmp/dummy-ldconfig/ldconfig")
-                                       (setenv "PATH"
-                                               (string-append
-                                                "/tmp/dummy-ldconfig:"
-                                                (getenv "PATH")))
-                                       ;; Bazel expects the GCC and CUDA toolchains to be
-                                       ;; under the same prefix.
-                                       (use-modules (guix build union))
-                                       (let ((toolchain (string-append (getenv
-                                                                        "NIX_BUILD_TOP")
-                                                         "/toolchain")))
-                                         (union-build toolchain
-                                                      (cons #$(this-package-input
-                                                               "cuda-toolkit")
-                                                            (match '#$(standard-packages)
-                                                              (((labels directories . rest)
-                                                                ...)
-                                                               directories))))
-                                         (setenv "GCC_HOST_COMPILER_PREFIX"
-                                                 (string-append toolchain
-                                                                "/bin"))
-                                         (setenv "GCC_HOST_COMPILER_PATH"
-                                                 (string-append toolchain
-                                                                "/bin/gcc")))))
-                                   (replace 'install
-                                     (lambda _
-                                       ;; Install library
-                                       (mkdir-p #$output)
-                                       (invoke "tar" "-xf"
-                                        "bazel-bin/tensorflow/tools/lib_package/libtensorflow.tar.gz"
-                                        "-C"
-                                        #$output)
+                     ;; This wrapper insists on passing
+                     ;; no-canonical-prefixes, which makes it
+                     ;; impossible for GCC to find
+                     ;; architecture-specific headers like
+                     ;; bits/c++config.h.
+                     (substitute* "third_party/gpus/crosstool/cc_toolchain_config.bzl.tpl"
+                       (("\"-no-canonical-prefixes\",")
+                        "")))))
+               ;; XXX: this should be a function of the features
+               ;; supported by the given CUDA library version.  Our
+               ;; CUDA 11 version does not support the virtual
+               ;; architecture "compute_90", for example.
+               (add-after 'configure 'set-cuda-capabilities
+                 (lambda _
+                   (setenv "TF_CUDA_COMPUTE_CAPABILITIES"
+                    "sm_52,sm_60,sm_70,sm_80,compute_90")))
+               (add-after 'set-cuda-capabilities 'configure-with-cuda
+                 (lambda _
+                   ;; When building with CUDA, Bazel uses ldconfig and
+                   ;; complains that it can't open /etc/ld.so.cache.
+                   ;; So we fake ldconfig.
+                   (mkdir-p "/tmp/dummy-ldconfig")
+                   (symlink (which "true")
+                    "/tmp/dummy-ldconfig/ldconfig")
+                   (setenv "PATH"
+                           (string-append
+                            "/tmp/dummy-ldconfig:"
+                            (getenv "PATH")))
+                   ;; Bazel expects the GCC and CUDA toolchains to be
+                   ;; under the same prefix.
+                   (use-modules (guix build union))
+                   (let ((toolchain (string-append (getenv
+                                                    "NIX_BUILD_TOP")
+                                     "/toolchain")))
+                     (union-build toolchain
+                                  (cons #$(this-package-input
+                                           "cuda-toolkit")
+                                        (match '#$(standard-packages)
+                                          (((labels directories . rest)
+                                            ...)
+                                           directories))))
+                     (setenv "GCC_HOST_COMPILER_PREFIX"
+                             (string-append toolchain
+                                            "/bin"))
+                     (setenv "GCC_HOST_COMPILER_PATH"
+                             (string-append toolchain
+                                            "/bin/gcc")))))
+               (replace 'install
+                 (lambda _
+                   ;; Install library
+                   (mkdir-p #$output)
+                   (invoke "tar" "-xf"
+                    "bazel-bin/tensorflow/tools/lib_package/libtensorflow.tar.gz"
+                    "-C"
+                    #$output)
 
-                                       ;; Write pkgconfig file
-                                       (mkdir-p (string-append #$output
-                                                 "/lib/pkgconfig"))
-                                       (call-with-output-file (string-append #$output
-                                                               "/lib/pkgconfig/tensorflow.pc")
-                                         (lambda (port)
-                                           (format port
-                                            "Name: TensorFlow CUDA
+                   ;; Write pkgconfig file
+                   (mkdir-p (string-append #$output
+                             "/lib/pkgconfig"))
+                   (call-with-output-file (string-append #$output
+                                           "/lib/pkgconfig/tensorflow.pc")
+                     (lambda (port)
+                       (format port
+                        "Name: TensorFlow CUDA
 Version: ~a
 Description: Library for computation using data flow graphs for scalable machine learning
 Requires:
 Libs: -L~a/lib -ltensorflow
 Cflags: -I~a/include/tensorflow
 "
-                                            #$version
-                                            #$output
-                                            #$output)))
+                        #$version
+                        #$output
+                        #$output)))
 
-                                       ;; Install python bindings
-                                       ;; Build the source code, then copy it to the "python" output.
-                                       ;;
-                                       ;; TODO: build_pip_package includes symlinks so we must
-                                       ;; dereference them.
-                                       (let ((here (string-append (getcwd)
-                                                                  "/dist")))
-                                         (invoke
-                                          "bazel-bin/tensorflow/tools/pip_package/build_pip_package"
-                                          "--gpu" "--src" here)
-                                         (copy-recursively here
-                                                           #$output:python)))))))))
+                   ;; Install python bindings
+                   ;; Build the source code, then copy it to the "python" output.
+                   ;;
+                   ;; TODO: build_pip_package includes symlinks so we must
+                   ;; dereference them.
+                   (let ((here (string-append (getcwd)
+                                              "/dist")))
+                     (invoke
+                      "bazel-bin/tensorflow/tools/pip_package/build_pip_package"
+                      "--gpu" "--src" here)
+                     (copy-recursively here
+                                       #$output:python)))))))))
     (inputs (modify-inputs (package-inputs tensorflow)
               (replace "python-jax" python-jax-cuda)
               ;; See compatibility matrix here:
@@ -1370,9 +1377,10 @@ a delightful developer experience.")
     (home-page "https://www.tensorflow.org")
     (synopsis "Fast data loading for TensorBoard")
     (description
-     "The Tensorboard Data Server is the backend component of TensorBoard that efficiently processes
-and serves log data. It improves TensorBoard's performance by handling large-scale event files
-asynchronously, enabling faster data loading and reduced memory usage.")
+     "The Tensorboard Data Server is the backend component of TensorBoard that
+efficiently processes and serves log data.  It improves TensorBoard's
+performance by handling large-scale event files asynchronously, enabling
+faster data loading and reduced memory usage.")
     (license license:asl2.0)))
 
 ;; This package is a stop-gap that builds Tensorboard from the pre-built wheels, instead of
@@ -1421,9 +1429,10 @@ asynchronously, enabling faster data loading and reduced memory usage.")
     (home-page "https://www.tensorflow.org")
     (synopsis "TensorFlow's Visualization Toolkit")
     (description
-     "Tensorboard is a visualization toolkit for TensorFlow, designed to provide metrics tracking,
-model visualization, and performance analysis. It allows users to generate interactive dashboards
-for monitoring training progress, visualizing computational graphs, and analyzing data distributions.")
+     "Tensorboard is a visualization toolkit for TensorFlow, designed to
+provide metrics tracking, model visualization, and performance analysis.  It
+allows users to generate interactive dashboards for monitoring training
+progress, visualizing computational graphs, and analyzing data distributions.")
     (license license:asl2.0)))
 
 ;; This package provides *independent* modules that are meant to be
@@ -3199,17 +3208,10 @@ automatically differentiate native Python and NumPy functions.")
     (home-page "https://github.com/deepmind/chex")
     (synopsis "Chex: Testing made fun, in JAX!")
     (description
-     "Chex is a library of utilities for helping to write
-reliable JAX code.  This includes utils to help:
-
-@itemize
-@item Instrument your code (e.g. assertions)
-@item Debug (e.g. transforming @code{pmaps} in @code{vmaps} within a
-  context manager).
-@item Test JAX code across many @code{variants} (e.g. jitted vs
-  non-jitted).
-@end itemize
-")
+     "Chex is a library of utilities for helping to write reliable JAX code.
+It helps to instrument code (e.g. assertions), to debug (e.g. transforming
+@code{pmaps} in @code{vmaps} within a context manager), and to test JAX code
+across many @code{variants} (e.g. jitted vs. non-jitted).")
     (license license:asl2.0)))
 
 (define-public python-chex-cuda
@@ -3839,9 +3841,9 @@ and common image transformations for computer vision.")
 backpropagation.")
     (description
      "This library provides ordinary differential equation (ODE) solvers
-implemented in PyTorch. Backpropagation through ODE solutions is supported using
-the adjoint method for constant memory cost. For usage of ODE solvers in deep
-learning applications.
+implemented in PyTorch.  Backpropagation through ODE solutions is supported
+using the adjoint method for constant memory cost.  For usage of ODE solvers
+in deep learning applications.
 
 As the solvers are implemented in PyTorch, algorithms in this repository are
 fully supported to run on the GPU.")
@@ -4153,8 +4155,7 @@ downloads disabled for reproducible, network-free builds.")
                          python-setuptools-scm
                          python-wheel))
     (home-page "https://github.com/alexmojaki/eval_type_backport")
-    (synopsis
-     "Like `typing._eval_type`, but lets older Python versions use newer typing features.")
+    (synopsis "Backport of newer typing features for older Python versions")
     (description
      "Like `typing._eval_type`, but lets older Python versions use newer typing
 features.")
@@ -4353,8 +4354,7 @@ CUDNN, cuSPARSELt, cuDSS, and cuFile support.")))
     (propagated-inputs (list python-pytorch))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/lucidrains/ema-pytorch")
-    (synopsis
-     "Easy way to keep track of exponential moving average version of your pytorch module")
+    (synopsis "Keep track of the exponential moving average of a PyTorch module")
     (description
      "Easy way to keep track of exponential moving average version of your pytorch
 module.")
@@ -4496,9 +4496,10 @@ module.")
     (home-page "https://github.com/meta-pytorch/torchcodec")
     (synopsis "A video decoder for PyTorch")
     (description
-     "TorchCodec provides high-performance video and audio decoding and encoding
-primitives for PyTorch. It builds C++ extensions that link against FFmpeg and
-optionally CUDA, and exposes Python APIs for efficient media processing.")
+     "TorchCodec provides high-performance video and audio decoding and
+encoding primitives for PyTorch.  It builds C++ extensions that link against
+FFmpeg and optionally CUDA, and exposes Python APIs for efficient media
+processing.")
     (license license:bsd-3)))
 
 (define-public python-pesq
@@ -4666,7 +4667,8 @@ processing research to evaluate the quality of processed speech.")
     (arguments
      '(#:tests? #f ;Tests require pytest and other test dependencies
        #:phases (modify-phases %standard-phases
-                  (delete 'sanity-check)))) ;Skip due to omegaconf also using different antlr
+                  ;; Skip due to omegaconf also using different antlr.
+                  (delete 'sanity-check))))
     (native-inputs (list python-setuptools python-wheel icedtea antlr4))
     (propagated-inputs (list python-antlr4-python3-runtime-4.9
                              python-omegaconf-2.2 python-packaging))
@@ -4751,8 +4753,7 @@ easily get the perfect configuration for each run.")
     (propagated-inputs (list python-pytorch))
     (native-inputs (list pybind11 python-setuptools python-wheel))
     (home-page "https://github.com/patrick-kidger/signatory")
-    (synopsis
-     "Differentiable computations of the signature and logsignature transforms, on both CPU and GPU.")
+    (synopsis "Differentiable signature and logsignature transforms on CPU and GPU")
     (description
      "Differentiable computations of the signature and logsignature transforms, on
 both CPU and GPU.")
@@ -4854,8 +4855,7 @@ both CPU and GPU.")
     (propagated-inputs (list python-pytorch python-torchdiffeq python-torchsde))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/patrick-kidger/torchcde")
-    (synopsis
-     "Differentiable controlled differential equation solvers for PyTorch with GPU support and memory-efficient adjoint backpropagation.")
+    (synopsis "Differentiable controlled differential equation solvers for PyTorch")
     (description
      "Differentiable controlled differential equation solvers for @code{PyTorch} with
 GPU support and memory-efficient adjoint backpropagation.")
@@ -5147,90 +5147,86 @@ GPU support and memory-efficient adjoint backpropagation.")
                 #t))))))
     (inputs (list (list "glfw" glfw)
                   (list "gcc:lib" gcc "lib")))
-    (native-inputs (append (list (list "cmake" cmake-minimal)
-                                 (list "pkg-config" pkg-config)
-                                 (list "ninja" ninja)
-                                 (list "patchelf" patchelf)
-                                 (list "imagemagick" imagemagick))
-                           ;; Vendored third-party sources for FetchContent.
-                           (list (list "lodepng-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/lvandeve/lodepng.git")
-                                                             (commit
-                                                              "17d08dd26cac4d63f43af217ebd70318bfb8189c")))
-                                         (file-name (git-file-name "lodepng"
-                                                                   "git"))
-                                         (sha256 (base32
-                                                  "1703khw3j5v6qk989c6in96rpvvkayriywspxwwayqr5dpc3jz5y"))))
-                                 (list "tinyxml2-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/leethomason/tinyxml2.git")
-                                                             (commit
-                                                              "e6caeae85799003f4ca74ff26ee16a789bc2af48")))
-                                         (file-name (git-file-name "tinyxml2"
-                                                                   "git"))
-                                         (sha256 (base32
-                                                  "0s4r3ysc8zbahhpl6sd8rqlzid6v52qm5c9kpmsp3mgzbrd4b48s"))))
-                                 (list "tinyobjloader-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/tinyobjloader/tinyobjloader.git")
-                                                             (commit
-                                                              "1421a10d6ed9742f5b2c1766d22faa6cfbc56248")))
-                                         (file-name (git-file-name
-                                                     "tinyobjloader" "git"))
-                                         (sha256 (base32
-                                                  "03gbssdx9wd08fj7yq55031988d5zzlhmz4l8bj2a2lgymxqsggp"))))
-                                 (list "libccd-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/danfis/libccd.git")
-                                                             (commit
-                                                              "7931e764a19ef6b21b443376c699bbc9c6d4fba8")))
-                                         (file-name (git-file-name "libccd"
-                                                                   "git"))
-                                         (sha256 (base32
-                                                  "0sfmn5pd7k5kyhbxnd689xmsa5v843r7sska96dlysqpljd691jc"))))
-                                 (list "qhull-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/qhull/qhull.git")
-                                                             (commit
-                                                              "62ccc56af071eaa478bef6ed41fd7a55d3bb2d80")))
-                                         (file-name (git-file-name "qhull"
-                                                                   "git"))
-                                         (sha256 (base32
-                                                  "1z205prkzx63z3cps8s0h6hb2j9phly479v2ymasrz8b9ns4g34h"))))
-                                 (list "trianglemeshdistance-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/InteractiveComputerGraphics/TriangleMeshDistance.git")
-                                                             (commit
-                                                              "2cb643de1436e1ba8e2be49b07ec5491ac604457")))
-                                         (file-name (git-file-name
-                                                     "TriangleMeshDistance"
-                                                     "git"))
-                                         (sha256 (base32
-                                                  "15ys0d2c08d57q4qk8dxpx9fg0hnhczjwrwx81a4m7afm90gqvx8"))))
-                                 (list "marchingcubecpp-src"
-                                       (origin
-                                         (method git-fetch)
-                                         (uri (git-reference (url
-                                                              "https://github.com/aparis69/MarchingCubeCpp.git")
-                                                             (commit
-                                                              "f03a1b3ec29b1d7d865691ca8aea4f1eb2c2873d")))
-                                         (file-name (git-file-name
-                                                     "MarchingCubeCpp" "git"))
-                                         (sha256 (base32
-                                                  "077hgjd1w0nmxladjv9zmyv11pcryxkaqd32akpca0s9bb9a4izp")))))))
+    (native-inputs
+     (append
+      (list (list "cmake" cmake-minimal)
+            (list "pkg-config" pkg-config)
+            (list "ninja" ninja)
+            (list "patchelf" patchelf)
+            (list "imagemagick" imagemagick))
+      ;; Vendored third-party sources for FetchContent.
+      (list
+       (list "lodepng-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/lvandeve/lodepng.git")
+                     (commit "17d08dd26cac4d63f43af217ebd70318bfb8189c")))
+               (file-name (git-file-name "lodepng" "git"))
+               (sha256
+                (base32
+                 "1703khw3j5v6qk989c6in96rpvvkayriywspxwwayqr5dpc3jz5y"))))
+       (list "tinyxml2-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/leethomason/tinyxml2.git")
+                     (commit "e6caeae85799003f4ca74ff26ee16a789bc2af48")))
+               (file-name (git-file-name "tinyxml2" "git"))
+               (sha256
+                (base32
+                 "0s4r3ysc8zbahhpl6sd8rqlzid6v52qm5c9kpmsp3mgzbrd4b48s"))))
+       (list "tinyobjloader-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/tinyobjloader/tinyobjloader.git")
+                     (commit "1421a10d6ed9742f5b2c1766d22faa6cfbc56248")))
+               (file-name (git-file-name "tinyobjloader" "git"))
+               (sha256
+                (base32
+                 "03gbssdx9wd08fj7yq55031988d5zzlhmz4l8bj2a2lgymxqsggp"))))
+       (list "libccd-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/danfis/libccd.git")
+                     (commit "7931e764a19ef6b21b443376c699bbc9c6d4fba8")))
+               (file-name (git-file-name "libccd" "git"))
+               (sha256
+                (base32
+                 "0sfmn5pd7k5kyhbxnd689xmsa5v843r7sska96dlysqpljd691jc"))))
+       (list "qhull-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/qhull/qhull.git")
+                     (commit "62ccc56af071eaa478bef6ed41fd7a55d3bb2d80")))
+               (file-name (git-file-name "qhull" "git"))
+               (sha256
+                (base32
+                 "1z205prkzx63z3cps8s0h6hb2j9phly479v2ymasrz8b9ns4g34h"))))
+       (list "trianglemeshdistance-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url (string-append "https://github.com/InteractiveComputerGraphics/"
+                                         "TriangleMeshDistance.git"))
+                     (commit "2cb643de1436e1ba8e2be49b07ec5491ac604457")))
+               (file-name (git-file-name "TriangleMeshDistance" "git"))
+               (sha256
+                (base32
+                 "15ys0d2c08d57q4qk8dxpx9fg0hnhczjwrwx81a4m7afm90gqvx8"))))
+       (list "marchingcubecpp-src"
+             (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/aparis69/MarchingCubeCpp.git")
+                     (commit "f03a1b3ec29b1d7d865691ca8aea4f1eb2c2873d")))
+               (file-name (git-file-name "MarchingCubeCpp" "git"))
+               (sha256
+                (base32
+                 "077hgjd1w0nmxladjv9zmyv11pcryxkaqd32akpca0s9bb9a4izp")))))))
     (synopsis "MuJoCo physics simulator (C/C++ library)")
     (description
      "MuJoCo (Multi-Joint dynamics with Contact) is a physics engine for
@@ -5262,8 +5258,7 @@ models; examples and Python bindings are not built.")
                          python-setuptools
                          python-wheel))
     (home-page "https://github.com/Farama-Foundation/Gymnasium")
-    (synopsis
-     "A standard API for reinforcement learning and a diverse set of reference environments (formerly Gym).")
+    (synopsis "Standard API for reinforcement learning and reference environments")
     (description
      "This package provides a standard API for reinforcement learning and a diverse
 set of reference environments (formerly Gym).")
@@ -5714,13 +5709,15 @@ environments.")
        ("rules-cc"
         ,(origin
            (method url-fetch)
-           (uri "https://github.com/bazelbuild/rules_cc/releases/download/0.0.2/rules_cc-0.0.2.tar.gz")
+           (uri (string-append "https://github.com/bazelbuild/rules_cc/"
+                               "releases/download/0.0.2/rules_cc-0.0.2.tar.gz"))
            (sha256
             (base32 "1qkxprimrigf1jyhmhlcmwrhsfpdacpcggqyw8nmrs5caw4z9gsq"))))
        ("rules-java"
         ,(origin
            (method url-fetch)
-           (uri "https://github.com/bazelbuild/rules_java/releases/download/5.5.1/rules_java-5.5.1.tar.gz")
+           (uri (string-append "https://github.com/bazelbuild/rules_java/"
+                               "releases/download/5.5.1/rules_java-5.5.1.tar.gz"))
            (sha256
             (base32 "1q4jyx4c4mb8whgwhwxlslp32avcd8wfnwn4qrxww6r5vhs8zf3k"))))
        ("python-setuptools" ,python-setuptools)))
@@ -6726,10 +6723,10 @@ library.")
     (build-system pyproject-build-system)
     (native-inputs (list python-setuptools python-setuptools-git-versioning
                          python-wheel))
-    (home-page #f)
+    (home-page "https://github.com/geopozo/logistro")
     (synopsis "Simple wrapper over logging for a couple basic features")
     (description "Simple wrapper over logging for a couple basic features.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-choreographer
   (package
@@ -6745,10 +6742,10 @@ library.")
     (propagated-inputs (list python-logistro python-simplejson))
     (native-inputs (list python-setuptools python-setuptools-git-versioning
                          python-wheel))
-    (home-page #f)
+    (home-page "https://github.com/plotly/choreographer")
     (synopsis "Devtools Protocol implementation for chrome.")
     (description "Devtools Protocol implementation for chrome.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-kaleido
   (package
@@ -6784,10 +6781,10 @@ library.")
                          python-pytest
                          python-pytest-asyncio
                          python-plotly))
-    (home-page #f)
+    (home-page "https://github.com/plotly/Kaleido")
     (synopsis "Plotly graph export library")
     (description "Plotly graph export library.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-optuna
   (package
@@ -6822,11 +6819,11 @@ library.")
                          python-setuptools
                          python-pytorch
                          python-wheel))
-    (home-page #f)
+    (home-page "https://optuna.org")
     (synopsis "A hyperparameter optimization framework")
     (description
      "This package provides a hyperparameter optimization framework.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-webdataset
   (package
@@ -6886,12 +6883,12 @@ library.")
                          python-typer
                          python-types-pyyaml
                          python-wheel))
-    (home-page #f)
+    (home-page "https://github.com/webdataset/webdataset")
     (synopsis
      "High performance storage and I/O for deep learning and data processing.")
     (description
      "High performance storage and I/O for deep learning and data processing.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-webdataset-cuda
   (package
@@ -7394,8 +7391,9 @@ library.")
                          python-setuptools
                          python-wheel))
     (home-page "https://github.com/skorch-dev/skorch")
-    (synopsis "scikit-learn compatible neural network library for pytorch")
-    (description "scikit-learn compatible neural network library for pytorch.")
+    (synopsis "Scikit-learn compatible neural network library for PyTorch")
+    (description
+     "Scikit-learn compatible neural network library for PyTorch.")
     (license license:bsd-3)))
 
 (define-public python-pytorch-msssim
@@ -7474,7 +7472,10 @@ library.")
     (description
      "This package provides a @code{PyTorch} library and evaluation platform for
 end-to-end compression research.")
-    (license #f)))
+    (license (license:non-copyleft
+              (string-append "https://github.com/InterDigitalInc/CompressAI"
+                             "/blob/master/LICENSE")
+              "BSD 3-Clause Clear License"))))
 
 (define-public python-torchinfo
   (package
@@ -7584,8 +7585,7 @@ end-to-end compression research.")
                              python-yacs))
     (native-inputs (list python-setuptools python-wheel python-pytest))
     (home-page "https://github.com/facebookresearch/fvcore")
-    (synopsis
-     "Collection of common code shared among different research projects in FAIR computer vision team")
+    (synopsis "Common code shared among FAIR computer vision research projects")
     (description
      "Collection of common code shared among different research projects in FAIR
 computer vision team.")
@@ -7642,7 +7642,8 @@ computer vision team.")
     (arguments
      '(#:tests? #f
        #:phases (modify-phases %standard-phases
-                  (delete 'sanity-check)))) ;Skip because matplotlib requires numpy<2,>=1.21
+                  ;; Skip because matplotlib requires numpy<2,>=1.21.
+                  (delete 'sanity-check))))
     (propagated-inputs (list python-joblib python-matplotlib python-numpy
                              python-scikit-learn python-scipy))
     (native-inputs (list python-flake8 python-pytest python-seaborn
@@ -7668,8 +7669,7 @@ computer vision team.")
     (propagated-inputs (list python-numpy))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://www.teuniz.net/edflib_python/")
-    (synopsis
-     "Library to read/write EDF+/BDF+ files written in pure Python by the same author as the original EDFlib.")
+    (synopsis "Read and write EDF+/BDF+ files in pure Python")
     (description
      "Library to read/write EDF+/BDF+ files written in pure Python by the same author
 as the original EDFlib.")
@@ -7707,7 +7707,8 @@ as the original EDFlib.")
     (arguments
      '(#:tests? #f
        #:phases (modify-phases %standard-phases
-                  (delete 'sanity-check)))) ;Skip because matplotlib requires numpy<2,>=1.21
+                  ;; Skip because matplotlib requires numpy<2,>=1.21.
+                  (delete 'sanity-check))))
     (propagated-inputs (list python-coverage
                              python-edfio
                              python-edflib
@@ -7761,8 +7762,7 @@ as the original EDFlib.")
                          python-pytorch-lightning
                          python-scikit-learn))
     (home-page "https://github.com/DiffEqML/torchdyn")
-    (synopsis
-     "A PyTorch library entirely dedicated to neural differential equations, implicit models and related numerical methods.")
+    (synopsis "PyTorch library for neural differential equations")
     (description
      "This package provides a @code{PyTorch} library entirely dedicated to neural
 differential equations, implicit models and related numerical methods.")

@@ -2,7 +2,6 @@
   #:use-module ((gnu packages regex) #:select (oniguruma))
   #:use-module ((guix licenses)
                 #:prefix license:)
-  #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages check)
   #:use-module (gnu packages cmake)
@@ -15,7 +14,6 @@
   #:use-module (gnu packages sphinx)
   #:use-module (gnu packages databases)
   #:use-module (gnu packages image)
-  #:use-module (gnu packages graphics)
   #:use-module (gnu packages machine-learning)
   #:use-module (gnu packages monitoring)
   #:use-module (gnu packages time)
@@ -35,8 +33,6 @@
   #:use-module (gnu packages rpc)
   #:use-module (gnu packages serialization)
   #:use-module (gnu packages web)
-  #:use-module (gnu packages image-processing)
-  #:use-module (gnu packages commencement)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages jupyter)
   #:use-module (gnu packages java)
@@ -45,13 +41,10 @@
   #:use-module (gnu packages gl)
   #:use-module (gnu packages video)
   #:use-module (gnu packages game-development)
-  #:use-module (gnu packages gcc)
-  #:use-module (gnu packages elf)
   #:use-module (gnu packages audio)
   #:use-module (gnu packages statistics)
   #:use-module (guix build-system trivial)
   #:use-module (guix build-system cargo)
-  #:use-module (guix build-system node)
   #:use-module (gnu packages node)
   #:use-module ((guix build-system python)
                 #:hide (pypi-uri))
@@ -62,11 +55,8 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (myguix packages java-pqrs)
-  #:use-module ((myguix packages rust-crates-pqrs)
-                #:select (lookup-myguix-cargo-inputs))
   #:use-module ((myguix utils)
-                #:select (myguix-cargo-inputs))
-  #:use-module (myguix build-system binary))
+                #:select (myguix-cargo-inputs)))
 
 (define (decord-package)
   (module-ref (resolve-interface '(myguix packages video))
@@ -115,7 +105,8 @@
     (arguments
      (list
       #:tests? #f
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -165,7 +156,9 @@
     (synopsis "Simple bencode parser (for Python 2, Python 3 and PyPy)")
     (description
      "Simple bencode parser (for Python 2, Python 3 and @code{PyPy}).")
-    (license #f)))
+    (license (license:fsf-free
+              "https://www.gnu.org/licenses/license-list.html#bittorrent"
+              "BitTorrent Open Source License 1.1"))))
 
 (define-public python-academictorrents
   (package
@@ -221,7 +214,7 @@
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/kermitt2/grobid_client_python")
     (synopsis "Simple python client for GROBID REST services")
-    (description "Simple python client for GROBID REST services")
+    (description "Simple Python client for GROBID REST services.")
     (license license:asl2.0)))
 
 (define-public python-openalexapi
@@ -241,8 +234,8 @@
     (inputs (list python-requests python-pydantic python-purl))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/dpriskorn/OpenAlexAPI")
-    (synopsis "Libray for accessing the OpenAlex API")
-    (description "Libray for accessing the @code{OpenAlex} API")
+    (synopsis "Library for accessing the OpenAlex API")
+    (description "Library for accessing the @code{OpenAlex} API.")
     (license license:gpl3+)))
 
 (define-public python-pyalex
@@ -263,7 +256,7 @@
                          python-wheel))
     (home-page "")
     (synopsis "Python interface to the OpenAlex database")
-    (description "Python interface to the @code{OpenAlex} database")
+    (description "Python interface to the @code{OpenAlex} database.")
     (license license:expat)))
 
 (define-public python-decord
@@ -294,12 +287,19 @@
     (inputs (list python-numpy))
     (native-inputs (list (decord-package) python-setuptools))
     (home-page "https://github.com/dmlc/decord")
-    (synopsis
-     "@code{Decord} is a reverse procedure of @code{Record}. It provides convenient video slicing methods based on a thin wrapper on top of hardware accelerated video decoders, e.g. 1) FFMPEG/LibAV, 2) NVIDEA Codecs, 3) Intel Codecs")
+    (synopsis "Efficient video loader for deep learning")
     (description
-     "@code{Decord} was designed to handle awkward video shuffling experience in order to provide smooth experiences similar to random image loader for deep learning.
+     "@code{Decord} was designed to handle awkward video shuffling experience
+in order to provide smooth experiences similar to random image loader for deep
+learning.
 
-@code{Decord} is also able to decode audio from both video and audio files. One can slice video and audio together to get a synchronized result; hence providing a one-stop solution for both video and audio decoding.")
+@code{Decord} is also able to decode audio from both video and audio files.
+One can slice video and audio together to get a synchronized result; hence
+providing a one-stop solution for both video and audio decoding.
+
+@code{Decord} is a reverse procedure of @code{Record}.  It provides convenient
+video slicing methods based on a thin wrapper on top of hardware accelerated
+video decoders, e.g. FFmpeg/LibAV, NVIDIA codecs and Intel codecs.")
     (license license:asl2.0)))
 
 (define-public python-jupyterlab
@@ -344,6 +344,7 @@
     (description
      "MkDocs extension that inspects a @code{mkdocs.yml} configuration and
 lists the plugin and theme dependencies.")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-jupyter
@@ -410,6 +411,7 @@ lists the plugin and theme dependencies.")
     (description
      "MkDocs is a fast, simple static site generator geared towards
 building project documentation with Markdown and a single YAML configuration file.")
+    (properties '((hidden? . #t)))
     (license license:bsd-2)))
 
 (define-public python-mkdocs-material-extensions-next
@@ -674,8 +676,8 @@ classes can also be supported by manually registering converters.")
     (synopsis
      "A pythonic generic language server (pronounced like 'pie glass')")
     (description
-     "This package provides a pythonic generic language server (pronounced like pie
-glass')")
+     "This package provides a pythonic generic language server (pronounced like
+@samp{pie glass}).")
     (license license:asl2.0)))
 
 (define-public python-docstring-to-markdown
@@ -692,7 +694,8 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/python-lsp/docstring-to-markdown")
     (synopsis "On the fly conversion of Python docstrings to markdown")
-    (description "On the fly conversion of Python docstrings to markdown")
+    (description "On the fly conversion of Python docstrings to Markdown.")
+    (properties '((hidden? . #t)))
     (license license:lgpl2.1)))
 
 (define-public python-jedi-language-server
@@ -717,7 +720,7 @@ glass')")
       #:tests? #f))
     (home-page "https://github.com/pappasam/jedi-language-server")
     (synopsis "A language server for Jedi!")
-    (description "This package provides a language server for Jedi!")
+    (description "This package provides a language server for Jedi.")
     (license license:expat)))
 
 (define-public python-free-proxy
@@ -735,7 +738,7 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/jundymek/free-proxy")
     (synopsis "Proxy scraper for further use")
-    (description "Proxy scraper for further use")
+    (description "Proxy scraper for further use.")
     (license license:expat)))
 
 (define-public python-fake-useragent
@@ -754,7 +757,7 @@ glass')")
                              python-importlib-resources))
     (home-page "")
     (synopsis "Up-to-date simple useragent faker with real world database")
-    (description "Up-to-date simple useragent faker with real world database")
+    (description "Up-to-date simple useragent faker with real world database.")
     (license license:asl2.0)))
 
 (define-public python-bibtexparser-1
@@ -792,7 +795,7 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/python/typeshed")
     (synopsis "Typing stubs for tqdm")
-    (description "Typing stubs for tqdm")
+    (description "Typing stubs for tqdm.")
     (license license:asl2.0)))
 
 (define-public python-types-simplejson
@@ -809,7 +812,7 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/python/typeshed")
     (synopsis "Typing stubs for simplejson")
-    (description "Typing stubs for simplejson")
+    (description "Typing stubs for simplejson.")
     (license license:asl2.0)))
 
 (define-public python-types-pyyaml
@@ -826,7 +829,7 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/python/typeshed")
     (synopsis "Typing stubs for PyYAML")
-    (description "Typing stubs for @code{PyYAML}")
+    (description "Typing stubs for @code{PyYAML}.")
     (license license:asl2.0)))
 
 (define-public python-pfzy
@@ -846,7 +849,7 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/kazhala/pfzy")
     (synopsis "Python port of the fzy fuzzy string matching algorithm")
-    (description "Python port of the fzy fuzzy string matching algorithm")
+    (description "Python port of the fzy fuzzy string matching algorithm.")
     (license license:expat)))
 
 (define-public python-inquirerpy
@@ -869,10 +872,10 @@ glass')")
     (native-inputs (list python-poetry-core python-pytest
                          python-prompt-toolkit python-pfzy))
     (home-page "https://github.com/kazhala/InquirerPy")
-    (synopsis
-     "Python port of Inquirer.js (A collection of common interactive command-line user interfaces)")
+    (synopsis "Python port of Inquirer.js")
     (description
-     "Python port of Inquirer.js (A collection of common interactive command-line user interfaces)")
+     "This package provides a Python port of Inquirer.js, a collection of
+common interactive command-line user interfaces.")
     (license license:expat)))
 
 (define-public python-ffmpy
@@ -892,7 +895,7 @@ glass')")
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/Ch00k/ffmpy")
     (synopsis "A simple Python wrapper for ffmpeg")
-    (description "This package provides a simple Python wrapper for ffmpeg")
+    (description "This package provides a simple Python wrapper for ffmpeg.")
     (license license:expat)))
 
 (define-public python-chardet
@@ -953,8 +956,7 @@ glass')")
                          python-setuptools
                          python-wheel))
     (home-page "https://github.com/tantale/deprecated")
-    (synopsis
-     "Python @deprecated decorator to deprecate old python classes, functions or methods.")
+    (synopsis "Python decorator to deprecate old classes, functions or methods")
     (description
      "Python @@deprecated decorator to deprecate old python classes, functions or
 methods.")
@@ -978,6 +980,7 @@ methods.")
     (home-page "https://python-future.org")
     (synopsis "Clean single-source support for Python 3 and 2")
     (description "Clean single-source support for Python 3 and 2.")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-distro
@@ -1005,6 +1008,7 @@ It is the recommended replacement for Python's original
 `platform.linux_distribution` function (which will be removed in Python 3.8).
 @code{distro} also provides a command-line interface to output the platform
 information in various formats.")
+    (properties '((hidden? . #t)))
     (license license:asl2.0)))
 
 (define-public python-bibtexparser
@@ -1053,10 +1057,10 @@ information in various formats.")
     (propagated-inputs (list python-pyparsing python-pylatexenc))
     (native-inputs (list python-future))
     (home-page "https://github.com/nipunsadvilkar/pySBD")
-    (synopsis
-     "pySBD - python Sentence Boundary Disambiguation (SBD) - is a rule-based sentence boundary detection module that works out-of-the-box.")
+    (synopsis "Rule-based sentence boundary detection module")
     (description
-     "pySBD - python Sentence Boundary Disambiguation (SBD) - is a rule-based sentence boundary detection module that works out-of-the-box.")
+     "pySBD - python Sentence Boundary Disambiguation (SBD) - is a rule-based
+sentence boundary detection module that works out-of-the-box.")
     (license (list license:bsd-3 license:lgpl3))))
 
 (define-public python-pybind11
@@ -1159,8 +1163,7 @@ information in various formats.")
                 (("Programming Language :: Python :: 3.13")
                  "Programming Language :: Python :: 3.12")))))))
     (home-page "https://github.com/BoboTiG/python-mss")
-    (synopsis
-     "An ultra fast cross-platform multiple screenshots module in pure python using ctypes.")
+    (synopsis "Ultra fast cross-platform screenshots module in pure Python")
     (description
      "An ultra fast cross-platform multiple screenshots module in pure python using
 ctypes.")
@@ -1191,11 +1194,10 @@ ctypes.")
                       (native-inputs (list python-setuptools python-wheel
                                            python-pytest))
                       (home-page "https://github.com/aaugustin/websockets")
-                      (synopsis
-                       "Python implementation of the WebSocket Protocol (RFC 6455 & 7692)")
+                      (synopsis "WebSocket Protocol implementation (RFC 6455 & 7692)")
                       (description
-                       "@code{websockets} is a library for building WebSocket servers and clients
-in Python with a focus on correctness and simplicity.
+                       "@code{websockets} is a library for building WebSocket
+servers and clients in Python with a focus on correctness and simplicity.
 
 Built on top of @code{asyncio}, Python's standard asynchronous I/O framework,
 it provides an elegant coroutine-based API.")
@@ -1224,16 +1226,24 @@ it provides an elegant coroutine-based API.")
       (home-page "https://github.com/ultrafunkamsterdam/nodriver")
       (synopsis "Browser automation without webdriver based Selenium")
       (description
-       "This package provides next level webscraping and browser automation using a relatively simple interface.
+       "This package provides next level webscraping and browser automation
+using a relatively simple interface.
 @itemize
-@item This is the official successor of the Undetected-Chromedriver python package.
+@item This is the official successor of the Undetected-Chromedriver python
+package.
 @item No more webdriver, no more selenium
 @end itemize
-Direct communication provides even better resistance against web applicatinon firewalls (WAF’s), while performance gets a massive boost. This module is, contrary to undetected-chromedriver, fully asynchronous.
-What makes this package different from other known packages, is the optimization to stay undetected for most anti-bot solutions.
-Another focus point is usability and quick prototyping, so expect a lot to work -as is- , with most method parameters having best practice defaults. Using 1 or 2 lines, this is up and running, providing best practice config by default.
-While usability and convenience is important. It’s also easy to fully customizable everything using the entire array of CDP domains, methods and events available.
-Some features:
+Direct communication provides even better resistance against web applicatinon
+firewalls (WAF’s), while performance gets a massive boost.  This module is,
+contrary to undetected-chromedriver, fully asynchronous.  What makes this
+package different from other known packages, is the optimization to stay
+undetected for most anti-bot solutions.  Another focus point is usability and
+quick prototyping, so expect a lot to work -as is- , with most method
+parameters having best practice defaults.  Using 1 or 2 lines, this is up and
+running, providing best practice config by default.  While usability and
+convenience is important.  It’s also easy to fully customizable everything
+using the entire array of CDP domains, methods and events available.  Some
+features:
 @itemize
 @item A blazing fast undetected chrome (-ish) automation library
 @item No chromedriver binary or Selenium dependency
@@ -1241,10 +1251,16 @@ Some features:
 @item Up and running in 1 line of code*
 @item uses fresh profile on each run, cleans up on exit
 @item save and load cookies to file to not repeat tedious login steps
-@item smart element lookup, by selector or text, including iframe content. this could also be used as wait condition for a element to appear, since it will retry for the duration of until found. single element lookup by text using tab.find(), accepts a best_match flag, which will not naively return the first match, but will match candidates by closest matching text length.
+@item smart element lookup, by selector or text, including iframe content.
+this could also be used as wait condition for a element to appear, since it
+will retry for the duration of until found. single element lookup by text
+using tab.find(), accepts a best_match flag, which will not naively return the
+first match, but will match candidates by closest matching text length.
 @item descriptive __repr__ for elements, which represent the element as html
-@item utility function to convert a running undetected_chromedriver.Chrome instance to a nodriver.Browser instance and contintue from there
-@item packed with helpers and utility methods for most used and important operations
+@item utility function to convert a running undetected_chromedriver.Chrome
+instance to a nodriver.Browser instance and contintue from there
+@item packed with helpers and utility methods for most used and important
+operations
 @end itemize")
       (license license:agpl3))))
 
@@ -1281,7 +1297,9 @@ implementation of the Earth Mover's Distance.")
     (build-system python-build-system)
     (home-page "http://morpho.aalto.fi")
     (synopsis "Morfessor")
-    (description "Morfessor")
+    (description
+     "Morfessor is a tool for unsupervised morphological segmentation of words
+into sub-word units.")
     (license license:bsd-3)))
 
 (define-public pybind11-2.6.1
@@ -1325,7 +1343,9 @@ implementation of the Earth Mover's Distance.")
     (propagated-inputs (list python-numpy python-psutil pybind11-2.6.1))
     (home-page "https://github.com/nmslib/nmslib")
     (synopsis "Non-Metric Space Library (NMSLIB)")
-    (description "Non-Metric Space Library (NMSLIB)")
+    (description
+     "Non-Metric Space Library (NMSLIB) is an efficient similarity search
+library and a toolkit for the evaluation of similarity search methods.")
     (license license:asl2.0)))
 
 ;; This package bundles 'multibuild'.
@@ -1421,14 +1441,18 @@ community.")
       (home-page "https://github.com/zaytoun/scihub.py")
       (synopsis "Unofficial scihub API")
       (description
-       "@code{scihub.py} is an unofficial API for Sci-hub. @code{scihub.py} can search for papers on Google Scholars and download papers from Sci-hub.
-It can be imported independently or used from the command-line. If you believe in open access to scientific papers, please donate to Sci-Hub. Features:
+       "@code{scihub.py} is an unofficial API for Sci-hub.  @code{scihub.py}
+can search for papers on Google Scholars and download papers from Sci-hub.  It
+can be imported independently or used from the command-line.  If you believe
+in open access to scientific papers, please donate to Sci-Hub.  Features:
 @itemize
 @item Download specific articles directly or via Sci-hub.
-@item Download a collection of articles by passing in file of article identifiers.
+@item Download a collection of articles by passing in file of article
+identifiers.
 @item Search for articles on Google Scholars and download them
 @end itemize
-Note: A known limitation of scihub.py is that captchas show up every now and then, blocking any searches or downloads.")
+Note: A known limitation of scihub.py is that captchas show up every now and
+then, blocking any searches or downloads.")
       (license license:expat))))
 
 (define-public python-jose
@@ -1705,10 +1729,17 @@ parallelism.")))
                              python-typer))
     (native-inputs (list python-hatchling))
     (home-page "https://mlco2.github.io/codecarbon")
-    (synopsis
-     "Estimate and track carbon emissions from your computer, quantify and analyze their impact.")
+    (synopsis "Estimate and track carbon emissions from your computer")
     (description
-     "CodeCarbon started with a quite simple question: What is the carbon emission impact of my computer program? We found some global data like computing currently represents roughly 0.5% of the world’s energy consumption but nothing on our individual/organisation level impact. At CodeCarbon, we believe, along with Niels Bohr, that Nothing exists until it is measured. So we found a way to estimate how much CO2 we produce while running our code. How? We created a Python package that estimates your hardware electricity power consumption (GPU + CPU + RAM) and we apply to it the carbon intensity of the region where the computing is done.")
+     "CodeCarbon started with a quite simple question: What is the carbon
+emission impact of my computer program?  We found some global data like
+computing currently represents roughly 0.5% of the world’s energy consumption
+but nothing on our individual/organisation level impact.  At CodeCarbon, we
+believe, along with Niels Bohr, that Nothing exists until it is measured.  So
+we found a way to estimate how much CO2 we produce while running our code.
+How?  We created a Python package that estimates your hardware electricity
+power consumption (GPU + CPU + RAM) and we apply to it the carbon intensity of
+the region where the computing is done.")
     (license license:expat)))
 
 (define-public python-alexify
@@ -1733,9 +1764,11 @@ parallelism.")))
     (synopsis
      "CLI tool and Python library for adding OpenAlex metadata to BibTeX files.")
     (description
-     "@code{alexify} is a command-line tool and Python library that helps you enrich your BibTeX files with metadata from @url{https://openalex.org/,OpenAlex}. It
-  automates the process of matching entries by Title and/or DOI, retrieving corresponding OpenAlex IDs, and optionally fetching detailed JSON metadata about those
-  works.")
+     "@code{alexify} is a command-line tool and Python library that helps you
+enrich your BibTeX files with metadata from
+@url{https://openalex.org/,OpenAlex}.  It automates the process of matching
+entries by Title and/or DOI, retrieving corresponding OpenAlex IDs, and
+optionally fetching detailed JSON metadata about those works.")
     (license license:asl2.0)))
 
 (define-public python-isosurfaces
@@ -1755,11 +1788,11 @@ parallelism.")))
     (propagated-inputs (list python-numpy))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/jared-hughes/isosurfaces")
-    (synopsis
-     "Construct isolines/isosurfaces over a 2D/3D scalar field defined by a function (not a uniform grid)")
+    (synopsis "Construct isolines and isosurfaces over a 2D/3D scalar field")
     (description
      "Construct isolines/isosurfaces over a 2D/3D scalar field defined by a function
 (not a uniform grid).")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-manimpango
@@ -1812,12 +1845,14 @@ ManimPango is internally used in Manim to render non-LaTeX text.")
   (let* ((python-pyarrow-flight (package
                                   (inherit python-pyarrow)
                                   (name "python-pyarrow-flight")
-                                  (propagated-inputs (modify-inputs (package-propagated-inputs
-                                                                     python-pyarrow)
-                                                       (replace "apache-arrow"
-                                                        apache-arrow-flight)))
+                                  (propagated-inputs
+                                   (modify-inputs (package-propagated-inputs
+                                                   python-pyarrow)
+                                     (replace "apache-arrow"
+                                       apache-arrow-flight)))
 
-                                  ;; Ensure the C++ libs are available while building wheels
+                                  ;; Ensure the C++ libs are available while
+                                  ;; building wheels
                                   (native-inputs (modify-inputs (package-native-inputs
                                                                  python-pyarrow)
                                                    (prepend
@@ -1837,7 +1872,8 @@ ManimPango is internally used in Manim to render non-LaTeX text.")
                                                        "-DCMAKE_INSTALL_RPATH="
                                                        #$output))
                                               (setenv "PYARROW_PARALLEL"
-                                                      (number->string (parallel-job-count)))
+                                                      (number->string
+                                                       (parallel-job-count)))
                                               (setenv "PYARROW_WITH_DATASET"
                                                       "1")
                                               (setenv "PYARROW_WITH_HDFS" "1")
@@ -1989,8 +2025,8 @@ ManimPango is internally used in Manim to render non-LaTeX text.")
                              python-mdit-py-plugins))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://github.com/boxed/mutmut")
-    (synopsis "mutation testing for Python 3")
-    (description "mutation testing for Python 3.")
+    (synopsis "Mutation testing for Python 3")
+    (description "Mutation testing for Python 3.")
     (license license:bsd-3)))
 
 (define-public python-pyclean
@@ -2059,13 +2095,12 @@ ManimPango is internally used in Manim to render non-LaTeX text.")
                       (delete-file "tests/test_features.py")
                       (delete-file "tests/text_area/test_languages.py")
                       #t)))))
+    ;; python-pytest-textual-snapshot is not packaged in Guix yet.
     (native-inputs (list python-poetry-core
                          python-pytest
                          python-pytest-asyncio
                          python-pytest-cov
-                         python-pytest-xdist
-                         ;; python-pytest-textual-snapshot ; Not packaged in Guix yet
-                         ))
+                         python-pytest-xdist))
     (propagated-inputs (list python-markdown-it-py python-rich
                              python-typing-extensions python-platformdirs))
     (home-page "https://github.com/Textualize/textual")
@@ -2525,7 +2560,10 @@ and YAML-based configuration files with dot-accessible dictionaries.")
     (home-page "https://github.com/moderngl/moderngl")
     (synopsis "Modern OpenGL binding for Python")
     (description
-     "ModernGL is a Python wrapper over OpenGL 3.3+ core that simplifies the creation of simple graphics applications like scientific simulations, games or user interfaces.")
+     "ModernGL is a Python wrapper over OpenGL 3.3+ core that simplifies the
+creation of simple graphics applications like scientific simulations, games or
+user interfaces.")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-pyglet
@@ -2546,7 +2584,8 @@ and YAML-based configuration files with dot-accessible dictionaries.")
     (home-page "https://pyglet.org/")
     (synopsis "Cross-platform windowing and multimedia library")
     (description
-     "pyglet is a cross-platform windowing and multimedia library for Python, intended for developing games and other visually rich applications.")
+     "pyglet is a cross-platform windowing and multimedia library for Python,
+intended for developing games and other visually rich applications.")
     (license license:bsd-3)))
 
 (define-public python-pyglm
@@ -2566,7 +2605,8 @@ and YAML-based configuration files with dot-accessible dictionaries.")
     (home-page "https://github.com/Zuzu-Typ/PyGLM")
     (synopsis "OpenGL Mathematics library for Python")
     (description
-     "PyGLM is a Python extension written in C++. GLSL + GLM = PyGLM. A mathematics library for graphics programming.")
+     "PyGLM is a Python extension written in C++.  GLSL + GLM = PyGLM.  A
+mathematics library for graphics programming.")
     (license license:zlib)))
 
 (define-public python-pyrr
@@ -2614,7 +2654,10 @@ and YAML-based configuration files with dot-accessible dictionaries.")
     (home-page "https://github.com/moderngl/moderngl-window")
     (synopsis "A cross platform utility library for ModernGL")
     (description
-     "moderngl-window is a cross platform utility library for ModernGL providing OS native window creation, resource loading, and other utility features.")
+     "moderngl-window is a cross platform utility library for ModernGL
+providing OS native window creation, resource loading, and other utility
+features.")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-mapbox-earcut
@@ -2655,7 +2698,9 @@ and YAML-based configuration files with dot-accessible dictionaries.")
     (home-page "https://github.com/rr-/screeninfo")
     (synopsis "Fetch location and size of physical screens")
     (description
-     "screeninfo is a Python library for programmatically obtaining information about the physical screens connected to the system.")
+     "screeninfo is a Python library for programmatically obtaining
+information about the physical screens connected to the system.")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-skia-pathops
@@ -2810,6 +2855,7 @@ Skia library, performing boolean operations on paths.")
      "Hatchling plugin to read project dependencies from requirements.txt")
     (description
      "Hatchling plugin to read project dependencies from requirements.txt.")
+    (properties '((hidden? . #t)))
     (license license:expat)))
 
 (define-public python-gradio-client
@@ -2889,7 +2935,8 @@ Skia library, performing boolean operations on paths.")
     (home-page "https://www.gradio.app")
     (synopsis "Build machine learning web apps in Python")
     (description
-     "Gradio is a Python library for creating customizable web interfaces for machine learning models.")
+     "Gradio is a Python library for creating customizable web interfaces for
+machine learning models.")
     (license license:asl2.0)))
 
 (define-public python-typing
@@ -3065,7 +3112,8 @@ regardless of how the configuration was created.")
        #:phases (modify-phases %standard-phases
                   (add-after 'unpack 'create-pyproject-toml
                     (lambda _
-                      ;; Create a minimal pyproject.toml since the sdist doesn't include it
+                      ;; Create a minimal pyproject.toml since the sdist doesn't
+                      ;; include it
                       (call-with-output-file "pyproject.toml"
                         (lambda (port)
                           (format port
@@ -3244,7 +3292,8 @@ setup(
     (home-page "https://github.com/pypa/build")
     (synopsis "A simple, correct Python build frontend")
     (description
-     "build is a simple, correct Python build frontend that provides a consistent interface to build packages.")
+     "build is a simple, correct Python build frontend that provides a
+consistent interface to build packages.")
     (license license:expat)))
 
 (define-public python-pydash
@@ -3329,7 +3378,8 @@ dependencies = [\"pymongo>=4.5,<5\"]
     (home-page "https://github.com/mongodb/motor/")
     (synopsis "Non-blocking MongoDB driver for Tornado and asyncio")
     (description
-     "Motor is a full-featured, non-blocking MongoDB driver for Python Tornado and asyncio applications.")
+     "Motor is a full-featured, non-blocking MongoDB driver for Python Tornado
+and asyncio applications.")
     (license license:asl2.0)))
 
 (define-public python-mongoengine
@@ -3350,7 +3400,8 @@ dependencies = [\"pymongo>=4.5,<5\"]
     (home-page "https://github.com/MongoEngine/mongoengine")
     (synopsis "Document-Object Mapper for working with MongoDB from Python")
     (description
-     "MongoEngine is a Document-Object Mapper (think ORM, but for document databases) for working with MongoDB from Python.")
+     "MongoEngine is a Document-Object Mapper (think ORM, but for document
+databases) for working with MongoDB from Python.")
     (license license:expat)))
 
 (define-public python-openalex
@@ -3411,7 +3462,8 @@ limiting, circuit breaker for resilience, and in-memory caching.")
     (build-system cargo-build-system)
     (arguments
      (list
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -3512,7 +3564,8 @@ limiting, circuit breaker for resilience, and in-memory caching.")
     (build-system cargo-build-system)
     (arguments
      (list
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -3581,7 +3634,8 @@ limiting, circuit breaker for resilience, and in-memory caching.")
     (arguments
      (list
       #:tests? #f
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -3692,8 +3746,8 @@ limiting, circuit breaker for resilience, and in-memory caching.")
     (propagated-inputs (list python-pep8 python-pytest))
     (native-inputs (list python-setuptools python-wheel))
     (home-page "https://bitbucket.org/pytest-dev/pytest-pep8")
-    (synopsis "pytest plugin to check PEP8 requirements")
-    (description "pytest plugin to check PEP8 requirements.")
+    (synopsis "Pytest plugin to check PEP8 requirements")
+    (description "Pytest plugin to check PEP8 requirements.")
     (license license:expat)))
 
 (define-public python-sox
@@ -3874,7 +3928,7 @@ Python stubs contained in the complete @code{typeshed} collection.")
     (home-page "https://asv.readthedocs.io/projects/asv-runner/en/latest/")
     (synopsis "Core Python benchmark code for ASV")
     (description "Core Python benchmark code for ASV.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-asv
   (package
@@ -3916,11 +3970,11 @@ Python stubs contained in the complete @code{typeshed} collection.")
                          python-setuptools
                          python-setuptools-scm
                          python-wheel))
-    (home-page #f)
+    (home-page "https://github.com/airspeed-velocity/asv")
     (synopsis "Airspeed Velocity: A simple Python history benchmarking tool")
     (description
      "Airspeed Velocity: A simple Python history benchmarking tool.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-diff-cover
   (package
@@ -3973,7 +4027,8 @@ code reviews.")
     (arguments
      (list
       #:tests? #f
-      #:imported-modules `(,@%cargo-build-system-modules ,@%pyproject-build-system-modules)
+      #:imported-modules `(,@%cargo-build-system-modules
+                           ,@%pyproject-build-system-modules)
       #:modules '((guix build cargo-build-system)
                   ((guix build pyproject-build-system)
                    #:prefix py:)
@@ -4012,13 +4067,12 @@ code reviews.")
       #:tests? #f))
     (propagated-inputs (list python-tomli))
     (native-inputs (list python-pdm-backend))
-    (home-page #f)
-    (synopsis
-     "pdm-build-locked is a pdm plugin to add locked packages as additional optional dependency groups to the distribution metadata")
+    (home-page "https://github.com/pdm-project/pdm-build-locked")
+    (synopsis "PDM plugin to add locked packages as optional dependency groups")
     (description
      "pdm-build-locked is a pdm plugin to add locked packages as additional optional
 dependency groups to the distribution metadata.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-unearth
   (package
@@ -4036,11 +4090,11 @@ dependency groups to the distribution metadata.")
       #:tests? #f))
     (propagated-inputs (list python-httpx python-packaging))
     (native-inputs (list python-pdm-backend python-pytest python-flask))
-    (home-page #f)
+    (home-page "https://github.com/frostming/unearth")
     (synopsis "A utility to fetch and download python packages")
     (description
      "This package provides a utility to fetch and download python packages.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-truststore
   (package
@@ -4063,10 +4117,11 @@ dependency groups to the distribution metadata.")
                          python-aiohttp
                          python-httpx
                          python-pytest-httpserver))
-    (home-page #f)
+    (home-page "https://github.com/sethmlarson/truststore")
     (synopsis "Verify certificates using native system trust stores")
     (description "Verify certificates using native system trust stores.")
-    (license #f)))
+    (properties '((hidden? . #t)))
+    (license license:expat)))
 
 (define-public python-hishel
   (package
@@ -4081,10 +4136,10 @@ dependency groups to the distribution metadata.")
     (build-system pyproject-build-system)
     (propagated-inputs (list python-msgpack python-typing-extensions))
     (native-inputs (list python-hatch-fancy-pypi-readme python-hatchling))
-    (home-page #f)
+    (home-page "https://github.com/karpetrosyan/hishel")
     (synopsis "Elegant HTTP Caching for Python")
     (description "Elegant HTTP Caching for Python.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-dep-logic
   (package
@@ -4099,11 +4154,11 @@ dependency groups to the distribution metadata.")
     (build-system pyproject-build-system)
     (propagated-inputs (list python-packaging))
     (native-inputs (list python-pdm-backend))
-    (home-page #f)
+    (home-page "https://github.com/pdm-project/dep-logic")
     (synopsis "Python dependency specifications supporting logical operations")
     (description
      "Python dependency specifications supporting logical operations.")
-    (license #f)))
+    (license license:asl2.0)))
 
 (define-public python-pdm
   (package
@@ -4145,13 +4200,13 @@ dependency groups to the distribution metadata.")
                              python-virtualenv))
     (native-inputs (list python-pdm-backend python-pdm-build-locked
                          python-pytest python-pytest-mock))
-    (home-page #f)
+    (home-page "https://github.com/pdm-project/pdm")
     (synopsis
      "A modern Python package and dependency manager supporting the latest PEP standards")
     (description
      "This package provides a modern Python package and dependency manager supporting
 the latest PEP standards.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-braceexpand
   (package
@@ -4256,10 +4311,10 @@ similar to the `wget` utility.")
                  ">=2.9.0")) #t)))))
     (propagated-inputs (list python-dateutil))
     (native-inputs (list python-setuptools python-wheel))
-    (home-page #f)
+    (home-page "https://github.com/vacanza/holidays")
     (synopsis "Open World Holidays Framework")
     (description "Open World Holidays Framework.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-toolz-for-gluonts
   (package
@@ -4276,10 +4331,10 @@ similar to the `wget` utility.")
      (list
       #:tests? #f))
     (native-inputs (list python-setuptools python-wheel python-pytest))
-    (home-page #f)
+    (home-page "https://github.com/pytoolz/toolz")
     (synopsis "List processing tools and functional utilities")
     (description "List processing tools and functional utilities.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-gluonts
   (package
@@ -4308,7 +4363,7 @@ similar to the `wget` utility.")
     (home-page "https://github.com/awslabs/gluonts/")
     (synopsis "Probabilistic time series modeling in Python.")
     (description "Probabilistic time series modeling in Python.")
-    (license #f)))
+    (license license:asl2.0)))
 
 (define-public python-mne
   (package
@@ -4334,7 +4389,7 @@ similar to the `wget` utility.")
     (home-page "https://mne.tools/")
     (synopsis "MNE-Python project for MEG and EEG data analysis.")
     (description "MNE-Python project for MEG and EEG data analysis.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-docstring-inheritance
   (package
@@ -4374,12 +4429,11 @@ similar to the `wget` utility.")
     (propagated-inputs (list python-mne python-numpy python-scipy))
     (native-inputs (list python-hatch-vcs python-hatchling))
     (home-page "https://mne.tools/mne-bids")
-    (synopsis
-     "MNE-BIDS: Organizing MEG, EEG, and iEEG data according to the BIDS specification and facilitating their analysis with MNE-Python")
+    (synopsis "Organize MEG, EEG, and iEEG data according to the BIDS specification")
     (description
      "MNE-BIDS: Organizing MEG, EEG, and @code{iEEG} data according to the BIDS
 specification and facilitating their analysis with MNE-Python.")
-    (license #f)))
+    (license license:bsd-3)))
 
 (define-public python-wfdb
   (package
@@ -4402,8 +4456,7 @@ specification and facilitating their analysis with MNE-Python.")
                              python-soundfile))
     (native-inputs (list python-hatchling))
     (home-page #f)
-    (synopsis
-     "The WFDB Python package: tools for reading, writing, and processing physiologic signals and annotations.")
+    (synopsis "Tools for reading, writing, and processing physiologic signals")
     (description
      "The WFDB Python package: tools for reading, writing, and processing physiologic
 signals and annotations.")
@@ -4449,7 +4502,7 @@ signals and annotations.")
     (home-page "https://github.com/rbgirshick/yacs")
     (synopsis "Yet Another Configuration System")
     (description "Yet Another Configuration System.")
-    (license #f)))
+    (license license:asl2.0)))
 
 (define-public python-iopath
   (package
@@ -4475,7 +4528,7 @@ signals and annotations.")
     (synopsis "A library for providing I/O abstraction.")
     (description
      "This package provides a library for providing I/O abstraction.")
-    (license #f)))
+    (license license:expat)))
 
 (define-public python-pptree
   (package

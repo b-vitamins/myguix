@@ -22,11 +22,8 @@
   #:use-module (guix git-download)
   #:use-module (guix build-system gnu)
   #:use-module (guix utils)
-  #:use-module (gnu packages)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
-  #:use-module (gnu packages cpp)
   #:use-module (gnu packages java)
   #:use-module (gnu packages java-compression)
   #:use-module (gnu packages linux)
@@ -55,14 +52,16 @@
                  "bazel-mock-repos.patch"
                  "bazel-workspace.patch"
                  "bazel-recreate-markers.patch"))
-       (snippet '(for-each delete-file
-                           '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
-                             "third_party/apache_commons_compress/apache-commons-compress-1.19.jar"
-                             "third_party/apache_commons_io/commons-io-2.4.jar"
-                             "third_party/apache_commons_lang/commons-lang-2.6.jar"
-                             "third_party/hamcrest/hamcrest-core-1.3.jar"
-                             "third_party/jsr305/jsr-305.jar"
-                             "third_party/xz/xz-1.9.jar")))))
+       (snippet
+        '(for-each
+          delete-file
+          '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
+            "third_party/apache_commons_compress/apache-commons-compress-1.19.jar"
+            "third_party/apache_commons_io/commons-io-2.4.jar"
+            "third_party/apache_commons_lang/commons-lang-2.6.jar"
+            "third_party/hamcrest/hamcrest-core-1.3.jar"
+            "third_party/jsr305/jsr-305.jar"
+            "third_party/xz/xz-1.9.jar")))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -191,7 +190,8 @@
               (substitute* "tools/distributions/distribution_rules.bzl"
                 (("if \"debian\"")
                  "if \"shmebian\""))
-              (substitute* "third_party/grpc-java/compiler/src/java_plugin/cpp/java_generator.cpp"
+              (substitute*
+                  "third_party/grpc-java/compiler/src/java_plugin/cpp/java_generator.cpp"
                 (("google/protobuf/compiler/java/java_names.h")
                  "google/protobuf/compiler/java/names.h"))
               (substitute* "tools/distributions/debian/debian_java.BUILD"
@@ -354,7 +354,8 @@ repositories, and large numbers of users.")
                   (("if \"debian\"")
                    "if \"shmebian\""))
                 ;; Make this work with our version of protobuf.
-                (substitute* "third_party/grpc-java/compiler/src/java_plugin/cpp/java_generator.cpp"
+                (substitute*
+                  "third_party/grpc-java/compiler/src/java_plugin/cpp/java_generator.cpp"
                   (("google/protobuf/compiler/java/java_names.h")
                    "google/protobuf/compiler/java/names.h"))
                 ;; XXX: override the overrides for protobuf-util.jar and
@@ -425,16 +426,17 @@ repositories, and large numbers of users.")
                      ("python-wrapper" ,python-wrapper)
                      ("which" ,which)
                      ("zip" ,zip)
-                     ("bazel-platforms" ,(origin
-                                           (method git-fetch)
-                                           (uri (git-reference (url
-                                                                "https://github.com/bazelbuild/platforms")
-                                                               (commit "0.0.8")))
-                                           (file-name (git-file-name
-                                                       "bazel-platforms"
-                                                       "0.0.8"))
-                                           (sha256 (base32
-                                                    "1wx2348w49vxr3z9kjfls5zsrwr0div6r3irbvdlawan87sx5yfs"))))))))
+                     ("bazel-platforms"
+                      ,(origin
+                         (method git-fetch)
+                         (uri (git-reference
+                               (url "https://github.com/bazelbuild/platforms")
+                               (commit "0.0.8")))
+                         (file-name (git-file-name "bazel-platforms"
+                                                   "0.0.8"))
+                         (sha256
+                          (base32
+                           "1wx2348w49vxr3z9kjfls5zsrwr0div6r3irbvdlawan87sx5yfs"))))))))
 
 (define-public bazel-6.4
   (package
@@ -457,14 +459,16 @@ repositories, and large numbers of users.")
                  "bazel-workspace.patch"
                  "bazel-recreate-markers.patch"))
        ;; This is just a start.  There are so many more jars.
-       (snippet '(for-each delete-file
-                           '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
-                             "third_party/apache_commons_compress/apache-commons-compress-1.19.jar"
-                             "third_party/apache_commons_io/commons-io-2.4.jar"
-                             "third_party/apache_commons_lang/commons-lang-2.6.jar"
-                             "third_party/hamcrest/hamcrest-core-1.3.jar"
-                             "third_party/jsr305/jsr-305.jar"
-                             "third_party/xz/xz-1.9.jar")))))))
+       (snippet
+        '(for-each
+          delete-file
+          '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
+            "third_party/apache_commons_compress/apache-commons-compress-1.19.jar"
+            "third_party/apache_commons_io/commons-io-2.4.jar"
+            "third_party/apache_commons_lang/commons-lang-2.6.jar"
+            "third_party/hamcrest/hamcrest-core-1.3.jar"
+            "third_party/jsr305/jsr-305.jar"
+            "third_party/xz/xz-1.9.jar")))))))
 
 (define-public bazel
   (package
@@ -487,13 +491,15 @@ repositories, and large numbers of users.")
                  "bazel-workspace.patch"
                  "bazel-recreate-markers.patch"))
        ;; This is just a start.  There are so many more jars.
-       (snippet '(for-each delete-file
-                           '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
-                             "third_party/apache_commons_io/commons-io-2.4.jar"
-                             "third_party/apache_commons_lang/commons-lang-2.6.jar"
-                             "third_party/hamcrest/hamcrest-core-1.3.jar"
-                             "third_party/jsr305/jsr-305.jar"
-                             "third_party/xz/xz-1.9.jar")))))))
+       (snippet
+        '(for-each
+          delete-file
+          '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
+            "third_party/apache_commons_io/commons-io-2.4.jar"
+            "third_party/apache_commons_lang/commons-lang-2.6.jar"
+            "third_party/hamcrest/hamcrest-core-1.3.jar"
+            "third_party/jsr305/jsr-305.jar"
+            "third_party/xz/xz-1.9.jar")))))))
 (define-public bazel-8.5.1
   (package
     (inherit bazel)
@@ -513,15 +519,17 @@ repositories, and large numbers of users.")
        (patches (myguix-patches
                  "bazel-mock-repos.patch"
                  "bazel-8-recreate-markers.patch"))
-       (snippet '(for-each (lambda (file)
-                             (when (file-exists? file)
-                               (delete-file file)))
-                           '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
-                             "third_party/apache_commons_io/commons-io-2.4.jar"
-                             "third_party/apache_commons_lang/commons-lang-2.6.jar"
-                             "third_party/hamcrest/hamcrest-core-1.3.jar"
-                             "third_party/jsr305/jsr-305.jar"
-                             "third_party/xz/xz-1.9.jar")))))
+       (snippet
+        '(for-each
+          (lambda (file)
+            (when (file-exists? file)
+              (delete-file file)))
+          '("third_party/apache_commons_collections/commons-collections-3.2.2.jar"
+            "third_party/apache_commons_io/commons-io-2.4.jar"
+            "third_party/apache_commons_lang/commons-lang-2.6.jar"
+            "third_party/hamcrest/hamcrest-core-1.3.jar"
+            "third_party/jsr305/jsr-305.jar"
+            "third_party/xz/xz-1.9.jar")))))
     (arguments
      (substitute-keyword-arguments (package-arguments bazel)
        ((#:phases phases)
@@ -549,59 +557,59 @@ repositories, and large numbers of users.")
                                         "src/main/java/com/google/devtools/build/lib/util/CommandBuilder.java"))
                   (("\"/bin/bash\"")
                    (string-append "\"" (which "bash") "\"")))
-		                (substitute* (filter file-exists?
-		                                      '("src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java"
-		                                        "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/python/PyRuntimeInfoApi.java"
-		                                        "src/main/java/com/google/devtools/build/lib/bazel/rules/java/java_stub_template.txt"
-		                                        "src/test/java/com/google/devtools/build/lib/standalone/StandaloneSpawnStrategyTest.java"
-		                                        "src/test/java/com/google/devtools/build/lib/bazel/rules/python/BazelPyBinaryConfiguredTargetTest.java"
-		                                        "tools/python/toolchain.bzl"))
-		                  (("/usr/bin/env")
-		                   (which "env")))
-		                (substitute* "src/BUILD"
-		                  (("\\$\\(location :create_embedded_tools\\) \\\\\\\"\\$@\\\\\\\"")
-		                   "PYTHONPATH=. python3 $(location :create_embedded_tools.py) \\\"$@\\\"")
-		                  (("tools = \\[\":create_embedded_tools\"\\],")
-		                   "tools = [\"create_embedded_tools.py\", \"create_embedded_tools_lib.py\"],"))
-		                (substitute* "third_party/BUILD"
-		                  (("\\$\\(location :proguard\\) \\\\")
-		                   (string-append #$openjdk21:jdk
-                                          "/bin/java -Dlog4j.rootLogger=OFF -jar $(location :proguard_deploy.jar) \\"))
-		                  (("        \":proguard\",")
-		                   "        \":proguard_deploy.jar\","))
-		                (let* ((rules-pkg-archive
-		                        "derived/repository_cache/content_addressable/sha256/d20c951960ed77cb7b341c2a59488534e494d5ad1d30c4818c736d57772a9fef/file")
-			                       (rules-pkg-directory
-			                        (string-append (getcwd) "/mock_repos/rules_pkg"))
-			                       (rules-pkg-tar
-			                        (string-append rules-pkg-directory
-			                                       "/pkg/private/tar/tar.bzl"))
-			                       (rules-jvm-external-archive
-			                        "derived/repository_cache/content_addressable/sha256/85fd6bad58ac76cc3a27c8e051e4255ff9ccd8c92ba879670d195622e7c0a9b7/file")
-			                       (rules-jvm-external-directory
-			                        (string-append (getcwd) "/mock_repos/rules_jvm_external"))
-			                       (rules-jvm-external-jvm-import
-			                        (string-append rules-jvm-external-directory
-			                                       "/private/rules/jvm_import.bzl"))
-                               (rules-jvm-external-add-jar-manifest-entry
-                                (string-append rules-jvm-external-directory
-                                               "/private/tools/java/com/github/bazelbuild/rules_jvm_external/jar/AddJarManifestEntry.py")))
-		                  (delete-file-recursively rules-pkg-directory)
-		                  (mkdir-p rules-pkg-directory)
-		                  (invoke "tar" "-xf" rules-pkg-archive
-		                          "-C" rules-pkg-directory
-		                          "--strip-components=1")
-		                  (unless (file-exists? rules-pkg-tar)
-		                    (error "failed to extract rules_pkg" rules-pkg-directory))
-		                  (substitute* rules-pkg-tar
-		                    (("tools = \\[ctx\\.executable\\.compressor\\] if ctx\\.executable\\.compressor else \\[\\],")
-		                     "tools = ([ctx.executable.compressor] if ctx.executable.compressor else []) + [ctx.executable._build_tar],"))
-		                  (invoke "patch" "--batch" "-p1"
-		                          "-d" rules-pkg-directory
-		                          "-i"
-		                          #$(plain-file
-		                             "rules-pkg-build-tar-with-python.patch"
-		                             "diff --git a/pkg/private/BUILD b/pkg/private/BUILD
+                (substitute* (filter file-exists?
+                                      '("src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java"
+                                        "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/python/PyRuntimeInfoApi.java"
+                                        "src/main/java/com/google/devtools/build/lib/bazel/rules/java/java_stub_template.txt"
+                                        "src/test/java/com/google/devtools/build/lib/standalone/StandaloneSpawnStrategyTest.java"
+                                        "src/test/java/com/google/devtools/build/lib/bazel/rules/python/BazelPyBinaryConfiguredTargetTest.java"
+                                        "tools/python/toolchain.bzl"))
+                  (("/usr/bin/env")
+                   (which "env")))
+                (substitute* "src/BUILD"
+                  (("\\$\\(location :create_embedded_tools\\) \\\\\\\"\\$@\\\\\\\"")
+                   "PYTHONPATH=. python3 $(location :create_embedded_tools.py) \\\"$@\\\"")
+                  (("tools = \\[\":create_embedded_tools\"\\],")
+                   "tools = [\"create_embedded_tools.py\", \"create_embedded_tools_lib.py\"],"))
+                (substitute* "third_party/BUILD"
+                  (("\\$\\(location :proguard\\) \\\\")
+                   (string-append #$openjdk21:jdk
+                          "/bin/java -Dlog4j.rootLogger=OFF -jar $(location :proguard_deploy.jar) \\"))
+                  (("        \":proguard\",")
+                   "        \":proguard_deploy.jar\","))
+                (let* ((rules-pkg-archive
+                        "derived/repository_cache/content_addressable/sha256/d20c951960ed77cb7b341c2a59488534e494d5ad1d30c4818c736d57772a9fef/file")
+                       (rules-pkg-directory
+                        (string-append (getcwd) "/mock_repos/rules_pkg"))
+                       (rules-pkg-tar
+                        (string-append rules-pkg-directory
+                                       "/pkg/private/tar/tar.bzl"))
+                       (rules-jvm-external-archive
+                        "derived/repository_cache/content_addressable/sha256/85fd6bad58ac76cc3a27c8e051e4255ff9ccd8c92ba879670d195622e7c0a9b7/file")
+                       (rules-jvm-external-directory
+                        (string-append (getcwd) "/mock_repos/rules_jvm_external"))
+                       (rules-jvm-external-jvm-import
+                        (string-append rules-jvm-external-directory
+                                       "/private/rules/jvm_import.bzl"))
+                       (rules-jvm-external-add-jar-manifest-entry
+                        (string-append rules-jvm-external-directory
+                                       "/private/tools/java/com/github/bazelbuild/rules_jvm_external/jar/AddJarManifestEntry.py")))
+                  (delete-file-recursively rules-pkg-directory)
+                  (mkdir-p rules-pkg-directory)
+                  (invoke "tar" "-xf" rules-pkg-archive
+                          "-C" rules-pkg-directory
+                          "--strip-components=1")
+                  (unless (file-exists? rules-pkg-tar)
+                    (error "failed to extract rules_pkg" rules-pkg-directory))
+                  (substitute* rules-pkg-tar
+                    (("tools = \\[ctx\\.executable\\.compressor\\] if ctx\\.executable\\.compressor else \\[\\],")
+                     "tools = ([ctx.executable.compressor] if ctx.executable.compressor else []) + [ctx.executable._build_tar],"))
+                  (invoke "patch" "--batch" "-p1"
+                          "-d" rules-pkg-directory
+                          "-i"
+                          #$(plain-file
+                             "rules-pkg-build-tar-with-python.patch"
+                             "diff --git a/pkg/private/BUILD b/pkg/private/BUILD
 --- a/pkg/private/BUILD
 +++ b/pkg/private/BUILD
 @@ -38,8 +38,15 @@
@@ -626,7 +634,7 @@ diff --git a/pkg/private/tar/BUILD b/pkg/private/tar/BUILD
 +++ b/pkg/private/tar/BUILD
 @@ -37,7 +37,10 @@
  )
- 
+\x20
  exports_files(
 -    glob([\"*.bzl\"]),
 +    glob([\"*.bzl\"]) + [
@@ -641,13 +649,13 @@ diff --git a/pkg/private/tar/tar.bzl b/pkg/private/tar/tar.bzl
 +++ b/pkg/private/tar/tar.bzl
 @@ -180,17 +180,21 @@
          args.add(\"--allow_dups_from_deps\")
- 
+\x20
      inputs = depset(
 -        direct = ctx.files.deps + files,
 +        direct = ctx.files.deps + files + [ctx.file._build_tar] + ctx.files._build_tar_sources,
          transitive = mapping_context.file_deps,
      )
- 
+\x20
 -    ctx.actions.run(
 +    ctx.actions.run_shell(
          mnemonic = \"PackageTar\",
@@ -667,7 +675,7 @@ diff --git a/pkg/private/tar/tar.bzl b/pkg/private/tar/tar.bzl
          env = {
              \"LANG\": \"en_US.UTF-8\",
 @@ -303,9 +307,18 @@
- 
+\x20
          # Implicit dependencies.
          \"_build_tar\": attr.label(
 -            default = Label(\"//pkg/private/tar:build_tar\"),
@@ -688,38 +696,38 @@ diff --git a/pkg/private/tar/tar.bzl b/pkg/private/tar/tar.bzl
              allow_files = True,
          ),
      },
-	"))
-			                  (when (file-exists? rules-jvm-external-directory)
-			                    (delete-file-recursively rules-jvm-external-directory))
-			                  (mkdir-p rules-jvm-external-directory)
-			                  (invoke "tar" "-xf" rules-jvm-external-archive
-			                          "-C" rules-jvm-external-directory
-			                          "--strip-components=1")
-			                  (unless (file-exists? rules-jvm-external-jvm-import)
-			                    (error "failed to extract rules_jvm_external"
-			                           rules-jvm-external-directory))
-			                  (invoke "patch" "--batch" "-p1"
-                                      "-d" rules-jvm-external-directory
-                                      "-i"
-                                      #$(local-file
-                                         "../patches/rules-jvm-external-python-manifest-tool.patch"))
-			                  (substitute* (list rules-jvm-external-jvm-import
-                                                 rules-jvm-external-add-jar-manifest-entry)
-			                    (("@PYTHON3@")
-                                 (which "python3"))
-                                (("#!/usr/bin/env python3")
-                                 (string-append "#!" (which "python3"))))
-                              (chmod rules-jvm-external-add-jar-manifest-entry #o555)
-			                  (setenv "EXTRA_BAZEL_ARGS"
-		                          (string-append (or (getenv "EXTRA_BAZEL_ARGS") "")
-			                                         " --override_repository=rules_pkg="
-			                                         rules-pkg-directory
-			                                         " --override_module=rules_pkg="
-			                                         rules-pkg-directory
-			                                         " --override_repository=rules_jvm_external="
-			                                         rules-jvm-external-directory
-			                                         " --override_module=rules_jvm_external="
-			                                         rules-jvm-external-directory)))
-	                (invoke "bash" "compile.sh")))))))
+\t"))
+                  (when (file-exists? rules-jvm-external-directory)
+                    (delete-file-recursively rules-jvm-external-directory))
+                  (mkdir-p rules-jvm-external-directory)
+                  (invoke "tar" "-xf" rules-jvm-external-archive
+                          "-C" rules-jvm-external-directory
+                          "--strip-components=1")
+                  (unless (file-exists? rules-jvm-external-jvm-import)
+                    (error "failed to extract rules_jvm_external"
+                           rules-jvm-external-directory))
+                  (invoke "patch" "--batch" "-p1"
+                          "-d" rules-jvm-external-directory
+                          "-i"
+                          #$(local-file
+                           "../patches/rules-jvm-external-python-manifest-tool.patch"))
+                  (substitute* (list rules-jvm-external-jvm-import
+                                     rules-jvm-external-add-jar-manifest-entry)
+                    (("@PYTHON3@")
+                     (which "python3"))
+                    (("#!/usr/bin/env python3")
+                     (string-append "#!" (which "python3"))))
+                  (chmod rules-jvm-external-add-jar-manifest-entry #o555)
+                  (setenv "EXTRA_BAZEL_ARGS"
+                          (string-append (or (getenv "EXTRA_BAZEL_ARGS") "")
+                                         " --override_repository=rules_pkg="
+                                         rules-pkg-directory
+                                         " --override_module=rules_pkg="
+                                         rules-pkg-directory
+                                         " --override_repository=rules_jvm_external="
+                                         rules-jvm-external-directory
+                                         " --override_module=rules_jvm_external="
+                                         rules-jvm-external-directory)))
+                (invoke "bash" "compile.sh")))))))
     (inputs (modify-inputs (package-inputs bazel)
               (replace "openjdk" `(,openjdk21 "jdk"))))))
