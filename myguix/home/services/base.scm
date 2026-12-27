@@ -9,7 +9,8 @@
   #:use-module (gnu home services guix)
   #:use-module (gnu home services fontutils)
   #:use-module (guix gexp)
-  #:use-module (myguix system install)
+  #:use-module ((guix channels) #:select (%default-channels))
+  #:use-module ((myguix system install) #:select (%myguix-channels))
   #:export (;; Service constructors
             xdg-directory-service
             
@@ -460,7 +461,8 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
                                   %development-xdg-directories))
    
    ;; Guix channels
-   (service home-channels-service-type %my-channels)
+   (service home-channels-service-type
+            (append %myguix-channels %default-channels))
    
    ;; Font configuration
    (simple-service 'base-fontconfig home-fontconfig-service-type
