@@ -205,5 +205,5 @@
                       "1n1pgp937nwida4siba3qx6nwm37s8wrqjd7ncckgynmslmyp4yp"))
 
 (define-public google-chrome-canary
-  (make-google-chrome "canary" "162.0.8229.0"
-                      "03n5s6s8d3bp2lpbivdjni7fwv5vz7fr0zzcxh04a5hd8br6ch4n"))
+  (make-google-chrome "canary" "162.0.8242.0"
+                      "0s3pfcl470c10bqbnqmvn3wl3w8mv190y87kyc12jis4n256jnr9"))
