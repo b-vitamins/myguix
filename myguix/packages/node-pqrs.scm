@@ -2365,7 +2365,7 @@
             (lambda _
               (modify-json (delete-dependencies '("nyc" "chai" "chalk" "mocha"
                                                   "standard" "coveralls"))))))))
-    (inputs (list node-string-width node-strip-ansi
+    (inputs (list node-string-width-4 node-strip-ansi-6
                   node-wrap-ansi-6.2.0))
     (home-page "https://github.com/yargs/cliui#readme")
     (synopsis "easily create complex multi-column command-line-interfaces")
@@ -2414,8 +2414,8 @@
                                                   "eslint-plugin-import"
                                                   "@typescript-eslint/parser"
                                                   "@typescript-eslint/eslint-plugin"))))))))
-    (inputs (list node-string-width node-strip-ansi
-                  node-wrap-ansi))
+    (inputs (list node-string-width-4 node-strip-ansi-6
+                  node-wrap-ansi-7))
     (home-page "https://github.com/yargs/cliui#readme")
     (synopsis "easily create complex multi-column command-line-interfaces")
     (description "easily create complex multi-column command-line-interfaces")
@@ -8804,122 +8804,6 @@ its dynamic linker and using Guix-provided runtime tools.")
     (description "hardwired configuration loader")
     (license #f)))
 
-(define-public node-react-reconciler
-  (package
-    (name "node-react-reconciler")
-    (version "0.29.2")
-    (source
-     (origin
-       (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/react-reconciler/-/react-reconciler-0.29.2.tgz")
-       (sha256
-        (base32 "082adpyk2g9gnz9rx5gz4gn7vrhaavg93ihazzgp4kkxf6xshjl3"))))
-    (build-system node-build-system)
-    (arguments
-     (list
-      #:tests? #f
-      #:phases
-      #~(modify-phases %standard-phases
-          (delete 'build)
-          (add-after 'patch-dependencies 'delete-dev-dependencies
-            (lambda _
-              (modify-json (delete-dependencies '("react"))))))))
-    (inputs (list node-loose-envify node-scheduler node-react))
-    (home-page "https://reactjs.org/")
-    (synopsis "React package for creating custom renderers.")
-    (description "React package for creating custom renderers.")
-    (license license:expat)))
-
-(define-public node-ink
-  (package
-    (name "node-ink")
-    (version "5.2.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri "https://registry.npmjs.org/ink/-/ink-5.2.1.tgz")
-       (sha256
-        (base32 "1n4zr8ygvdcdn309cs4xwjjkgkcl0bp3qfj3zm9qi0rj6gcl7ryv"))))
-    (build-system node-build-system)
-    (arguments
-     (list
-      #:tests? #f
-      #:phases
-      #~(modify-phases %standard-phases
-          (delete 'build)
-          (replace 'configure
-            (lambda _
-              #t))
-          (replace 'install
-            (lambda* (#:key outputs #:allow-other-keys)
-              (let* ((out (assoc-ref outputs "out"))
-                     (lib (string-append out "/lib/node_modules/ink")))
-                (mkdir-p lib)
-                (copy-recursively "." lib) #t)))
-          (add-after 'patch-dependencies 'delete-dev-dependencies
-            (lambda _
-              (modify-json (delete-dependencies '("ms" "xo"
-                                                  "ava"
-                                                  "boxen"
-                                                  "delay"
-                                                  "react"
-                                                  "sinon"
-                                                  "p-queue"
-                                                  "ts-node"
-                                                  "node-pty"
-                                                  "prettier"
-                                                  "@types/ms"
-                                                  "@types/ws"
-                                                  "strip-ansi"
-                                                  "typescript"
-                                                  "@types/node"
-                                                  "@types/react"
-                                                  "@types/sinon"
-                                                  "@faker-js/faker"
-                                                  "@types/benchmark"
-                                                  "@types/scheduler"
-                                                  "@types/signal-exit"
-                                                  "@types/stack-utils"
-                                                  "eslint-plugin-react"
-                                                  "react-devtools-core"
-                                                  "@sindresorhus/tsconfig"
-                                                  "eslint-config-xo-react"
-                                                  "@types/react-reconciler"
-                                                  "@vdemedes/prettier-config"
-                                                  "eslint-plugin-react-hooks"))))))))
-    (inputs (list node-alcalzone-ansi-tokenize
-                  node-react-reconciler
-                  node-patch-console
-                  node-indent-string
-                  node-string-width
-                  node-code-excerpt
-                  node-cli-truncate
-                  node-ansi-escapes
-                  node-yoga-layout
-                  node-widest-line
-                  node-stack-utils
-                  node-signal-exit
-                  node-ansi-styles
-                  node-slice-ansi
-                  node-es-toolkit
-                  node-cli-cursor
-                  node-wrap-ansi
-                  node-type-fest
-                  node-scheduler
-                  node-cli-boxes
-                  node-auto-bind
-                  node-is-in-ci
-                  node-chalk
-                  node-ws
-                  node-react-devtools-core
-                  node-types-react
-                  node-react))
-    (home-page "https://github.com/vadimdemedes/ink")
-    (synopsis "React for CLI")
-    (description "React for CLI")
-    (license license:expat)))
-
 (define-public node-diff
   (package
     (name "node-diff")
@@ -9472,29 +9356,6 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (home-page "https://github.com/sindresorhus/open")
     (synopsis "Open stuff like URLs, files, executables. Cross-platform.")
     (description "Open stuff like URLs, files, executables. Cross-platform.")
-    (license license:expat)))
-
-(define-public node-react
-  (package
-    (name "node-react")
-    (version "18.3.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri "https://registry.npmjs.org/react/-/react-18.3.1.tgz")
-       (sha256
-        (base32 "0iq3hz3mmzgrc1h3181hk8446skwshd7hbclhzrymrvjlq0yv6wd"))))
-    (build-system node-build-system)
-    (arguments
-     (list
-      #:tests? #f
-      #:phases
-      #~(modify-phases %standard-phases
-          (delete 'build))))
-    (inputs (list node-loose-envify))
-    (home-page "https://reactjs.org/")
-    (synopsis "React is a JavaScript library for building user interfaces.")
-    (description "React is a JavaScript library for building user interfaces.")
     (license license:expat)))
 
 (define-public node-dotenv
@@ -11401,8 +11262,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
             (lambda _
               (modify-json (delete-dependencies '("xo" "ava" "nyc" "chalk"
                                                   "has-ansi" "coveralls"))))))))
-    (inputs (list node-string-width node-ansi-styles
-                  node-strip-ansi))
+    (inputs (list node-string-width-4 node-ansi-styles-4
+                  node-strip-ansi-6))
     (home-page "https://github.com/chalk/wrap-ansi#readme")
     (synopsis "Wordwrap a string with ANSI escape codes")
     (description "Wordwrap a string with ANSI escape codes")
@@ -11669,7 +11530,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-get-caller-file
                   node-yargs-parser-18.1.3
                   node-which-module-2.0.1
-                  node-string-width
+                  node-string-width-4
                   node-set-blocking-2.0.0
                   node-decamelize-1.2.0
                   node-find-up-4.1.0
@@ -11730,7 +11591,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-require-directory
                   node-get-caller-file
                   node-yargs-parser-21.1.1
-                  node-string-width
+                  node-string-width-4
                   node-escalade
                   node-cliui-8.0.1
                   node-y18n))
@@ -12016,7 +11877,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "A light-weight module that brings window.fetch to node.js")
     (license license:expat)))
 
-(define-public node-undici-types
+(define-public node-undici-types-5
   (package
     (name "node-undici-types")
     (version "5.26.5")
@@ -12039,7 +11900,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "A stand-alone types package for Undici")
     (license license:expat)))
 
-(define-public node-types-node
+(define-public node-types-node-18
   (package
     (name "node-types-node")
     (version "18.19.110")
@@ -12056,7 +11917,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
       #:phases
       #~(modify-phases %standard-phases
           (delete 'build))))
-    (inputs (list node-undici-types))
+    (inputs (list node-undici-types-5))
     (home-page
      "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node")
     (synopsis "TypeScript definitions for node")
@@ -12551,7 +12412,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      "A helper to optimistically set Symbol.toStringTag, when possible.")
     (license license:expat)))
 
-(define-public node-mime-db
+(define-public node-mime-db-1.52.0
   (package
     (name "node-mime-db")
     (version "1.52.0")
@@ -12591,7 +12452,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "Media Type Database")
     (license license:expat)))
 
-(define-public node-mime-types
+(define-public node-mime-types-2
   (package
     (name "node-mime-types")
     (version "2.1.35")
@@ -12618,7 +12479,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "eslint-config-standard"
                                                   "eslint-plugin-markdown"
                                                   "eslint-plugin-standard"))))))))
-    (inputs (list node-mime-db))
+    (inputs (list node-mime-db-1.52.0))
     (home-page "https://github.com/jshttp/mime-types")
     (synopsis "The ultimate javascript content-type utility.")
     (description "The ultimate javascript content-type utility.")
@@ -12665,7 +12526,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "rimraf"
                                                   "tape"
                                                   "typescript"))))))))
-    (inputs (list node-mime-types node-es-set-tostringtag node-combined-stream
+    (inputs (list node-mime-types-2 node-es-set-tostringtag node-combined-stream
                   node-asynckit))
     (home-page "https://github.com/form-data/form-data")
     (synopsis
@@ -12743,7 +12604,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (replace 'configure
             (lambda _
               #t)))))
-    (inputs (list node-types-node node-form-data))
+    (inputs (list node-types-node-18 node-form-data))
     (home-page
      "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node-fetch")
     (synopsis "TypeScript definitions for node-fetch")
@@ -12832,7 +12693,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-abort-controller
                   node-agentkeepalive
                   node-formdata-node
-                  node-types-node
+                  node-types-node-18
                   node-node-fetch
                   node-zod
                   node-ws))
@@ -15224,7 +15085,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "TypeScript definitions for react")
     (license license:expat)))
 
-(define-public node-utf-8-validate
+(define-public node-utf-8-validate-5
   (package
     (name "node-utf")
     (version "5.0.10")
@@ -15252,7 +15113,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "Check if a buffer contains valid UTF-8")
     (license license:expat)))
 
-(define-public node-ws
+(define-public node-ws-7
   (package
     (name "node-ws")
     (version "7.5.10")
@@ -15309,7 +15170,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
               (modify-json (delete-dependencies '("process" "webpack"
                                                   "cross-env" "webpack-cli"
                                                   "workerize-loader"))))))))
-    (inputs (list node-shell-quote node-ws))
+    (inputs (list node-shell-quote node-ws-7))
     (home-page "https://github.com/facebook/react")
     (synopsis "Use react-devtools outside of the browser")
     (description "Use react-devtools outside of the browser")
@@ -15349,7 +15210,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "@typescript-eslint/parser"
                                                   "@typescript-eslint/eslint-plugin"
                                                   "@alcalzone/release-script-plugin-license"))))))))
-    (inputs (list node-is-fullwidth-code-point node-ansi-styles))
+    (inputs (list node-is-fullwidth-code-point-4 node-ansi-styles))
     (home-page "https://www.npmjs.com/package/node-alcalzone-ansi-tokenize")
     (synopsis "Efficiently modify strings containing ANSI escape codes")
     (description "Efficiently modify strings containing ANSI escape codes")
@@ -15511,7 +15372,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "Toggle the CLI cursor")
     (license license:expat)))
 
-(define-public node-is-fullwidth-code-point
+(define-public node-is-fullwidth-code-point-4
   (package
     (name "node-is-fullwidth-code-point")
     (version "4.0.0")
@@ -15539,7 +15400,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      "Check if the character represented by a given Unicode code point is fullwidth")
     (license license:expat)))
 
-(define-public node-slice-ansi
+(define-public node-slice-ansi-5
   (package
     (name "node-slice-ansi")
     (version "5.0.0")
@@ -15560,7 +15421,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
             (lambda _
               (modify-json (delete-dependencies '("ava" "chalk" "random-item"
                                                   "strip-ansi" "xo"))))))))
-    (inputs (list node-is-fullwidth-code-point node-ansi-styles))
+    (inputs (list node-is-fullwidth-code-point-4 node-ansi-styles))
     (home-page "https://github.com/chalk/slice-ansi")
     (synopsis "Slice a string with ANSI escape codes")
     (description "Slice a string with ANSI escape codes")
@@ -15586,7 +15447,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
-    (inputs (list node-string-width node-slice-ansi))
+    (inputs (list node-string-width node-slice-ansi-5))
     (home-page "https://github.com/sindresorhus/cli-truncate")
     (synopsis "Truncate a string to a specific width in the terminal")
     (description "Truncate a string to a specific width in the terminal")
@@ -16004,7 +15865,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      "Fast (and loose) selective `process.env` replacer using js-tokens instead of an AST")
     (license license:expat)))
 
-(define-public node-scheduler
+(define-public node-scheduler-0.23.2
   (package
     (name "node-scheduler")
     (version "0.23.2")
@@ -16590,7 +16451,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-stack-utils
                   node-slice-ansi
                   node-signal-exit
-                  node-scheduler
+                  node-scheduler-0.23.2
                   node-react-reconciler
                   node-patch-console
                   node-is-in-ci
@@ -17453,7 +17314,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "Terminal string styling done right")
     (license license:expat)))
 
-(define-public node-chalk
+(define-public node-chalk-4
   (package
     (name "node-chalk")
     (version "4.1.2")
@@ -17480,7 +17341,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "coveralls"
                                                   "import-fresh"
                                                   "resolve-from"))))))))
-    (inputs (list node-supports-color node-ansi-styles))
+    (inputs (list node-supports-color node-ansi-styles-4))
     (home-page "https://github.com/chalk/chalk")
     (synopsis "Terminal string styling done right")
     (description "Terminal string styling done right")
@@ -17685,7 +17546,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "modernize node.js to current ECMAScript standards")
     (license license:expat)))
 
-(define-public node-parse5
+(define-public node-parse5-5
   (package
     (name "node-parse5")
     (version "5.1.1")
@@ -17845,7 +17706,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "Plain color conversion functions")
     (license license:expat)))
 
-(define-public node-ansi-styles
+(define-public node-ansi-styles-4
   (package
     (name "node-ansi-styles")
     (version "4.3.0")
@@ -17872,7 +17733,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "ANSI escape codes for styling strings in the terminal")
     (license license:expat)))
 
-(define-public node-wrap-ansi
+(define-public node-wrap-ansi-7
   (package
     (name "node-wrap-ansi")
     (version "7.0.0")
@@ -17893,7 +17754,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
             (lambda _
               (modify-json (delete-dependencies '("ava" "chalk" "coveralls"
                                                   "has-ansi" "nyc" "xo"))))))))
-    (inputs (list node-strip-ansi node-string-width node-ansi-styles))
+    (inputs (list node-strip-ansi-6 node-string-width-4 node-ansi-styles-4))
     (home-page "https://github.com/chalk/wrap-ansi")
     (synopsis "Wordwrap a string with ANSI escape codes")
     (description "Wordwrap a string with ANSI escape codes")
@@ -17934,7 +17795,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "@typescript-eslint/parser"
                                                   "@wessberg/rollup-plugin-ts"
                                                   "@typescript-eslint/eslint-plugin"))))))))
-    (inputs (list node-string-width node-strip-ansi node-wrap-ansi))
+    (inputs (list node-string-width-4 node-strip-ansi-6 node-wrap-ansi-7))
     (home-page "https://github.com/yargs/cliui")
     (synopsis "easily create complex multi-column command-line-interfaces")
     (description "easily create complex multi-column command-line-interfaces")
@@ -18144,7 +18005,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (inputs (list node-require-directory
                   node-get-caller-file
                   node-yargs-parser
-                  node-string-width
+                  node-string-width-4
                   node-escalade
                   node-cliui
                   node-y18n))
@@ -18207,16 +18068,16 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "typescript"))))))))
     (inputs (list node-yargs
                   node-parse5-htmlparser2-tree-adapter
-                  node-parse5
+                  node-parse5-5
                   node-mz
                   node-highlight-js
-                  node-chalk))
+                  node-chalk-4))
     (home-page "https://github.com/felixfbecker/cli-highlight")
     (synopsis "Syntax highlighting in your terminal")
     (description "Syntax highlighting in your terminal")
     (license license:isc)))
 
-(define-public node-ansi-regex
+(define-public node-ansi-regex-5
   (package
     (name "node-ansi-regex")
     (version "5.0.1")
@@ -18241,7 +18102,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (description "Regular expression for matching ANSI escape codes")
     (license license:expat)))
 
-(define-public node-strip-ansi
+(define-public node-strip-ansi-6
   (package
     (name "node-strip-ansi")
     (version "6.0.1")
@@ -18261,13 +18122,13 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("ava" "tsd" "xo"))))))))
-    (inputs (list node-ansi-regex))
+    (inputs (list node-ansi-regex-5))
     (home-page "https://github.com/chalk/strip-ansi")
     (synopsis "Strip ANSI escape codes from a string")
     (description "Strip ANSI escape codes from a string")
     (license license:expat)))
 
-(define-public node-emoji-regex
+(define-public node-emoji-regex-8
   (package
     (name "node-emoji-regex")
     (version "8.0.0")
@@ -18299,7 +18160,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      "A regular expression to match all Emoji-only symbols as per the Unicode Standard.")
     (license license:expat)))
 
-(define-public node-is-fullwidth-code-point
+(define-public node-is-fullwidth-code-point-3
   (package
     (name "node-is-fullwidth-code-point")
     (version "3.0.0")
@@ -18327,7 +18188,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
      "Check if the character represented by a given Unicode code point is fullwidth")
     (license license:expat)))
 
-(define-public node-string-width
+(define-public node-string-width-4
   (package
     (name "node-string-width")
     (version "4.2.3")
@@ -18347,8 +18208,8 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("xo" "ava" "tsd"))))))))
-    (inputs (list node-is-fullwidth-code-point node-emoji-regex
-                  node-strip-ansi))
+    (inputs (list node-is-fullwidth-code-point-3 node-emoji-regex-8
+                  node-strip-ansi-6))
     (home-page "https://github.com/sindresorhus/string-width")
     (synopsis
      "Get the visual width of a string - the number of columns required to display it")
@@ -18382,7 +18243,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                                                   "jest-runner-eslint"
                                                   "lerna-changelog"
                                                   "prettier"))))))))
-    (inputs (list node-string-width))
+    (inputs (list node-string-width-4))
     (home-page "https://github.com/cli-table/cli-table3")
     (synopsis
      "Pretty unicode tables for the command line. Based on the original cli-table.")
