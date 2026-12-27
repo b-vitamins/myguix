@@ -74,11 +74,11 @@ jobs:
                  ;; asked from GitHub's network.
                  (url "https://codeberg.org/guix/guix.git")))
           EOF
-          # Git hosts time out now and then; try again before giving up.
-          for attempt in 1 2 3 4; do
+          # Git hosts time out now and then; keep trying for half an hour.
+          for attempt in 1 2 3 4 5 6; do
             guix pull --fallback --channels=pull-channels.scm && break
-            [ "$attempt" -lt 4 ] || exit 1
-            sleep $((attempt * 120))
+            [ "$attempt" -lt 6 ] || exit 1
+            sleep 300
           done
           echo "$HOME/.config/guix/current/bin" >> "$GITHUB_PATH"
 
