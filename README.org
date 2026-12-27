@@ -197,6 +197,83 @@ For a home service:
 Once the service is installed you can manually run =borg-guix backup JOB=,
 =borg-guix check JOB=, or =borg-guix init JOB=.
 
+* Secrets
+
+=sops-secrets-service-type= installs [[https://getsops.io][sops]]-encrypted secrets into =/run/secrets=, a
+RAM file system, with the owner and mode you declare.  Each machine decrypts
+them with its own [[https://age-encryption.org][age]] key.  The encrypted files stay on the machine, in
+=/etc/sops/secrets=: they enter neither the store nor any Git repository.
+
+1. Add =(service sops-secrets-service-type)= and reconfigure.  This creates
+   the machine's key, =/etc/sops/age.key=, and its public key,
+   =/etc/sops/age.pub=.  An existing key is never replaced.
+2. List who can decrypt in =/etc/sops/.sops.yaml=: each machine that needs
+   the secrets, and a recovery key kept offline, for instance encrypted with
+   =age -p= on two USB sticks, so that the files can still be decrypted if
+   every machine is lost.
+
+   #+BEGIN_SRC yaml
+   creation_rules:
+     - path_regex: secrets/.*
+       age: >-
+         age1pq1...this-machine...,
+         age1pq1...the-other-machine...,
+         age1pq1...the-recovery-key...
+   #+END_SRC
+3. Create and edit secrets as root with the machine's key; creating a file
+   needs only the public keys.
+
+   #+BEGIN_SRC sh
+   sudo mkdir -m 700 /etc/sops/secrets
+   sudo env SOPS_AGE_KEY_FILE=/etc/sops/age.key EDITOR="$EDITOR" \
+     sops edit /etc/sops/secrets/mileva.yaml
+   #+END_SRC
+4. Declare what to install:
+
+   #+BEGIN_SRC scheme
+   (use-modules (myguix services secrets))
+
+   (define %borg-passphrase
+     (sops-secret
+      (name "borg")                             ;/run/secrets/borg
+      (file "/etc/sops/secrets/mileva.yaml")
+      (key '("borg" "passphrase"))              ;omit to install the whole file
+      (mode #o400)))                            ;owned by root by default
+
+   (service sops-secrets-service-type
+            (sops-secrets-configuration
+             (secrets (list %borg-passphrase))))
+   #+END_SRC
+
+A service using a secret reads its file and requires the Shepherd service
+=sops-secret-NAME=, which installs it:
+
+#+BEGIN_SRC scheme
+(borg-backup-job
+ (name "rootfs")
+ (passphrase-file (sops-secret-target %borg-passphrase))
+ (requirement (list (sops-secret-shepherd-name %borg-passphrase)))
+ ...)
+#+END_SRC
+
+A secret that cannot be decrypted, for instance because the file is not
+encrypted for this machine, only keeps the services requiring it from
+starting; the log says which public key to add.  After editing an encrypted
+file, =herd restart= the services using it: restarting them installs the new
+value first.  To add a machine, put its public key in =.sops.yaml=, run =sops
+updatekeys= on the files, and copy them to it over SSH.  Back up
+=/etc/sops/secrets= and the encrypted recovery key; machine keys stay on
+their machines.
+
+Do not commit encrypted secrets to a public repository: its history cannot
+be taken back, and a key that leaks later would reveal every past version.
+For a private configuration, =file= also accepts a file-like object such as
+=local-file=, whose encrypted form then enters the store.
+
+For Guix Home, =home-sops-secrets-service-type= from =(myguix home services
+secrets)= takes the same =sops-secret= records, decrypts them with your own
+key into =$XDG_RUNTIME_DIR/secrets=, and ignores owners.
+
 * Free as in speech
 
 The four essential freedoms that define [[https://www.gnu.org/philosophy/free-sw.html][Free Software]] are foundational principles, not just abstract ideals. These freedoms—freedom to run, study, distribute, and modify software—ensure that users retain control over the software they use, rather than ceding power to developers or corporations. When you opt for nonfree software, you compromise these freedoms, trading them for convenience or compatibility, and in doing so, you reinforce a system that perpetuates user dependency and centralized control.
