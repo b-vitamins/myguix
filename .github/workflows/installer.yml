@@ -1,0 +1,120 @@
+# Build the myguix installation image every week and publish it as a release.
+name: Installer image
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"        # Sundays, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: installer-image
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - name: Check out the channel
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/share/swift /usr/local/lib/android \
+                      /usr/local/share/chromium /usr/local/lib/node_modules \
+                      /opt/ghc /opt/hostedtoolcache /opt/microsoft /opt/google
+          df -h /
+
+      - name: Restore channel checkouts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/guix
+          key: guix-checkouts-${{ github.run_id }}
+          restore-keys: guix-checkouts-
+
+      - name: Trust the myguix channel
+        run: |
+          mkdir -p ~/.config/guix
+          cat > ~/.config/guix/trusted-channels.scm <<'EOF'
+          (cons (channel
+                 (name 'myguix)
+                 (url "https://github.com/${{ github.repository }}.git")
+                 (introduction
+                  (make-channel-introduction
+                   "85d58b09dc71e9dc9834b666b658f79d2e212d65"
+                   (openpgp-fingerprint
+                    "883B CA6B D275 A5F2 673C  C5DD 2AD3 2FC0 2A50 01F7"))))
+                %default-channels)
+          EOF
+
+      - name: Install Guix with this commit of myguix
+        uses: PromyLOPh/guix-install-action@40615e98e5c16a451aec10fe01c214ed07cbaa77 # v1.6
+        with:
+          channels: |
+            (cons (channel
+                   (name 'myguix)
+                   (url "https://github.com/${{ github.repository }}.git")
+                   (branch "master")
+                   (commit "${{ github.sha }}")
+                   (introduction
+                    (make-channel-introduction
+                     "85d58b09dc71e9dc9834b666b658f79d2e212d65"
+                     (openpgp-fingerprint
+                      "883B CA6B D275 A5F2 673C  C5DD 2AD3 2FC0 2A50 01F7"))))
+                  %default-channels)
+
+      - name: Pin the channels
+        run: |
+          guix describe -f channels > channels.scm
+          cat channels.scm
+
+      - name: Evaluate the example configurations
+        run: |
+          for file in myguix/system/examples/*.tmpl; do
+            echo "== $file"
+            guix system build --derivation "$file"
+          done
+
+      - name: Build the image
+        run: |
+          image=$(INSTALLATION_OS_CHANNELS="$PWD/channels.scm" \
+                  guix system image -t iso9660 --max-jobs=1 --cores=4 \
+                    -e '(@ (myguix system install) myguix-installation-os)')
+          tag="installer-$(date -u +%Y%m%d)-$(git rev-parse --short=7 HEAD)"
+          cp "$image" "myguix-$tag.iso"
+          sha256sum "myguix-$tag.iso" > "myguix-$tag.iso.sha256"
+          ls -l myguix-*.iso
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Installation image built from these channels:"
+            echo
+            echo '```scheme'
+            cat channels.scm
+            echo '```'
+            echo
+            echo 'Write it to a USB stick with `dd if=myguix-'"$TAG"'.iso of=/dev/sdX bs=4M status=progress oflag=sync`,'
+            echo 'after checking it against `myguix-'"$TAG"'.iso.sha256`.'
+            echo 'Installing with the `guix` on the image reuses its kernel and firmware.'
+          } > notes.md
+          gh release create "$TAG" --title "Installation image $TAG" \
+            --notes-file notes.md --target "$GITHUB_SHA" \
+            "myguix-$TAG.iso" "myguix-$TAG.iso.sha256" channels.scm
+
+      - name: Keep the four newest images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --limit 100 --json tagName,createdAt \
+             --jq '[.[] | select(.tagName | startswith("installer-"))]
+                   | sort_by(.createdAt) | reverse | .[4:] | .[].tagName' |
+            while read -r tag; do
+              gh release delete "$tag" --cleanup-tag --yes
+            done
