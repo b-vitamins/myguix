@@ -31,11 +31,14 @@
    ;; Core services matching upstream order
    (service login-service-type)
 
+   ;; No console-font-service-type: kmscon draws its own font, so a kernel
+   ;; font on its VTs is never shown.  Worse, the service runs setfont as a
+   ;; session leader, and setfont opens the VT without O_NOCTTY, so its exit
+   ;; hangs up the VT.  kmscon exits on that hangup and is respawned, except
+   ;; when the hangup lands while kmscon is still setting up the VT: then it
+   ;; falls back to a fake VT, holds the GPU and the keyboard, and GDM's
+   ;; greeter never appears.
    (service virtual-terminal-service-type)
-   (service console-font-service-type
-            (map (lambda (tty)
-                   (cons tty %default-console-font))
-                 '("tty1" "tty2" "tty3" "tty4" "tty5" "tty6")))
 
    (service shepherd-system-log-service-type)
    (service agetty-service-type
