@@ -13,6 +13,7 @@
              (gnu services virtualization)
              (gnu services linux)
              (gnu services cups)
+             (gnu packages databases)
              (gnu packages gnome)
              (myguix packages base)
              (myguix packages linux)
@@ -145,11 +146,14 @@
                (web-interface? #t)))
      
      ;; Databases
-     (service postgresql-service-type)
+     (service postgresql-service-type
+              (postgresql-configuration
+               (postgresql postgresql)))
      (service redis-service-type)
      
      ;; Virtualization
      (service libvirt-service-type)
+     (service containerd-service-type)
      (service docker-service-type)
      
      ;; System optimization
