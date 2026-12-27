@@ -3,10 +3,7 @@
 
 (define-module (myguix gexp)
   #:use-module (guix gexp)
-  #:use-module (guix diagnostics)
-  #:use-module (guix i18n)
   #:use-module (ice-9 match)
-  #:use-module (ice-9 textual-ports)
   #:export (file-like->name slurp-file-like mixed-text-file*))
 
 ;;; Commentary:

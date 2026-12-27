@@ -105,8 +105,9 @@
                             (requirement '(networking))
                             (actions (list %zerotier-action-join
                                            %zerotier-action-leave))
-                            (start #~(make-forkexec-constructor (list (string-append #$zerotier
-                                                                       "/sbin/zerotier-one"))))
+                            (start #~(make-forkexec-constructor
+                                      (list (string-append #$zerotier
+                                                           "/sbin/zerotier-one"))))
                             (stop #~(make-kill-destructor))))))
 
 (define zerotier-one-service-type

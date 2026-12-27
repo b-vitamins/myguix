@@ -5,12 +5,9 @@
 (define-module (myguix services nvidia)
   #:use-module (guix gexp)
   #:use-module (guix records)
-  #:use-module (gnu packages)
-  #:use-module (gnu packages linux)
   #:use-module (gnu services)
   #:use-module (gnu services base)
   #:use-module (gnu services dbus)
-  #:use-module (gnu services linux)
   #:use-module (gnu services shepherd)
   #:use-module (gnu system pam)
   #:use-module (myguix packages nvidia)
@@ -164,15 +161,17 @@ unset _guix_nvidia_path _guix_nvidia_remaining _guix_nvidia_entry
                                   (service-extension etc-service-type
                                                      (lambda (config)
                                                        (append
-                                                        (nvidia-modprobe-configuration config)
-                                                        (nvidia-profile-configuration config))))
+                                                        (nvidia-modprobe-configuration
+                                                         config)
+                                                        (nvidia-profile-configuration
+                                                         config))))
                                   (service-extension session-environment-service-type
                                                      nvidia-session-environment)
                                   (service-extension
                                    linux-loadable-module-service-type
                                    (compose list nvidia-configuration-module))
-                                  ;; Start before other user processes, necessary for some display
-                                  ;; managers.
+                                  ;; Start before other user processes,
+                                  ;; necessary for some display managers.
                                   (service-extension user-processes-service-type
                                                      (const '(nvidia)))))
                 (default-value (nvidia-configuration))

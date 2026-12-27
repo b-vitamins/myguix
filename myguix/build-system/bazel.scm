@@ -7,7 +7,6 @@
   #:use-module (guix utils)
   #:use-module (guix packages)
   #:use-module (guix gexp)
-  #:use-module (guix modules)
   #:use-module (guix monads)
   #:use-module (guix search-paths)
   #:use-module (guix build-system)
@@ -211,22 +210,21 @@
                                                      #$fetch-targets))
 
                                             (with-directory-excursion %bazel-out
-                                              (for-each (lambda (file)
-                                                          (delete-file (string-append
-                                                                        "external/"
-                                                                        file)))
-                                                        (scandir "external"
-                                                                 (lambda (file)
-                                                                   (or (member
-                                                                        file
-                                                                        '("@bazel_tools.marker"
-                                                                          "@embedded_jdk.marker"))
-                                                                       (and (string-prefix?
-                                                                             "@local_"
-                                                                             file)
-                                                                            (string-suffix?
-                                                                             ".marker"
-                                                                             file))))))
+                                              (for-each
+                                               (lambda (file)
+                                                 (delete-file
+                                                  (string-append "external/"
+                                                                 file)))
+                                               (scandir
+                                                "external"
+                                                (lambda (file)
+                                                  (or (member file
+                                                              '("@bazel_tools.marker"
+                                                                "@embedded_jdk.marker"))
+                                                      (and (string-prefix?
+                                                            "@local_" file)
+                                                           (string-suffix?
+                                                            ".marker" file))))))
                                               (for-each
                                                delete-file-recursively
                                                (append (list
@@ -258,18 +256,19 @@
                                                         (find-files "external"
                                                          "@.*\\.marker"))
 
-                                              ;; Remove top-level symlinks along with their markers.
-                                              ;; This is needed because they sometimes point to
-                                              ;; temporary locations.
+                                              ;; Remove top-level symlinks along with
+                                              ;; their markers.  This is needed because
+                                              ;; they sometimes point to temporary
+                                              ;; locations.
                                               (for-each (lambda (file)
                                                           (delete-file (string-append
                                                                         "external/"
                                                                         file))
-                                                          (let ((marker (format
-                                                                         #f
-                                                                         "external/@~a.marker"
-                                                                         (basename
-                                                                          file))))
+                                                          (let ((marker
+                                                                 (format
+                                                                  #f
+                                                                  "external/@~a.marker"
+                                                                  (basename file))))
                                                             (false-if-exception
                                                              (delete-file
                                                               marker))))
@@ -282,15 +281,16 @@
                                                                            "external/"
                                                                            file)))))))
 
-                                              ;; Remove symlink references to the build directory.  These
-                                              ;; will be rewritten to the current build directory by
-                                              ;; users of this archive.
+                                              ;; Remove symlink references to the build
+                                              ;; directory.  These will be rewritten to
+                                              ;; the current build directory by users of
+                                              ;; this archive.
                                               (for-each (lambda (file)
-                                                          (let ((new-target (string-replace-substring
-                                                                             (readlink
-                                                                              file)
-                                                                             %build-directory
-                                                                             "GUIX_BUILD_TOP")))
+                                                          (let ((new-target
+                                                                 (string-replace-substring
+                                                                  (readlink file)
+                                                                  %build-directory
+                                                                  "GUIX_BUILD_TOP")))
                                                             (delete-file file)
                                                             (symlink
                                                              new-target file)))
@@ -305,9 +305,9 @@
                                                                   file-name)
                                                                  %build-directory)))
                                                          #:stat lstat))
-                                              ;; Python bytecode embeds build paths in code
-                                              ;; objects, which makes the vendored archive
-                                              ;; nondeterministic.
+                                              ;; Python bytecode embeds build paths in
+                                              ;; code objects, which makes the vendored
+                                              ;; archive nondeterministic.
                                               (for-each delete-file-recursively
                                                         (find-files "external"
                                                                     "^__pycache__$"
@@ -404,47 +404,39 @@
   "Build SOURCE with INPUTS."
   (define builder
     (with-imported-modules imported-modules
-                           #~(begin
-                               (use-modules #$@(sexp->gexp modules))
-                               #$(with-build-variables inputs outputs
-                                                       #~(bazel-build #:name #$name
-                                                          #:source #+source
-                                                          #:vendored-inputs #$
-                                                          (bazel-vendored-inputs
-                                                           #:name (string-append
-                                                                   name
-                                                                   "-bazel-deps.tar.xz")
-                                                           #:source source
-                                                           #:hash
-                                                           vendored-inputs-hash
-                                                           #:search-paths (map
-                                                                           search-path-specification->sexp
-                                                                           search-paths)
-                                                           #:inputs inputs
-                                                           #:fetch-targets
-                                                           fetch-targets
-                                                           #:distdir-inputs
-                                                           distdir-inputs
-                                                           #:bazel-arguments
-                                                           bazel-arguments
-                                                           #:bazel-configuration
-                                                           bazel-configuration)
-                                                          #:bazel-arguments #$bazel-arguments
-                                                          #:distdir '#$distdir-inputs
-                                                          #:system #$system
-                                                          #:tests? #$tests?
-                                                          #:bazel-jobs #$bazel-jobs
-                                                          #:parallel-build? #$parallel-build?
-                                                          #:build-targets #$build-targets
-                                                          #:run-command #$run-command
-                                                          #:phases #$phases
-                                                          #:inputs
-                                                          %build-inputs
-                                                          #:outputs %outputs
-                                                          #:search-paths '#$(sexp->gexp
-                                                                             (map
-                                                                              search-path-specification->sexp
-                                                                              search-paths)))))))
+      #~(begin
+          (use-modules #$@(sexp->gexp modules))
+          #$(with-build-variables inputs outputs
+              #~(bazel-build
+                 #:name #$name
+                 #:source #+source
+                 #:vendored-inputs
+                 #$(bazel-vendored-inputs
+                    #:name (string-append name "-bazel-deps.tar.xz")
+                    #:source source
+                    #:hash vendored-inputs-hash
+                    #:search-paths (map search-path-specification->sexp
+                                        search-paths)
+                    #:inputs inputs
+                    #:fetch-targets fetch-targets
+                    #:distdir-inputs distdir-inputs
+                    #:bazel-arguments bazel-arguments
+                    #:bazel-configuration bazel-configuration)
+                 #:bazel-arguments #$bazel-arguments
+                 #:distdir '#$distdir-inputs
+                 #:system #$system
+                 #:tests? #$tests?
+                 #:bazel-jobs #$bazel-jobs
+                 #:parallel-build? #$parallel-build?
+                 #:build-targets #$build-targets
+                 #:run-command #$run-command
+                 #:phases #$phases
+                 #:inputs %build-inputs
+                 #:outputs %outputs
+                 #:search-paths
+                 '#$(sexp->gexp
+                     (map search-path-specification->sexp
+                          search-paths)))))))
 
   (mlet %store-monad
         ((guile (package->derivation (or guile

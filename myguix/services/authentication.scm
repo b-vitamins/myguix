@@ -1,6 +1,5 @@
 (define-module (myguix services authentication)
   #:use-module (gnu)
-  #:use-module (gnu services base)
   #:use-module (gnu services dbus)
   #:use-module (gnu services configuration)
   #:use-module (gnu system pam)
@@ -8,22 +7,25 @@
   #:export (fprintd-service-type))
 
 (define-configuration/no-serialization fprintd-configuration
-                                       (fprintd (file-like (specification->package
-                                                            "fprintd"))
-                                                "The fprintd package.")
+  (fprintd (file-like (specification->package
+                       "fprintd"))
+           "The fprintd package.")
 
-                                       (unlock-gdm? (boolean #t)
-                                        "Generate PAM configuration that unlocks GDM (GNOME Display Manager) with fprintd.")
+  (unlock-gdm? (boolean #t)
+   "Generate PAM configuration that unlocks GDM (GNOME Display Manager) with
+fprintd.")
 
-                                       (unlock-other (list '("polkit-1" "sddm"
-                                                             "login"
-                                                             "su"
-                                                             "sudo"
-                                                             "system-local-login"
-                                                             "gdm"))
-                                        "List of other PAM services that can be unlocked with fprintd.
+  (unlock-other (list '("polkit-1" "sddm"
+                        "login"
+                        "su"
+                        "sudo"
+                        "system-local-login"
+                        "gdm"))
+   "List of other PAM services that can be unlocked with fprintd.
 
-This depends on your desktop configuration. For example, if you want GNOME prompts to be unlocked by fingerprint, add `polkit-1` to this list. This is enabled by default."))
+This depends on your desktop configuration.  For example, if you want GNOME
+prompts to be unlocked by fingerprint, add @code{polkit-1} to this list.  This
+is enabled by default."))
 
 (define (fprintd-pam-entry fprintd-module)
   (pam-entry (control "sufficient")
@@ -84,4 +86,5 @@ This depends on your desktop configuration. For example, if you want GNOME promp
                                                      fprintd-pam-extensions)))
                 (default-value (fprintd-configuration))
                 (description
-                 "Run fprintd, a fingerprint management daemon, with optional support for unlocking GDM and other PAM services using fingerprint authentication.")))
+                 "Run fprintd, a fingerprint management daemon, with optional support for
+unlocking GDM and other PAM services using fingerprint authentication.")))

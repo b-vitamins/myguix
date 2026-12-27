@@ -77,8 +77,9 @@
 (define home-borg-backup-service-type
   (service-type (inherit (system->home-service-type borg-backup-service-type))
                 (extend (lambda (config jobs)
-                          (for-home (borg-backup-configuration (inherit config)
-                                                               (jobs (append (borg-backup-configuration-jobs
-                                                                              config)
-                                                                      jobs))))))
+                          (for-home
+                           (borg-backup-configuration
+                            (inherit config)
+                            (jobs (append (borg-backup-configuration-jobs config)
+                                          jobs))))))
                 (default-value (for-home (borg-backup-configuration)))))

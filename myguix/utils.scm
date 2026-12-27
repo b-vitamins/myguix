@@ -6,8 +6,6 @@
   #:use-module (srfi srfi-26)
   #:use-module (srfi srfi-43)
   #:use-module (ice-9 match)
-  #:use-module (ice-9 textual-ports)
-  #:use-module (ice-9 popen)
   #:use-module (guix utils)
   #:use-module (guix packages)
   #:use-module (gnu home)
@@ -40,27 +38,24 @@ package to replace, and the second one is the replacement.
 
 Name and version of replacement packages will be padded to meet graft
 requirement."
-  (package-input-rewriting (map (match-lambda
-                                  ((old . new) `(,old unquote
-                                                 (package
-                                                   (inherit old)
-                                                   (replacement (package
-                                                                  (inherit new)
-                                                                  (name (string-pad-right
-                                                                         (package-name
-                                                                          new)
-                                                                         (string-length
-                                                                          (package-name
-                                                                           old))
-                                                                         #\0))
-                                                                  (version (string-pad-right
-                                                                            (package-version
-                                                                             new)
-                                                                            (string-length
-                                                                             (package-version
-                                                                              old))
-                                                                            #\0))))))))
-                                replacements)))
+  (package-input-rewriting
+   (map (match-lambda
+          ((old . new)
+           `(,old unquote
+                  (package
+                    (inherit old)
+                    (replacement
+                     (package
+                       (inherit new)
+                       (name (string-pad-right
+                              (package-name new)
+                              (string-length (package-name old))
+                              #\0))
+                       (version (string-pad-right
+                                 (package-version new)
+                                 (string-length (package-version old))
+                                 #\0))))))))
+        replacements)))
 
 ;; For concerns and direction of improvement, see this thread:
 ;; https://lists.gnu.org/archive/html/guix-devel/2024-06/msg00275.html

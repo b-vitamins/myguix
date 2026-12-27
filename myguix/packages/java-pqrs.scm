@@ -2,12 +2,10 @@
   #:use-module (guix build-system trivial)
   #:use-module (guix download)
   #:use-module (guix gexp)
-  #:use-module (guix git-download)
   #:use-module ((guix licenses)
                 #:hide (openssl))
   #:use-module (guix packages)
   #:use-module (guix utils)
-  #:use-module (gnu packages adns)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages cpp)
@@ -76,9 +74,7 @@ commands against a Neo4j graph database over the Bolt protocol.")
     (license gpl3+)))
 
 (define-public apache-arrow-flight
-  (let* ( ;Patched gRPC that guards against the duplicate “re2::re2”
-         
-
+  (let* (;; Patched gRPC that guards against the duplicate “re2::re2”
          ;; target.
          (grpc-re2fix (package
                         (inherit grpc)

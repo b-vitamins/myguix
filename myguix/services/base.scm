@@ -4,22 +4,13 @@
   #:use-module (gnu services admin)
   #:use-module (gnu services base)
   #:use-module (gnu services shepherd)
-  #:use-module (gnu packages admin)
   #:use-module (gnu packages android)
-  #:use-module (gnu packages audio)
-  #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
-  #:use-module (gnu packages compression)
-  #:use-module (gnu packages fonts)
   #:use-module (gnu packages libusb)
   #:use-module (gnu packages linux)
-  #:use-module (gnu packages networking)
-  #:use-module (gnu packages package-management)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages python)
   #:use-module (gnu packages shells)
-  #:use-module (gnu system keyboard)
-  #:use-module (myguix system install)
   #:export (%my-base-services))
 
 (define %my-keyboard-layout
@@ -112,7 +103,7 @@
                                              android-udev-rules))))
 
    ;; sysctl is deliberately not included
-   
+
    (service special-files-service-type
             `(("/bin/sh" ,(file-append bash "/bin/sh"))
               ("/usr/bin/env" ,(file-append coreutils "/bin/env"))
@@ -128,7 +119,7 @@
 
    ;; Extra services not in upstream %base-services
    (service gpm-service-type) ;Console mouse support
-   
+
    ;; System resource limits
    (service pam-limits-service-type
             (list

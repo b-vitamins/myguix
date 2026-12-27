@@ -8,37 +8,22 @@
 
 (define-module (myguix packages messaging)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages crypto)
-  #:use-module (gnu packages cups)
-  #:use-module (gnu packages fontutils)
   #:use-module (gnu packages freedesktop)
-  #:use-module (gnu packages gcc)
   #:use-module (gnu packages gl)
-  #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
-  #:use-module (gnu packages gtk)
-  #:use-module (gnu packages kerberos)
-  #:use-module (gnu packages linux)
-  #:use-module (gnu packages nss)
-  #:use-module (gnu packages pulseaudio)
   #:use-module (gnu packages tls)
-  #:use-module (gnu packages xdisorg)
-  #:use-module (gnu packages xml)
   #:use-module (gnu packages xorg)
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix packages)
-  #:use-module (guix utils)
   #:use-module ((guix licenses)
                 :prefix license:)
-  #:use-module (myguix build-system binary)
   #:use-module (myguix build-system chromium-binary)
   #:use-module ((myguix packages nvidia) #:select (mesa-for-nvda))
   #:use-module ((myguix licenses)
-                :prefix license:)
-  #:use-module (ice-9 match))
+                :prefix license:))
 
 (define-public element-desktop
   (package
@@ -93,7 +78,9 @@
      "Element Desktop is a Matrix client for desktop with Element Web at
 its core.")
     ;; not working?
-    (properties '((release-monitoring-url . "https://github.com/element-hq/element-desktop/releases")))
+    (properties
+     '((release-monitoring-url
+        . "https://github.com/element-hq/element-desktop/releases")))
     (license license:asl2.0)))
 
 (define-public signal-desktop
@@ -149,7 +136,9 @@ its core.")
      "Signal Desktop is an Electron application that links with Signal on Android
 or iOS.")
     ;; doesn't work?
-    (properties '((release-monitoring-url . "https://github.com/signalapp/Signal-Desktop/releases")))
+    (properties
+     '((release-monitoring-url
+        . "https://github.com/signalapp/Signal-Desktop/releases")))
     (license license:agpl3)))
 
 (define-public discord

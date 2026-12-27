@@ -10,7 +10,6 @@
   #:use-module (guix i18n)
   #:use-module (myguix services secrets)
   #:use-module (srfi srfi-1)
-  #:use-module (srfi srfi-34)
   #:re-export (oci-service-type)
   #:export (oci-grobid-configuration
             oci-grobid-configuration?

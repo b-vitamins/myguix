@@ -5,7 +5,6 @@
   #:use-module (guix derivations)
   #:use-module (guix monads)
   #:use-module (guix packages)
-  #:use-module (guix store)
   #:use-module (ice-9 match)
   #:export (unredistributable-url-fetch))
 

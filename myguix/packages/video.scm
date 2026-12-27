@@ -1,7 +1,6 @@
 (define-module (myguix packages video)
   #:use-module ((guix licenses)
                 #:prefix license:)
-  #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages bootstrap)
@@ -29,7 +28,6 @@
   #:use-module ((gnu packages python-xyz)
                 #:hide (python-manimpango python-screeninfo))
   #:use-module (gnu packages python-science)
-  #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages video)
@@ -39,17 +37,14 @@
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system pyproject)
-  #:use-module (guix build-system meson)
   #:use-module (guix download)
   #:use-module (guix git-download)
   #:use-module (guix packages)
   #:use-module (guix gexp)
-  #:use-module (guix modules)
   #:use-module (guix utils)
   #:use-module (myguix packages)
   #:use-module (myguix packages nvidia)
   #:use-module (myguix packages python-pqrs)
-  #:use-module (myguix packages chrome)
   #:use-module (myguix build-system binary)
   #:use-module ((myguix licenses)
                 #:prefix myguix-license:)
@@ -76,11 +71,15 @@
     (native-inputs (list ffmpeg-4 python pkg-config))
     (home-page "https://github.com/dmlc/decord")
     (synopsis
-     "@code{Decord} is a reverse procedure of @code{Record}. It provides convenient video slicing methods based on a thin wrapper on top of hardware accelerated video decoders, e.g. 1) FFMPEG/LibAV, 2) NVIDEA Codecs, 3) Intel Codecs")
+     "Efficient video loader for deep learning")
     (description
-     "@code{Decord} was designed to handle awkward video shuffling experience in order to provide smooth experiences similar to random image loader for deep learning.
+     "@code{Decord} was designed to handle awkward video shuffling experience
+in order to provide smooth experiences similar to random image loader for deep
+learning.
 
-@code{Decord} is also able to decode audio from both video and audio files. One can slice video and audio together to get a synchronized result; hence providing a one-stop solution for both video and audio decoding.")
+@code{Decord} is also able to decode audio from both video and audio files.
+One can slice video and audio together to get a synchronized result; hence
+providing a one-stop solution for both video and audio decoding.")
     (license license:asl2.0)))
 
 (define-public nv-codec-headers
@@ -189,9 +188,10 @@ graphics hardware.")
                         #$flags)))))
     (synopsis (string-append (package-synopsis intel-media-driver)
                              " with nonfree kernels"))
-    (description (string-append (package-description intel-media-driver)
-                  "  This build of intel-media-driver includes nonfree blobs to fully enable the
-video decode capabilities of supported Intel GPUs."))))
+    (description
+     (string-append (package-description intel-media-driver)
+                    "  This build of intel-media-driver includes nonfree blobs to fully
+enable the video decode capabilities of supported Intel GPUs."))))
 
 (define-public nvidia-vaapi-driver
   (@ (myguix packages nvidia) nvidia-vaapi-driver))
@@ -253,7 +253,9 @@ video decode capabilities of supported Intel GPUs."))))
     (home-page "https://www.manim.community/")
     (synopsis "Mathematical animation engine")
     (description
-     "Manim is an animation engine for explanatory math videos. It's used to create precise programmatic animations, designed for creating explanatory math videos.")
+     "Manim is an animation engine for explanatory math videos.  It's used to
+create precise programmatic animations, designed for creating explanatory math
+videos.")
     (license license:expat)))
 
 (define-public grayjay

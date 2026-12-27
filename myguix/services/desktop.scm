@@ -1,6 +1,5 @@
 (define-module (myguix services desktop)
   #:use-module (gnu)
-  #:use-module (gnu packages)
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages nfs)
@@ -15,9 +14,7 @@
   #:use-module (gnu services dbus)
   #:use-module (gnu services sound)
   #:use-module (gnu services pm)
-  #:use-module (gnu system)
   #:use-module (gnu system privilege)
-  #:use-module (guix gexp)
   #:use-module (myguix services base)
   #:use-module (myguix services vpn)
   #:export (%my-desktop-services
@@ -120,7 +117,7 @@
                                              (experimental #f)))
 
            (service thermald-service-type) ;Intel thermal management
-           
+
            ;; File access
            (service gvfs-service-type)
 

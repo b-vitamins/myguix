@@ -1,8 +1,5 @@
 (define-module (myguix home services base)
   #:use-module (gnu services)
-  #:use-module (gnu packages)
-  #:use-module (gnu packages shells)
-  #:use-module (gnu packages shellutils)
   #:use-module (gnu home services)
   #:use-module (gnu home services shells)
   #:use-module (gnu home services xdg)
@@ -13,20 +10,20 @@
   #:use-module ((myguix system install) #:select (%myguix-channels))
   #:export (;; Service constructors
             xdg-directory-service
-            
+
             ;; Main service bundle
             %my-base-home-services
-            
+
             ;; Environment variables
             %base-shell-environment-variables
             %development-environment-variables
             %xdg-compliance-environment-variables
             %base-shell-aliases
-            
+
             ;; XDG directories
             %base-xdg-directories
             %development-xdg-directories
-            
+
             ;; Configuration files
             %default-dotguile
             %default-gdbinit
@@ -36,10 +33,10 @@
             %default-wgetrc
             %default-pythonrc
             %default-authinfo-readme
-            
+
             ;; Input configuration
             %default-inputrc-config
-            
+
             ;; Font configuration
             %base-font-config))
 
@@ -60,7 +57,8 @@
                                       (format #t "Creating directory: ~a~%"
                                               expanded-dir)
                                       (mkdir-p expanded-dir)
-                                      ;; Set appropriate permissions for sensitive directories
+                                      ;; Set appropriate permissions for
+                                      ;; sensitive directories
                                       (when (or (string-contains expanded-dir
                                                                  "gnupg")
                                                 (string-contains expanded-dir
@@ -80,15 +78,15 @@
     ("PAGER" . "less")
     ("LESS" . "-FRX")
     ("BROWSER" . "firefox")
-    
+
     ;; Shell history
     ("HISTSIZE" . "50000")
     ("SAVEHIST" . "50000")
     ("HISTFILE" . "$XDG_STATE_HOME/bash/history")
-    
+
     ;; Disable less history for privacy
     ("LESSHISTSIZE" . "0")
-    
+
     ;; Python best practices
     ("PYTHONDONTWRITEBYTECODE" . "1")
     ("PYTHONUNBUFFERED" . "1")))
@@ -98,10 +96,10 @@
   `(;; Build tools
     ("MAKEFLAGS" . "-j8")  ; Safe default, users can override
     ("CMAKE_GENERATOR" . "Ninja")
-    
+
     ;; CUDA
     ("CUDA_CACHE_PATH" . "$XDG_CACHE_HOME/nv")
-    
+
     ;; Compilation
     ("CCACHE_DIR" . "$XDG_CACHE_HOME/ccache")))
 
@@ -114,7 +112,7 @@
     ("PSQL_HISTORY" . "$XDG_STATE_HOME/psql/history")
     ("MYSQL_HISTFILE" . "$XDG_STATE_HOME/mysql/history")
     ("INPUTRC" . "$XDG_CONFIG_HOME/readline/inputrc")
-    
+
     ;; Python
     ("PYTHONSTARTUP" . "$XDG_CONFIG_HOME/python/pythonrc")
     ("PYTHONHISTFILE" . "$XDG_STATE_HOME/python/history")
@@ -123,45 +121,45 @@
     ("PIPENV_VENV_IN_PROJECT" . "1")
     ("WORKON_HOME" . "$XDG_DATA_HOME/virtualenvs")
     ("JUPYTER_CONFIG_DIR" . "$XDG_CONFIG_HOME/jupyter")
-    
+
     ;; Rust
     ("CARGO_HOME" . "$XDG_DATA_HOME/cargo")
     ("RUSTUP_HOME" . "$XDG_DATA_HOME/rustup")
-    
+
     ;; Go
     ("GOPATH" . "$XDG_DATA_HOME/go")
     ("GOMODCACHE" . "$XDG_CACHE_HOME/go/mod")
-    
+
     ;; Node.js
     ("NPM_CONFIG_USERCONFIG" . "$XDG_CONFIG_HOME/npm/npmrc")
     ("NPM_CONFIG_CACHE" . "$XDG_CACHE_HOME/npm")
-    
+
     ;; Security tools
     ("GNUPGHOME" . "$XDG_DATA_HOME/gnupg")
     ("PASSWORD_STORE_DIR" . "$XDG_DATA_HOME/password-store")
     ("NETRC" . "$XDG_CONFIG_HOME/netrc")
-    
+
     ;; Development tools
     ("GRADLE_USER_HOME" . "$XDG_DATA_HOME/gradle")
     ("ANDROID_HOME" . "$XDG_DATA_HOME/android")
     ("ANDROID_USER_HOME" . "$XDG_DATA_HOME/android")
     ("ANDROID_PREFS_ROOT" . "$XDG_CONFIG_HOME/android")
     ("ANDROID_EMULATOR_HOME" . "$XDG_DATA_HOME/android/emulator")
-    
+
     ;; Network tools
     ("WGETRC" . "$XDG_CONFIG_HOME/wget/wgetrc")
     ("CURL_HOME" . "$XDG_CONFIG_HOME/curl")
-    
+
     ;; Database tools
     ("PGPASSFILE" . "$XDG_CONFIG_HOME/pg/pgpass")
     ("PGSERVICEFILE" . "$XDG_CONFIG_HOME/pg/pg_service.conf")
     ("PGSYSCONFDIR" . "$XDG_CONFIG_HOME/pg")
-    
+
     ;; Cloud tools
     ("AWS_SHARED_CREDENTIALS_FILE" . "$XDG_CONFIG_HOME/aws/credentials")
     ("AWS_CONFIG_FILE" . "$XDG_CONFIG_HOME/aws/config")
     ("DOCKER_CONFIG" . "$XDG_CONFIG_HOME/docker")
-    
+
     ;; Other applications
     ("SCREENRC" . "$XDG_CONFIG_HOME/screen/screenrc")
     ("TMUX_TMPDIR" . "$XDG_RUNTIME_DIR")
@@ -186,7 +184,7 @@
     "~/.local/state"
     "~/.cache"
     "~/.config"
-    
+
     ;; Essential subdirectories
     "~/.local/share/applications"
     "~/.local/share/fonts"
@@ -206,7 +204,7 @@
     "~/.local/state/sqlite"
     "~/.local/state/psql"
     "~/.local/state/mysql"
-    
+
     ;; Cache directories
     "~/.cache/npm"
     "~/.cache/pip"
@@ -214,7 +212,7 @@
     "~/.cache/ccache"
     "~/.cache/python-eggs"
     "~/.cache/wget"
-    
+
     ;; Config directories
     "~/.config/python"
     "~/.config/npm"
@@ -226,7 +224,7 @@
     "~/.config/android"
     "~/.config/readline"
     "~/.config/wget"
-    
+
     ;; Data directories
     "~/.local/share/cargo"
     "~/.local/share/rustup"
@@ -341,7 +339,7 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
    ;; Include font paths
    "~/.guix-home/profile/share/fonts"
    "~/.local/share/fonts"
-   
+
    ;; Font preferences and aliases
    '(alias (family "monospace")
            (prefer (family "JetBrains Mono")
@@ -352,7 +350,7 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
                    (family "Hack")
                    (family "Source Code Pro")
                    (family "Liberation Mono")))
-   
+
    '(alias (family "sans-serif")
            (prefer (family "Inter")
                    (family "Roboto")
@@ -360,40 +358,40 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
                    (family "Open Sans")
                    (family "Liberation Sans")
                    (family "Noto Sans")))
-   
+
    '(alias (family "serif")
            (prefer (family "Charter")
                    (family "Roboto Serif")
                    (family "Roboto Slab")
                    (family "Liberation Serif")
                    (family "Noto Serif")))
-   
+
    ;; Better font rendering
    '(match (target "font")
       (edit (mode "assign")
             (name "antialias")
             (bool "true")))
-   
+
    '(match (target "font")
       (edit (mode "assign")
             (name "hinting")
             (bool "true")))
-   
+
    '(match (target "font")
       (edit (mode "assign")
             (name "hintstyle")
             (const "hintslight")))
-   
+
    '(match (target "font")
       (edit (mode "assign")
             (name "rgba")
             (const "rgb")))
-   
+
    '(match (target "font")
       (edit (mode "assign")
             (name "lcdfilter")
             (const "lcddefault")))
-   
+
    ;; Enable ligatures for programming fonts
    '(match (target "font")
       (test (name "family")
@@ -401,14 +399,14 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
       (edit (mode "assign")
             (name "fontfeatures")
             (string "liga on, calt on")))
-   
+
    '(match (target "font")
       (test (name "family")
             (string "JetBrains Mono"))
       (edit (mode "assign")
             (name "fontfeatures")
             (string "liga on, calt on")))
-   
+
    ;; Emoji font configuration
    '(match (target "pattern")
       (test (name "family")
@@ -416,21 +414,21 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
       (edit (mode "append")
             (name "family")
             (string "Noto Color Emoji")))
-   
+
    '(match (target "pattern")
       (test (name "family")
             (string "sans-serif"))
       (edit (mode "append")
             (name "family")
             (string "Noto Color Emoji")))
-   
+
    '(match (target "pattern")
       (test (name "family")
             (string "serif"))
       (edit (mode "append")
             (name "family")
             (string "Noto Color Emoji")))
-   
+
    ;; Disable bitmap fonts
    '(selectfont (rejectfont (pattern (patelt (name "scalable")
                                              (bool "false")))))))
@@ -441,11 +439,11 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
   (list
    ;; Shell configuration
    (service home-inputrc-service-type %default-inputrc-config)
-   
+
    ;; Dotfiles
    (service home-files-service-type
             `((".guile" ,%default-dotguile)))
-   
+
    ;; XDG config files
    (service home-xdg-configuration-files-service-type
             `(("gdb/gdbinit" ,%default-gdbinit)
@@ -455,19 +453,19 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
               ("wget/wgetrc" ,%default-wgetrc)
               ("python/pythonrc" ,%default-pythonrc)
               ("authinfo/README" ,%default-authinfo-readme)))
-   
+
    ;; Create XDG directories
    (xdg-directory-service (append %base-xdg-directories
                                   %development-xdg-directories))
-   
+
    ;; Guix channels
    (service home-channels-service-type
             (append %myguix-channels %default-channels))
-   
+
    ;; Font configuration
    (simple-service 'base-fontconfig home-fontconfig-service-type
                    %base-font-config)
-   
+
    ;; XDG user directories
    (service home-xdg-user-directories-service-type
             (home-xdg-user-directories-configuration
@@ -479,7 +477,7 @@ $XDG_DATA_HOME/authinfo/authinfo.gpg"))
              (publicshare "$HOME/public")
              (templates "$HOME/templates")
              (videos "$HOME/videos")))
-   
+
    ;; Base environment variables
    (simple-service 'base-environment-variables
                    home-environment-variables-service-type

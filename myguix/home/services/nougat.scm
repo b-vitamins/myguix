@@ -60,7 +60,6 @@
   #:use-module (gnu services configuration)
   #:use-module (guix gexp)
   #:use-module (guix records)
-  #:use-module (gnu packages python-web)
   #:use-module (myguix packages nlp)
   #:use-module (ice-9 match)
   #:export (nougat-configuration nougat-configuration?
@@ -79,13 +78,13 @@
 ;;; Configuration record definition
 
 (define-configuration/no-serialization nougat-configuration
-                                       (package
-                                         (file-like python-nougat-ocr)
-                                         "The nougat package to use. This should be a package object containing
+  (package
+    (file-like python-nougat-ocr)
+    "The nougat package to use. This should be a package object containing
 the nougat OCR software. Defaults to @code{python-nougat-ocr}.")
 
-                                       (model (string "0.1.0-base")
-                                        "The nougat model to use for OCR processing. Available options are:
+  (model (string "0.1.0-base")
+   "The nougat model to use for OCR processing. Available options are:
 @itemize
 @item @code{\"0.1.0-base\"} - Larger, more accurate model (~1.3GB)
 @item @code{\"0.1.0-small\"} - Smaller, faster model (~956MB)
@@ -93,35 +92,35 @@ the nougat OCR software. Defaults to @code{python-nougat-ocr}.")
 The base model provides better accuracy for complex academic documents
 but requires more memory and processing time.")
 
-                                       (host (string "127.0.0.1")
-                                        "The host address to bind the API server to. Use @code{\"127.0.0.1\"}
+  (host (string "127.0.0.1")
+   "The host address to bind the API server to. Use @code{\"127.0.0.1\"}
 for localhost-only access or @code{\"0.0.0.0\"} to accept connections
 from any network interface. For security, localhost is recommended
 unless you specifically need remote access.")
 
-                                       (port (integer 8503)
-                                        "The port number for the API server. Choose a port that doesn't
+  (port (integer 8503)
+   "The port number for the API server. Choose a port that doesn't
 conflict with other services. Defaults to 8503 (nougat's default).")
 
-                                       (batch-size (integer 1)
-                                        "Batch size for processing PDF pages. Higher values can improve
+  (batch-size (integer 1)
+   "Batch size for processing PDF pages. Higher values can improve
 throughput but require more memory. Start with 1 and increase if
 you have sufficient RAM and are processing many documents.")
 
-                                       (workers (integer 1)
-                                        "Number of worker processes to spawn. Multiple workers can process
+  (workers (integer 1)
+   "Number of worker processes to spawn. Multiple workers can process
 requests in parallel. Set this to the number of CPU cores for
 optimal performance, but be aware that each worker loads the model
 into memory.")
 
-                                       (cache-dir (string
-                                                   "${XDG_CACHE_HOME:-$HOME/.cache}/nougat")
-                                        "Directory for caching downloaded models and temporary files.
+  (cache-dir (string
+              "${XDG_CACHE_HOME:-$HOME/.cache}/nougat")
+   "Directory for caching downloaded models and temporary files.
 The models are large (1GB+) so ensure sufficient disk space.
 The directory will be created automatically if it doesn't exist.")
 
-                                       (log-level (string "INFO")
-                                        "Logging verbosity level. Available options:
+  (log-level (string "INFO")
+   "Logging verbosity level. Available options:
 @itemize
 @item @code{\"DEBUG\"} - Most verbose, useful for troubleshooting
 @item @code{\"INFO\"} - Standard operational messages
@@ -129,8 +128,8 @@ The directory will be created automatically if it doesn't exist.")
 @item @code{\"ERROR\"} - Error messages only
 @end itemize")
 
-                                       (extra-options (list '())
-                                        "List of additional command-line options to pass to nougat.
+  (extra-options (list '())
+   "List of additional command-line options to pass to nougat.
 Each option should be a string. For example:
 @code{(list \"--full-precision\" \"--no-skipping\")}"))
 
@@ -148,7 +147,7 @@ Each option should be a string. For example:
         (cache-dir (nougat-configuration-cache-dir config))
         (log-level (nougat-configuration-log-level config))
         (extra-options (nougat-configuration-extra-options config)))
-    
+
     (list (shepherd-service (provision '(nougat-api))
                             (documentation
                              "Run nougat OCR in API mode for PDF to markdown conversion")
@@ -229,105 +228,65 @@ Each option should be a string. For example:
                                                           "LIBRARY_PATH")
                                                          ""))))))))
                             (stop #~(make-kill-destructor))
-                            (actions (list (shepherd-action (name 'status-api)
-                                                            (documentation
-                                                             "Check API server status and display connection info")
-                                                            (procedure #~(lambda (running . args)
-                                                                           (if
-                                                                            running
-                                                                            (format
-                                                                             #t
-                                                                             "Nougat API is running on ~a:~a~%Model: ~a~%Log level: ~a~%Workers: ~a~%"
-                                                                             #$host
-                                                                             #$port
-                                                                             #$model
-                                                                             #$log-level
-                                                                             #$workers)
-                                                                            (format
-                                                                             #t
-                                                                             "Nougat API is not running~%"))
-                                                                           running)))
-                                           (shepherd-action (name 'show-config)
-                                                            (documentation
-                                                             "Display current configuration")
-                                                            (procedure #~(lambda (running . args)
-                                                                           (format
-                                                                            #t
-                                                                            "Nougat API Configuration:~%")
-                                                                           (format
-                                                                            #t
-                                                                            "  Status: ~a~%"
-                                                                            (if
-                                                                             running
-                                                                             "Running"
-                                                                             "Stopped"))
-                                                                           (format
-                                                                            #t
-                                                                            "  Host: ~a~%"
-                                                                            #$host)
-                                                                           (format
-                                                                            #t
-                                                                            "  Port: ~a~%"
-                                                                            #$port)
-                                                                           (format
-                                                                            #t
-                                                                            "  Model: ~a~%"
-                                                                            #$model)
-                                                                           (format
-                                                                            #t
-                                                                            "  Batch size: ~a~%"
-                                                                            #$batch-size)
-                                                                           (format
-                                                                            #t
-                                                                            "  Workers: ~a~%"
-                                                                            #$workers)
-                                                                           (format
-                                                                            #t
-                                                                            "  Cache dir: ~a~%"
-                                                                            #$cache-dir)
-                                                                           (format
-                                                                            #t
-                                                                            "  Log level: ~a~%"
-                                                                            #$log-level)
-                                                                           (format
-                                                                            #t
-                                                                            "  Extra options: ~a~%"
-                                                                            '#$extra-options)
-                                                                           #t)))
-                                           (shepherd-action (name 'test-api)
-                                                            (documentation
-                                                             "Test API connectivity")
-                                                            (procedure #~(lambda (running . args)
-                                                                           (if
-                                                                            running
-                                                                            (begin
-                                                                              
-                                                                              
-                                                                              (format
-                                                                               #t
-                                                                               "Testing API connectivity...~%")
-
-                                                                              
-                                                                              (format
-                                                                               #t
-                                                                               "Try: curl -X POST http://~a:~a/predict/ -F 'file=@document.pdf'~%"
-                                                                               #$host
-                                                                               #$port)
-
-                                                                              
-                                                                              (format
-                                                                               #t
-                                                                               "Or check root: curl http://~a:~a/~%"
-                                                                               #$host
-                                                                               #$port)
-                                                                              #t)
-                                                                            (begin
-                                                                              
-                                                                              
-                                                                              (format
-                                                                               #t
-                                                                               "Nougat API is not running. Start it first with: herd start nougat-api~%")
-                                                                              #f)))))))))))
+                            (actions
+                             (list
+                              (shepherd-action
+                               (name 'status-api)
+                               (documentation
+                                "Check API server status and display connection info")
+                               (procedure
+                                #~(lambda (running . args)
+                                    (if running
+                                        (format
+                                         #t
+                                         "Nougat API is running on ~a:~a~%Model: ~a~%Log level: ~a~%Workers: ~a~%"
+                                         #$host
+                                         #$port
+                                         #$model
+                                         #$log-level
+                                         #$workers)
+                                        (format #t "Nougat API is not running~%"))
+                                    running)))
+                              (shepherd-action
+                               (name 'show-config)
+                               (documentation "Display current configuration")
+                               (procedure
+                                #~(lambda (running . args)
+                                    (format #t "Nougat API Configuration:~%")
+                                    (format #t "  Status: ~a~%" (if running "Running" "Stopped"))
+                                    (format #t "  Host: ~a~%" #$host)
+                                    (format #t "  Port: ~a~%" #$port)
+                                    (format #t "  Model: ~a~%" #$model)
+                                    (format #t "  Batch size: ~a~%" #$batch-size)
+                                    (format #t "  Workers: ~a~%" #$workers)
+                                    (format #t "  Cache dir: ~a~%" #$cache-dir)
+                                    (format #t "  Log level: ~a~%" #$log-level)
+                                    (format #t "  Extra options: ~a~%" '#$extra-options)
+                                    #t)))
+                              (shepherd-action
+                               (name 'test-api)
+                               (documentation "Test API connectivity")
+                               (procedure
+                                #~(lambda (running . args)
+                                    (if running
+                                        (begin
+                                          (format #t "Testing API connectivity...~%")
+                                          (format
+                                           #t
+                                           "Try: curl -X POST http://~a:~a/predict/ -F 'file=@document.pdf'~%"
+                                           #$host
+                                           #$port)
+                                          (format
+                                           #t
+                                           "Or check root: curl http://~a:~a/~%"
+                                           #$host
+                                           #$port)
+                                          #t)
+                                        (begin
+                                          (format
+                                           #t
+                                           "Nougat API is not running. Start it first with: herd start nougat-api~%")
+                                          #f)))))))))))
 
 ;;; Service type definition
 

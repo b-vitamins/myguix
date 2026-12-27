@@ -2,7 +2,6 @@
 ;;; Copyright © 2022-2023 Pierre Langlois <pierre.langlois@gmx.com>
 
 (define-module (myguix packages wasm)
-  #:use-module (guix base32)
   #:use-module (guix gexp)
   #:use-module (guix packages)
   #:use-module ((guix licenses)
@@ -69,36 +68,37 @@ other APIs.")
               license:expat))))
 
 (define-public wasm32-wasi-clang-runtime
-  (package
-    (inherit clang-runtime-19)
-    (native-inputs (list clang-19 wasi-libc))
-    (inputs (list llvm-19))
-    (arguments
-     (list
-      #:build-type "Release"
-      #:tests? #f
-      ;; Stripping binaries breaks wasm linking, resulting in the following
-      ;; error: "archive has no index; run ranlib to add one".
-      #:strip-binaries? #f
-      #:configure-flags
-      #~(list "-DCMAKE_C_COMPILER=clang"
-              "-DCMAKE_C_COMPILER_TARGET=wasm32-wasi"
-              (string-append "-DCMAKE_SYSROOT="
-                             #$wasi-libc "/wasm32-wasi")
-              (string-append "-DCMAKE_C_FLAGS=-I "
-                             #$wasi-libc "/wasm32-wasi/include")
+  (hidden-package
+   (package
+     (inherit clang-runtime-19)
+     (native-inputs (list clang-19 wasi-libc))
+     (inputs (list llvm-19))
+     (arguments
+      (list
+       #:build-type "Release"
+       #:tests? #f
+       ;; Stripping binaries breaks wasm linking, resulting in the following
+       ;; error: "archive has no index; run ranlib to add one".
+       #:strip-binaries? #f
+       #:configure-flags
+       #~(list "-DCMAKE_C_COMPILER=clang"
+               "-DCMAKE_C_COMPILER_TARGET=wasm32-wasi"
+               (string-append "-DCMAKE_SYSROOT="
+                              #$wasi-libc "/wasm32-wasi")
+               (string-append "-DCMAKE_C_FLAGS=-I "
+                              #$wasi-libc "/wasm32-wasi/include")
 
-              ;; https://github.com/llvm/llvm-project/issues/63799
-              "-DCMAKE_SYSTEM_NAME=Generic"
+               ;; https://github.com/llvm/llvm-project/issues/63799
+               "-DCMAKE_SYSTEM_NAME=Generic"
 
-              "-DCOMPILER_RT_OS_DIR=wasi"
+               "-DCOMPILER_RT_OS_DIR=wasi"
 
-              "-DCOMPILER_RT_BAREMETAL_BUILD=On"
-              "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=On"
+               "-DCOMPILER_RT_BAREMETAL_BUILD=On"
+               "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=On"
 
-              ;; WASM only needs libclang_rt.builtins-wasm32.a from
-              ;; compiler-rt.
-              "../source/compiler-rt/lib/builtins")))))
+               ;; WASM only needs libclang_rt.builtins-wasm32.a from
+               ;; compiler-rt.
+               "../source/compiler-rt/lib/builtins"))))))
 
 ;; FIXME: Ideally we wouldn't need to build a separate compiler because clang
 ;; can support multiple targets at runtime.  However Guix patches the default
@@ -203,55 +203,47 @@ WebAssembly with WASI.")
     (build-system trivial-build-system)
     (arguments
      (list
-      #:builder (with-imported-modules '((guix build union)
-                                         (guix build utils))
-                                       #~(begin
-                                           (use-modules (guix build union)
-                                                        (guix build utils))
-                                           (union-build #$output
-                                                        (list #$wasm32-wasi-clang-runtime
-                                                              #$wasi-libc
-                                                              #$wasm32-wasi-libcxx))
-                                           (mkdir-p (string-append #$output
-                                                                   "/bin"))
+      #:builder
+      (with-imported-modules '((guix build union)
+                               (guix build utils))
+        #~(begin
+            (use-modules (guix build union)
+                         (guix build utils))
+            (union-build #$output
+                         (list #$wasm32-wasi-clang-runtime
+                               #$wasi-libc
+                               #$wasm32-wasi-libcxx))
+            (mkdir-p (string-append #$output "/bin"))
 
-                                           ;; We provide clang and clang++ via a wrapped program that sets
-                                           ;; include paths correctly so that it does not include paths from
-                                           ;; the host.
-                                           
-                                           ;; FIXME: Review how we can provide better support for
-                                           ;; cross-compiling with clang in Guix, maybe adding support for
-                                           ;; the CROSS_C_INCLUDE_PATH and CROSS_CPLUS_INCLUDE_PATH
-                                           ;; environment variables like GCC.
-                                           
-                                           (for-each (lambda (bin)
-                                                       (symlink (string-append #$wasm32-wasi-clang
-                                                                 bin)
-                                                                (string-append #$output
-                                                                 bin))
-                                                       (wrap-program (string-append #$output
-                                                                      bin)
-                                                         #:sh (string-append #$bash-minimal
-                                                               "/bin/bash")
-                                                         `("C_INCLUDE_PATH"
-                                                           ":" =
-                                                           (,(string-append #$output
-                                                              "/wasm32-wasi/include")))
-                                                         `("CPLUS_INCLUDE_PATH"
-                                                           ":" =
-                                                           ;; Make sure inclure/c++/v1 comes first for #include_next
-                                                           ;; to work.
-                                                           (,(string-append #$output
-                                                              "/wasm32-wasi/include/c++/v1") ,
-                                                            (string-append #$output
-                                                             "/wasm32-wasi/include")))))
-                                                     '("/bin/clang"
-                                                       "/bin/clang++"))
+            ;; We provide clang and clang++ via a wrapped program that
+            ;; sets include paths correctly so that it does not include
+            ;; paths from the host.
 
-                                           (symlink (string-append #$lld
-                                                     "/bin/wasm-ld")
-                                                    (string-append #$output
-                                                     "/bin/wasm-ld"))))))
+            ;; FIXME: Review how we can provide better support for
+            ;; cross-compiling with clang in Guix, maybe adding support
+            ;; for the CROSS_C_INCLUDE_PATH and CROSS_CPLUS_INCLUDE_PATH
+            ;; environment variables like GCC.
+
+            (for-each
+             (lambda (bin)
+               (symlink (string-append #$wasm32-wasi-clang bin)
+                        (string-append #$output bin))
+               (wrap-program (string-append #$output bin)
+                 #:sh (string-append #$bash-minimal "/bin/bash")
+                 `("C_INCLUDE_PATH" ":" =
+                   (,(string-append #$output "/wasm32-wasi/include")))
+                 `("CPLUS_INCLUDE_PATH" ":" =
+                   ;; Make sure inclure/c++/v1 comes first for
+                   ;; #include_next to work.
+                   (,(string-append #$output
+                                    "/wasm32-wasi/include/c++/v1")
+                    ,(string-append #$output
+                                    "/wasm32-wasi/include")))))
+             '("/bin/clang"
+               "/bin/clang++"))
+
+            (symlink (string-append #$lld "/bin/wasm-ld")
+                     (string-append #$output "/bin/wasm-ld"))))))
     (inputs (list bash-minimal
                   lld
                   wasi-libc

@@ -1,17 +1,13 @@
 (define-module (myguix packages go-pqrs)
-  #:use-module (gnu packages)
-  #:use-module (gnu packages golang)
   #:use-module (gnu packages golang-build)
   #:use-module (gnu packages golang-check)
   #:use-module (gnu packages golang-maths)
   #:use-module (gnu packages golang-web)
   #:use-module (gnu packages golang-compression)
-  #:use-module (gnu packages golang-crypto)
   #:use-module (gnu packages golang-xyz)
   #:use-module (gnu packages pkg-config)
   #:use-module (guix build-system go)
   #:use-module (guix git-download)
-  #:use-module (guix download)
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (guix packages)
@@ -387,33 +383,6 @@ forwards/backwards compatibility.")
     (description "Package arrow provides an implementation of Apache Arrow.")
     (license license:asl2.0)))
 
-(define-public go-github-com-x448-float16
-  (package
-    (name "go-github-com-x448-float16")
-    (version "0.8.4")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/x448/float16")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0qg6ya30fra20hpa2qzqqzs8l95lvw9yzd87fdzq195xqi6crb2l"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "github.com/x448/float16"))
-    (home-page "https://github.com/x448/float16")
-    (synopsis "Float16 (Binary16) in Go/Golang")
-    (description
-     "@@code{float16} package provides
-@@url{https://en.wikipedia.org/wiki/Half-precision_floating-point_format,IEEE
-754 half-precision floating-point format (binary16)} with IEEE 754 default
-rounding for conversions.  IEEE 754-2008 refers to this 16-bit floating-point
-format as binary16.")
-    (license license:expat)))
-
 (define-public go-github-com-d4l3k-go-bfloat16
   (package
     (name "go-github-com-d4l3k-go-bfloat16")
@@ -608,50 +577,52 @@ things aren't stack-allocated is the caller's responsibility.")
     (license license:bsd-3)))
 
 (define-public go-github-com-arbovm-levenshtein
-  (package
-    (name "go-github-com-arbovm-levenshtein")
-    (version "0.0.0-20160628152529-48b4e1c0c4d0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/arbovm/levenshtein")
-             (commit (go-version->git-ref version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0nmx2iip8xpnbmy6gvqpc9ikizr33dr40xgv746h0b0by8n7rv7y"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "github.com/arbovm/levenshtein"))
-    (home-page "https://github.com/arbovm/levenshtein")
-    (synopsis "Levenshtein Distance")
-    (description
-     "@@url{http://golang.org,Go} package to calculate the
+  (hidden-package
+   (package
+     (name "go-github-com-arbovm-levenshtein")
+     (version "0.0.0-20160628152529-48b4e1c0c4d0")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/arbovm/levenshtein")
+              (commit (go-version->git-ref version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0nmx2iip8xpnbmy6gvqpc9ikizr33dr40xgv746h0b0by8n7rv7y"))))
+     (build-system go-build-system)
+     (arguments
+      (list
+       #:import-path "github.com/arbovm/levenshtein"))
+     (home-page "https://github.com/arbovm/levenshtein")
+     (synopsis "Levenshtein Distance")
+     (description
+      "@@url{http://golang.org,Go} package to calculate the
 @@url{http://en.wikipedia.org/wiki/Levenshtein_distance,Levenshtein Distance}.")
-    (license license:bsd-3)))
+     (license license:bsd-3))))
 
 (define-public go-github-com-dgryski-trifles
-  (package
-    (name "go-github-com-dgryski-trifles")
-    (version "0.0.0-20240922021506-5ecb8eeff266")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/dgryski/trifles")
-             (commit (go-version->git-ref version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "071pnsyax99ikc58b110hdvqk1v46mqk6zdd0sshrf9lmwixwpnj"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "github.com/dgryski/trifles"))
-    (home-page "https://github.com/dgryski/trifles")
-    (synopsis "Collection of small Go programs")
-    (description "Trifles is a collection of small Go programs.")
-    (license license:expat)))
+  (hidden-package
+   (package
+     (name "go-github-com-dgryski-trifles")
+     (version "0.0.0-20240922021506-5ecb8eeff266")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/dgryski/trifles")
+              (commit (go-version->git-ref version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "071pnsyax99ikc58b110hdvqk1v46mqk6zdd0sshrf9lmwixwpnj"))))
+     (build-system go-build-system)
+     (arguments
+      (list
+       #:import-path "github.com/dgryski/trifles"))
+     (home-page "https://github.com/dgryski/trifles")
+     (synopsis "Collection of small Go programs")
+     (description "Trifles is a collection of small Go programs.")
+     (license license:expat))))
 
 (define-public go-github-com-agnivade-levenshtein
   (package
@@ -677,31 +648,6 @@ things aren't stack-allocated is the caller's responsibility.")
     (description
      "Package levenshtein is a Go implementation to calculate Levenshtein Distance.")
     (license license:expat)))
-
-(define-public go-nullprogram-com-x-optparse
-  (package
-    (name "go-nullprogram-com-x-optparse")
-    (version "1.0.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/skeeto/optparse-go")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1yzpzlhmxdm8gd8ikh9c91qmshjp1jg49l0qsslmm432wk19zym9"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "nullprogram.com/x/optparse"))
-    (home-page "https://nullprogram.com/x/optparse")
-    (synopsis "Traditional long option parser for Go")
-    (description
-     "Package optparse parses command line arguments very similarly to GNU
-@code{getopt_long()}.  It supports long options and optional arguments, but does
-not permute arguments.  It is intended as a replacement for Go's flag package.")
-    (license license:unlicense)))
 
 (define-public go-github-com-bytedance-sonic-loader
   (package
@@ -730,29 +676,30 @@ not permute arguments.  It is intended as a replacement for Go's flag package.")
     (license license:asl2.0)))
 
 (define-public go-github-com-twitchyliquid64-golang-asm
-  (package
-    (name "go-github-com-twitchyliquid64-golang-asm")
-    (version "0.15.1")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/twitchyliquid64/golang-asm")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1akw41i0snxqw9lqzmnn4gx6hd5js5dr1vmfkm49wxans4k14vw4"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "github.com/twitchyliquid64/golang-asm"))
-    (home-page "https://github.com/twitchyliquid64/golang-asm")
-    (synopsis "golang-asm")
-    (description
-     "This package provides a mirror of the assembler from the Go compiler, with
+  (hidden-package
+   (package
+     (name "go-github-com-twitchyliquid64-golang-asm")
+     (version "0.15.1")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/twitchyliquid64/golang-asm")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "1akw41i0snxqw9lqzmnn4gx6hd5js5dr1vmfkm49wxans4k14vw4"))))
+     (build-system go-build-system)
+     (arguments
+      (list
+       #:import-path "github.com/twitchyliquid64/golang-asm"))
+     (home-page "https://github.com/twitchyliquid64/golang-asm")
+     (synopsis "golang-asm")
+     (description
+      "This package provides a mirror of the assembler from the Go compiler, with
 import paths re-written for the assembler to be functional as a standalone
 library.")
-    (license license:bsd-3)))
+     (license license:bsd-3))))
 
 (define-public go-github-com-cloudwego-base64x
   (package
@@ -782,31 +729,32 @@ library.")
     (license (list license:asl2.0 license:asl2.0))))
 
 (define-public go-github-com-cloudwego-iasm
-  (package
-    (name "go-github-com-cloudwego-iasm")
-    (version "0.2.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/cloudwego/iasm")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0j9jvx6ijlr2xz3am4qrz5py68xpl8np7m7yfq9m2ilkli3ksq9x"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "github.com/cloudwego/iasm"))
-    (propagated-inputs (list go-nullprogram-com-x-optparse
-                             go-github-com-stretchr-testify
-                             go-github-com-knz-go-libedit
-                             go-github-com-klauspost-cpuid-v2
-                             go-github-com-davecgh-go-spew))
-    (home-page "https://github.com/cloudwego/iasm")
-    (synopsis "Interactive Assembler for Go")
-    (description "Dual-purpose assembly engine written in pure Golang.")
-    (license license:asl2.0)))
+  (hidden-package
+   (package
+     (name "go-github-com-cloudwego-iasm")
+     (version "0.2.0")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/cloudwego/iasm")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0j9jvx6ijlr2xz3am4qrz5py68xpl8np7m7yfq9m2ilkli3ksq9x"))))
+     (build-system go-build-system)
+     (arguments
+      (list
+       #:import-path "github.com/cloudwego/iasm"))
+     (propagated-inputs (list go-nullprogram-com-x-optparse
+                              go-github-com-stretchr-testify
+                              go-github-com-knz-go-libedit
+                              go-github-com-klauspost-cpuid-v2
+                              go-github-com-davecgh-go-spew))
+     (home-page "https://github.com/cloudwego/iasm")
+     (synopsis "Interactive Assembler for Go")
+     (description "Dual-purpose assembly engine written in pure Golang.")
+     (license license:asl2.0))))
 
 (define-public go-github-com-bytedance-sonic
   (package

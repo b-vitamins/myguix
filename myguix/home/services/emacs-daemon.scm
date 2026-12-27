@@ -1,7 +1,5 @@
 (define-module (myguix home services emacs-daemon)
-  #:use-module (gnu home services)
   #:use-module (gnu home services shepherd)
-  #:use-module (gnu packages emacs)
   #:use-module (gnu services)
   #:use-module (gnu services configuration)
   #:use-module (guix gexp)

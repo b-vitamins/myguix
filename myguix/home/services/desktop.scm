@@ -1,20 +1,16 @@
 (define-module (myguix home services desktop)
   #:use-module (gnu services)
-  #:use-module (gnu packages)
-  #:use-module (gnu packages package-management)
   #:use-module (gnu home services)
   #:use-module (gnu home services desktop)
   #:use-module (gnu home services sound)
-  #:use-module (gnu home services syncthing)
-  #:use-module (gnu home services xdg)
   #:use-module (guix gexp)
   #:use-module (myguix home services base)
   #:export (;; Environment variables
             %wayland-environment-variables
-            
+
             ;; XDG directories
             %desktop-xdg-directories
-            
+
             ;; MIME applications
             mimeapps-list
             mimeapps-associations
@@ -22,7 +18,7 @@
             home-mimeapps-service
             %gnome-mimeapps
             %kde-mimeapps
-            
+
             ;; Main service bundle
             %my-desktop-home-services))
 
@@ -47,19 +43,19 @@
     "~/.local/share/Trash"
     "~/.local/share/desktop-directories"
     "~/.local/share/keyrings"
-    
+
     ;; Browser/web
     "~/.cache/mozilla"
     "~/.cache/chromium"
-    
+
     ;; Media
     "~/.cache/mesa_shader_cache"
     "~/.cache/gstreamer-1.0"
     "~/.cache/thumbnails"
-    
+
     ;; Security
     "~/.local/share/password-store"
-    
+
     ;; Desktop environment specific
     "~/.cache/dconf"
     "~/.config/dconf"
@@ -235,17 +231,17 @@ from DEFAULTS, ADDED-ASSOCIATIONS, and REMOVED-ASSOCIATIONS."
   (append
    ;; Start with base services
    %my-base-home-services
-   
+
    (list
     ;; Desktop bus
     (service home-dbus-service-type)
-    
+
     ;; Sound
     (service home-pipewire-service-type)
-    
+
     ;; Desktop directories
     (xdg-directory-service %desktop-xdg-directories)
-    
+
     ;; Wayland environment variables
     (simple-service 'wayland-environment
                     home-environment-variables-service-type

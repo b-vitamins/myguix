@@ -7,7 +7,6 @@
   #:use-module (guix gexp)
   #:use-module (guix git-download)
   #:use-module (guix packages)
-  #:use-module (guix utils)
   #:use-module (ice-9 match)
   #:use-module ((guix licenses)
                 #:prefix license:)

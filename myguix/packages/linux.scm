@@ -29,7 +29,6 @@
 ;;; Copyright © 2024-2026 Maxim Cournoyer <maxim@guixotic.com>
 
 (define-module (myguix packages linux)
-  #:use-module (gnu packages)
   #:use-module (gnu packages admin)
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
@@ -111,7 +110,7 @@ some freedo package or an output of package-version procedure."
                         (get-extra-configs myguix-extra-linux-options)
                         modconfig
                         (extra-patches '()))
-  
+
   ;; TODO: This very directly depends on guix internals.
   ;; Throw it all out when we manage kernel hashes.
   (define gexp-inputs
@@ -151,43 +150,39 @@ some freedo package or an output of package-version procedure."
                    (origin-patches pristine-source))
            extra-patches)))
     (package
-      (inherit (customize-linux #:name name
-                                #:linux (package
-                                          (inherit freedo)
-                                          (version version)
-                                          (arguments
-                                           (substitute-keyword-arguments (package-arguments
-                                                                          freedo)
-                                             ((#:phases phases
-                                               '%standard-phases)
-                                              #~(modify-phases #$phases
-                                                  ;; Make sure the resulted package is compatible with
-                                                  ;; ‘customize-linux’.
-                                                  (add-before 'configure 'myguix-configure
-                                                    (lambda args
-                                                      (let ((defconfig (format
-                                                                        #f
-                                                                        "arch/~a/configs/myguix_defconfig"
-                                                                        #$(linux-srcarch))))
-                                                        (apply (assoc-ref #$phases
-                                                                          'configure)
-                                                               args)
-                                                        (modify-defconfig
-                                                         ".config"
-                                                         '#$(get-extra-configs
-                                                             this-package))
-                                                        (invoke "make"
-                                                         "savedefconfig")
-                                                        (rename-file
-                                                         "defconfig" defconfig)))))))))
-                                #:source (origin
-                                           (method url-fetch)
-                                           (uri url)
-                                           (hash hash)
-                                           (patches patches))
-                                #:configs configs
-                                #:defconfig defconfig
-                                #:modconfig modconfig))
+      (inherit
+       (customize-linux
+        #:name name
+        #:linux
+        (package
+          (inherit freedo)
+          (version version)
+          (arguments
+           (substitute-keyword-arguments
+               (package-arguments freedo)
+             ((#:phases phases '%standard-phases)
+              #~(modify-phases #$phases
+                  ;; Make sure the resulted package is compatible with
+                  ;; ‘customize-linux’.
+                  (add-before 'configure 'myguix-configure
+                    (lambda args
+                      (let ((defconfig
+                              (format #f "arch/~a/configs/myguix_defconfig"
+                                      #$(linux-srcarch))))
+                        (apply (assoc-ref #$phases 'configure) args)
+                        (modify-defconfig
+                         ".config"
+                         '#$(get-extra-configs this-package))
+                        (invoke "make" "savedefconfig")
+                        (rename-file "defconfig" defconfig)))))))))
+        #:source (origin
+                   (method url-fetch)
+                   (uri url)
+                   (hash hash)
+                   (patches patches))
+        #:configs configs
+        #:defconfig defconfig
+        #:modconfig modconfig))
       (home-page "https://www.kernel.org/")
       (synopsis "Linux kernel with nonfree binary blobs included")
       (description
@@ -245,7 +240,7 @@ some freedo package or an output of package-version procedure."
                                    #:key xanmod-branch
                                    kernel-hash
                                    xanmod-hash)
-  
+
   (define %upstream-linux-source
     (@@ (gnu packages linux) %upstream-linux-source))
 
@@ -294,7 +289,7 @@ some freedo package or an output of package-version procedure."
                             source
                             #:key (name "linux-xanmod")
                             (xanmod-defconfig "config_x86-64-v1"))
-  
+
   (define %default-extra-linux-options
     ((@@ (gnu packages linux) default-extra-linux-options)
      version))
@@ -328,11 +323,13 @@ some freedo package or an output of package-version procedure."
                 ;; Adapted from `make-linux-libre*'.
                 (chmod ".config" #o666)
                 (let ((port (open-file ".config" "a"))
-                      (extra-configuration #$(config->string (append
-                                                              %default-extra-linux-options
-                                                              ;; NOTE: These are configs expected by Guix
-                                                              ;; but missing from XanMod defconfig.
-                                                              '(("CONFIG_BLK_DEV_NVME" . #t))))))
+                      (extra-configuration
+                       #$(config->string
+                          (append
+                           %default-extra-linux-options
+                           ;; NOTE: These are configs expected by Guix
+                           ;; but missing from XanMod defconfig.
+                           '(("CONFIG_BLK_DEV_NVME" . #t))))))
                   (display extra-configuration port)
                   (close-port port))
                 (invoke "make" "oldconfig")
@@ -361,10 +358,12 @@ stable, responsive and smooth desktop experience.")))
   (make-linux-xanmod-source linux-xanmod-version
                             linux-xanmod-revision
                             #:xanmod-branch "main"
-                            #:kernel-hash (base32
-                                           "1sr58vsh39hdwk0z27lg14isqwn4g8m4r7a8z2rsyhkfwlmmd8mi")
-                            #:xanmod-hash (base32
-                                           "00la3fqwjzb35k6rig59apzxw905f1sh6zwx0sxg7k3dhp1gys9d")))
+                            #:kernel-hash
+                            (base32
+                             "1sr58vsh39hdwk0z27lg14isqwn4g8m4r7a8z2rsyhkfwlmmd8mi")
+                            #:xanmod-hash
+                            (base32
+                             "00la3fqwjzb35k6rig59apzxw905f1sh6zwx0sxg7k3dhp1gys9d")))
 
 (define-public linux-xanmod-lts-version
   "6.12.41")
@@ -374,10 +373,12 @@ stable, responsive and smooth desktop experience.")))
   (make-linux-xanmod-source linux-xanmod-lts-version
                             linux-xanmod-lts-revision
                             #:xanmod-branch "lts"
-                            #:kernel-hash (base32
-                                           "1sr58vsh39hdwk0z27lg14isqwn4g8m4r7a8z2rsyhkfwlmmd8mi")
-                            #:xanmod-hash (base32
-                                           "1k9p8ap2ghzn7qkbfj6rgd75wqp23xh32am1rf3k1j1j4j1k6gxx")))
+                            #:kernel-hash
+                            (base32
+                             "1sr58vsh39hdwk0z27lg14isqwn4g8m4r7a8z2rsyhkfwlmmd8mi")
+                            #:xanmod-hash
+                            (base32
+                             "1k9p8ap2ghzn7qkbfj6rgd75wqp23xh32am1rf3k1j1j4j1k6gxx")))
 
 ;; Linux-XanMod packages
 (define-public linux-xanmod
@@ -692,15 +693,17 @@ WLAN.TF.2.1-00021-QCARMSWP-1 (ath10k/QCA9377/hw1.0/firmware-6.bin)
     (license (list (nonfree (string-append
                              "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
                              "/linux-firmware.git/plain/LICENCE.atheros_firmware"))
-                   (license:non-copyleft (string-append
-                                          "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
-                                          "/linux-firmware.git/plain/LICENCE.open-ath9k-htc-firmware"))
+                   (license:non-copyleft
+                    (string-append
+                     "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
+                     "/linux-firmware.git/plain/LICENCE.open-ath9k-htc-firmware"))
                    (nonfree (string-append
                              "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
                              "/linux-firmware.git/plain/LICENSE.QualcommAtheros_ar3k"))
-                   (nonfree (string-append
-                             "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
-                             "/linux-firmware.git/plain/LICENSE.QualcommAtheros_ath10k"))))))
+                   (nonfree
+                    (string-append
+                     "https://git.kernel.org/pub/scm/linux/kernel/git/firmware"
+                     "/linux-firmware.git/plain/LICENSE.QualcommAtheros_ath10k"))))))
 
 (define-public ath3k-firmware
   (deprecated-package "ath3k-firmware" atheros-firmware))
@@ -770,7 +773,8 @@ integrated graphics chipsets, including GuC, HuC and DMC.")
                        "/linux-firmware.git/plain/LICENCE.i915")))))
 
 ;;; Note: To list firmwares sorted to update the description:
-;;; d=$(guix build -L . realtek-firmware); find $d -regex '.*\(bin\|fw\).*' | sed "s,$d/lib/firmware/,," | sort
+;;; d=$(guix build -L . realtek-firmware)
+;;; find $d -regex '.*\(bin\|fw\).*' | sed "s,$d/lib/firmware/,," | sort
 (define-public realtek-firmware
   (package
     (inherit linux-firmware)
@@ -1055,7 +1059,9 @@ to disable the conflicting rtw88 driver:
   ;; Blacklist conflicting kernel modules.
   (kernel-arguments '(\"modprobe.blacklist=rtw88_8821cu\"))
   (kernel-loadable-modules (list rtl8821cu-linux-module)))
-@end example")
+@end example
+
+Reconfigure the system afterwards to apply the change.")
       ;; Rejected by Guix beause it contains a binary blob in:
       ;; hal/rtl8821c/hal8821c_fw.c
       (license (nonfree
@@ -1304,7 +1310,8 @@ Linux device driver for the following chipsets:
        (method url-fetch)
        (uri (string-append
              "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/04/"
-             "852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2"
+             "852bb503-de7b-4810-a7dd-cbab62742f09_"
+             "7cf83a4c194116648d17707ae37d564f9c70bec2"
              ".cab"))
        (file-name (string-append name "-" version ".cab"))
        (sha256
@@ -1399,10 +1406,11 @@ chipsets from Broadcom:
 @item BCM20703A1
 @item BCM43142A0
 @end itemize")
-    (license (undistributable (string-append
-                               "https://raw.githubusercontent.com/winterheart/broadcom-bt-firmware"
-                               "/b60fa04881bf8f9b9d578f57d1dfa596cae2a82e"
-                               "/LICENSE.broadcom_bcm20702")))))
+    (license (undistributable
+              (string-append
+               "https://raw.githubusercontent.com/winterheart/broadcom-bt-firmware"
+               "/b60fa04881bf8f9b9d578f57d1dfa596cae2a82e"
+               "/LICENSE.broadcom_bcm20702")))))
 
 (define-public facetimehd
   (package

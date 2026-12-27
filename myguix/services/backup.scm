@@ -145,190 +145,190 @@
               (string->list name))))
 
 (define-configuration/no-serialization borg-backup-job
-                                       (borg (package
-                                               borg)
-                                        "The Borg package to be used for the current job.")
-                                       (user (string "root")
-                                        "The user used for running the current job.")
-                                       (group (string "root")
-                                        "The group used for running the current job.")
-                                       (log-file (maybe-string)
-                                        "The file system path to the log file for this job.  By default the
+  (borg (package
+          borg)
+   "The Borg package to be used for the current job.")
+  (user (string "root")
+   "The user used for running the current job.")
+  (group (string "root")
+   "The group used for running the current job.")
+  (log-file (maybe-string)
+   "The file system path to the log file for this job.  By default the
 file will be @file{/var/log/borg-backup/@var{job-name}.log}, where @var{job-name}
 is the value of the @code{name} field.  For Guix Home services it defaults to
 @file{$XDG_STATE_HOME/shepherd/borg-backup/@var{job-name}.log}.")
-                                       (max-duration (maybe-number)
-                                        "The maximum duration in seconds that a timer-triggered run may
+  (max-duration (maybe-number)
+   "The maximum duration in seconds that a timer-triggered run may
 last.  Past @code{max-duration} seconds, Shepherd forcefully terminates it.")
-                                       (wait-for-termination? (boolean #f)
-                                        "Wait until the current run has finished before
+  (wait-for-termination? (boolean #f)
+   "Wait until the current run has finished before
 considering executing it again; otherwise, execute it strictly on every event,
 at the risk of overlapping runs.")
-                                       (name (string)
-                                        "A short shell-safe name identifying this job.  Names must only contain
+  (name (string)
+   "A short shell-safe name identifying this job.  Names must only contain
 letters, digits, @code{.}, @code{_}, @code{+}, and @code{-}.")
-                                       (repository (string)
-                                        "The Borg repository target of this job.")
-                                       (passphrase-file (maybe-lowerable)
-                                        "A file name or file-like object containing the repository
+  (repository (string)
+   "The Borg repository target of this job.")
+  (passphrase-file (maybe-lowerable)
+   "A file name or file-like object containing the repository
 passphrase.  The passphrase is passed to Borg through
 @code{BORG_PASSPHRASE_FD}.  This option is mutually exclusive with
 @code{passcommand}.")
-                                       (passcommand (maybe-string)
-                                        "A command string passed through @code{BORG_PASSCOMMAND}.  Use
+  (passcommand (maybe-string)
+   "A command string passed through @code{BORG_PASSCOMMAND}.  Use
 this for password managers or other secret providers.  This option is mutually
 exclusive with @code{passphrase-file}.")
-                                       (encryption (string "repokey")
-                                        "The encryption mode used when initializing a repository.  This
+  (encryption (string "repokey")
+   "The encryption mode used when initializing a repository.  This
 is only used by @command{borg init}.")
-                                       (append-only? (boolean #f)
-                                        "Whether to pass @code{--append-only} when initializing a new
+  (append-only? (boolean #f)
+   "Whether to pass @code{--append-only} when initializing a new
 repository.")
-                                       (make-parent-directories? (boolean #f)
-                                        "Whether to pass @code{--make-parent-dirs} when
+  (make-parent-directories? (boolean #f)
+   "Whether to pass @code{--make-parent-dirs} when
 initializing a new repository.")
-                                       (initialize-repository? (boolean #f)
-                                        "Whether scheduled backup runs should automatically
+  (initialize-repository? (boolean #f)
+   "Whether scheduled backup runs should automatically
 initialize a missing local repository before the first backup.  Remote
 repositories are never auto-initialized; use @command{borg-guix init JOB} for
 those.")
-                                       (archive-name-format (maybe-string)
-                                        "The format string for archive names.  When unset, it
+  (archive-name-format (maybe-string)
+   "The format string for archive names.  When unset, it
 defaults to a value derived from the job name:
 @code{{hostname}-{user}-@var{job-name}-{now:%Y-%m-%dT%H:%M:%S}}.  When you
 override this field, set @code{archive-match-pattern} too unless your custom
 format keeps the same unique prefix.")
-                                       (archive-match-pattern (maybe-string)
-                                        "The @option{--glob-archives} pattern used for prune
+  (archive-match-pattern (maybe-string)
+   "The @option{--glob-archives} pattern used for prune
 and archive checks.  When unset, it defaults to
 @code{{hostname}-{user}-@var{job-name}-*}, which safely scopes maintenance to a
 single job.")
-                                       (schedule (gexp-or-string)
-                                        "A string or gexp representing the frequency of backup runs.  Gexps
+  (schedule (gexp-or-string)
+   "A string or gexp representing the frequency of backup runs.  Gexps
 must evaluate to @code{calendar-event} records or to strings.  Strings must
 contain Vixie cron date lines.")
-                                       (check-schedule (maybe-gexp-or-string)
-                                        "An optional string or gexp representing the frequency of
+  (check-schedule (maybe-gexp-or-string)
+   "An optional string or gexp representing the frequency of
 integrity checks.  When set, an additional Shepherd timer runs
 @command{borg check} using this job's check-related fields.")
-                                       (requirement (maybe-list-of-symbols)
-                                        "The list of Shepherd services that this job depends upon.  When
+  (requirement (maybe-list-of-symbols)
+   "The list of Shepherd services that this job depends upon.  When
 unset it defaults to @code{'()}, for Guix Home.  Otherwise it defaults to
 @code{'(user-processes file-systems)}.")
-                                       (paths (list-of-lowerables '())
-                                        "The list of files or directories to back up.  It must be a list of
+  (paths (list-of-lowerables '())
+   "The list of files or directories to back up.  It must be a list of
 values that can be lowered to strings.")
-                                       (patterns (list-of-strings '())
-                                        "A list of Borg @option{--pattern} rules.")
-                                       (patterns-files (list-of-lowerables '())
-                                        "A list of values lowered to strings and passed via
+  (patterns (list-of-strings '())
+   "A list of Borg @option{--pattern} rules.")
+  (patterns-files (list-of-lowerables '())
+   "A list of values lowered to strings and passed via
 @option{--patterns-from}.")
-                                       (exclude-patterns (list-of-strings '())
-                                        "A list of Borg @option{--exclude} patterns.")
-                                       (exclude-files (list-of-lowerables '())
-                                        "A list of values lowered to strings and passed via
+  (exclude-patterns (list-of-strings '())
+   "A list of Borg @option{--exclude} patterns.")
+  (exclude-files (list-of-lowerables '())
+   "A list of values lowered to strings and passed via
 @option{--exclude-from}.")
-                                       (exclude-caches? (boolean #f)
-                                        "Whether to pass @option{--exclude-caches}.")
-                                       (exclude-if-present (list-of-strings '())
-                                        "A list of tag file names passed through repeated
+  (exclude-caches? (boolean #f)
+   "Whether to pass @option{--exclude-caches}.")
+  (exclude-if-present (list-of-strings '())
+   "A list of tag file names passed through repeated
 @option{--exclude-if-present} flags.")
-                                       (keep-exclude-tags? (boolean #f)
-                                        "Whether to pass @option{--keep-exclude-tags}.")
-                                       (one-file-system? (boolean #f)
-                                        "Whether to pass @option{--one-file-system}.")
-                                       (compression (string "lz4")
-                                        "Compression algorithm and level, for example @code{\"lz4\"},
+  (keep-exclude-tags? (boolean #f)
+   "Whether to pass @option{--keep-exclude-tags}.")
+  (one-file-system? (boolean #f)
+   "Whether to pass @option{--one-file-system}.")
+  (compression (string "lz4")
+   "Compression algorithm and level, for example @code{\"lz4\"},
 @code{\"zstd,3\"}, @code{\"lzma,6\"}, or @code{\"none\"}.")
-                                       (verbose? (boolean #f)
-                                        "Whether to use Borg's informational logging output.")
-                                       (stats? (boolean #t)
-                                        "Whether create and prune operations should print statistics.")
-                                       (progress? (boolean #f)
-                                        "Whether to show progress information during Borg operations.")
-                                       (show-rc? (boolean #t)
-                                        "Whether Borg should log its return code with
+  (verbose? (boolean #f)
+   "Whether to use Borg's informational logging output.")
+  (stats? (boolean #t)
+   "Whether create and prune operations should print statistics.")
+  (progress? (boolean #f)
+   "Whether to show progress information during Borg operations.")
+  (show-rc? (boolean #t)
+   "Whether Borg should log its return code with
 @option{--show-rc}.")
-                                       (lock-wait (number 600)
-                                        "The maximum number of seconds Borg should wait for a repository
+  (lock-wait (number 600)
+   "The maximum number of seconds Borg should wait for a repository
 or cache lock.")
-                                       (remote-path (maybe-string)
-                                        "The value passed to Borg's @option{--remote-path}.")
-                                       (rsh-command (maybe-string)
-                                        "The value passed to Borg's @option{--rsh}.")
-                                       (environment-variables (list-of-lowerables '())
-                                        "A list of @code{NAME=VALUE} strings, or values
+  (remote-path (maybe-string)
+   "The value passed to Borg's @option{--remote-path}.")
+  (rsh-command (maybe-string)
+   "The value passed to Borg's @option{--rsh}.")
+  (environment-variables (list-of-lowerables '())
+   "A list of @code{NAME=VALUE} strings, or values
 lowered to such strings, added to the environment before invoking Borg.")
-                                       (extra-options (list-of-lowerables '())
-                                        "A list of values lowered to strings and passed to Borg before
+  (extra-options (list-of-lowerables '())
+   "A list of values lowered to strings and passed to Borg before
 the subcommand.  Use this for common options not modeled explicitly by the
 service.")
-                                       (extra-init-flags (list-of-lowerables '())
-                                        "Additional command-line arguments passed to
+  (extra-init-flags (list-of-lowerables '())
+   "Additional command-line arguments passed to
 @command{borg init}.")
-                                       (extra-create-flags (list-of-lowerables '())
-                                        "Additional command-line arguments passed to
+  (extra-create-flags (list-of-lowerables '())
+   "Additional command-line arguments passed to
 @command{borg create}.")
-                                       (prune? (boolean #t)
-                                        "Whether scheduled backup runs should prune old archives when a prune
+  (prune? (boolean #t)
+   "Whether scheduled backup runs should prune old archives when a prune
 policy is configured.")
-                                       (prune-keep-within (maybe-string)
-                                        "The value passed to @option{--keep-within}.")
-                                       (prune-keep-last (maybe-number)
-                                        "The value passed to @option{--keep-last}.")
-                                       (prune-keep-secondly (maybe-number)
-                                        "The value passed to @option{--keep-secondly}.")
-                                       (prune-keep-minutely (maybe-number)
-                                        "The value passed to @option{--keep-minutely}.")
-                                       (prune-keep-hourly (maybe-number)
-                                        "The value passed to @option{--keep-hourly}.")
-                                       (prune-keep-daily (maybe-number)
-                                        "The value passed to @option{--keep-daily}.")
-                                       (prune-keep-weekly (maybe-number)
-                                        "The value passed to @option{--keep-weekly}.")
-                                       (prune-keep-monthly (maybe-number)
-                                        "The value passed to @option{--keep-monthly}.")
-                                       (prune-keep-quarterly-13weekly (maybe-number)
-                                        "The value passed to
+  (prune-keep-within (maybe-string)
+   "The value passed to @option{--keep-within}.")
+  (prune-keep-last (maybe-number)
+   "The value passed to @option{--keep-last}.")
+  (prune-keep-secondly (maybe-number)
+   "The value passed to @option{--keep-secondly}.")
+  (prune-keep-minutely (maybe-number)
+   "The value passed to @option{--keep-minutely}.")
+  (prune-keep-hourly (maybe-number)
+   "The value passed to @option{--keep-hourly}.")
+  (prune-keep-daily (maybe-number)
+   "The value passed to @option{--keep-daily}.")
+  (prune-keep-weekly (maybe-number)
+   "The value passed to @option{--keep-weekly}.")
+  (prune-keep-monthly (maybe-number)
+   "The value passed to @option{--keep-monthly}.")
+  (prune-keep-quarterly-13weekly (maybe-number)
+   "The value passed to
 @option{--keep-13weekly}.")
-                                       (prune-keep-quarterly-3monthly (maybe-number)
-                                        "The value passed to
+  (prune-keep-quarterly-3monthly (maybe-number)
+   "The value passed to
 @option{--keep-3monthly}.")
-                                       (prune-keep-yearly (maybe-number)
-                                        "The value passed to @option{--keep-yearly}.")
-                                       (prune-save-space? (boolean #f)
-                                        "Whether to pass @option{--save-space} to
+  (prune-keep-yearly (maybe-number)
+   "The value passed to @option{--keep-yearly}.")
+  (prune-save-space? (boolean #f)
+   "Whether to pass @option{--save-space} to
 @command{borg prune}.")
-                                       (extra-prune-flags (list-of-lowerables '())
-                                        "Additional command-line arguments passed to
+  (extra-prune-flags (list-of-lowerables '())
+   "Additional command-line arguments passed to
 @command{borg prune}.")
-                                       (compact? (boolean #t)
-                                        "Whether scheduled backup runs should compact the repository after
+  (compact? (boolean #t)
+   "Whether scheduled backup runs should compact the repository after
 pruning when compaction is enabled.")
-                                       (compact-threshold (maybe-number)
-                                        "The value passed to @option{--threshold} for
+  (compact-threshold (maybe-number)
+   "The value passed to @option{--threshold} for
 @command{borg compact}.")
-                                       (compact-cleanup-commits? (boolean #f)
-                                        "Whether to pass @option{--cleanup-commits} to
+  (compact-cleanup-commits? (boolean #f)
+   "Whether to pass @option{--cleanup-commits} to
 @command{borg compact}.")
-                                       (extra-compact-flags (list-of-lowerables '())
-                                        "Additional command-line arguments passed to
+  (extra-compact-flags (list-of-lowerables '())
+   "Additional command-line arguments passed to
 @command{borg compact}.")
-                                       (check-repository? (boolean #t)
-                                        "Whether scheduled or manual @command{borg check} runs
+  (check-repository? (boolean #t)
+   "Whether scheduled or manual @command{borg check} runs
 should include repository checks.")
-                                       (check-archives? (boolean #f)
-                                        "Whether scheduled or manual @command{borg check} runs
+  (check-archives? (boolean #f)
+   "Whether scheduled or manual @command{borg check} runs
 should include archive checks.")
-                                       (check-verify-data? (boolean #f)
-                                        "Whether archive checks should use
+  (check-verify-data? (boolean #f)
+   "Whether archive checks should use
 @option{--verify-data}.")
-                                       (check-max-duration (maybe-number)
-                                        "The value passed to @option{--max-duration} for partial
+  (check-max-duration (maybe-number)
+   "The value passed to @option{--max-duration} for partial
 repository checks.  Per Borg's rules, this can only be used for
 repository-only checks.")
-                                       (extra-check-flags (list-of-lowerables '())
-                                        "Additional command-line arguments passed to
+  (extra-check-flags (list-of-lowerables '())
+   "Additional command-line arguments passed to
 @command{borg check}."))
 
 ;; (for-home (borg-backup-configuration ...)) is not able to replace for-home?
@@ -834,12 +834,14 @@ repository-only checks.")
                                     (loop rest) status))))))
 
       (define (backup-status)
-        (let ((prelude-status (if (repository-needs-initialization?)
-                                  (begin
-                                    (format #t
-                                     "Initializing missing Borg repository for job '~a'.~%"
-                                     (job-ref 'name))
-                                    (run-borg-command (init-command))) 0)))
+        (let ((prelude-status
+               (if (repository-needs-initialization?)
+                   (begin
+                     (format #t
+                             "Initializing missing Borg repository for job '~a'.~%"
+                             (job-ref 'name))
+                     (run-borg-command (init-command)))
+                   0)))
           (if (zero? prelude-status)
               (run-sequence (append (list (create-command))
                                     (if (job-prune-enabled?)
@@ -1021,53 +1023,36 @@ repository-only checks.")
                                      #:home-service? home-service?))
         (requirement (borg-job-requirement config
                                            #:home-service? home-service?)))
-    (shepherd-service (provision (list (borg-backup-job-service-symbol name
-                                        "backup")))
-                      (requirement requirement)
-                      (documentation "Run Borg backups on a regular basis.")
-                      (modules (borg-backup-job-modules #:home-service?
-                                                        home-service?))
-                      (start #~(make-timer-constructor (if (string? #$schedule)
-                                                           (cron-string->calendar-event #$schedule)
-                                                           #$schedule)
-                                                       (command #$(borg-backup-job-command
-                                                                   name
-                                                                   "backup"
-                                                                   #:home-service?
-                                                                   home-service?)
-                                                                #$@(if
-                                                                    home-service?
-                                                                    '()
-                                                                    (list
-                                                                     #:user
-                                                                     user))
-                                                                #$@(if
-                                                                    home-service?
-                                                                    '()
-                                                                    (list
-                                                                     #:group
-                                                                     group))
-                                                                #$@(if
-                                                                    home-service?
-                                                                    '()
-                                                                    (list
-                                                                          #:environment-variables #~
-                                                                          (list
-                                                                           (string-append
-                                                                            "HOME="
-                                                                            (passwd:dir
-                                                                             (getpwnam #$user))))))
-                                                                #:log-file #$log-file
-                                                                #:wait-for-termination? #$wait-for-termination?
-                                                                #:max-duration #$
-                                                                (and (maybe-value-set?
-                                                                      max-duration)
-                                                                 max-duration))))
-                      (stop #~(make-timer-destructor))
-                      (actions (list (shepherd-action (inherit
-                                                       shepherd-trigger-action)
-                                                      (documentation
-                                                       "Manually trigger a backup without waiting for the schedule.")))))))
+    (shepherd-service
+     (provision (list (borg-backup-job-service-symbol name "backup")))
+     (requirement requirement)
+     (documentation "Run Borg backups on a regular basis.")
+     (modules (borg-backup-job-modules #:home-service? home-service?))
+     (start
+      #~(make-timer-constructor
+         (if (string? #$schedule)
+             (cron-string->calendar-event #$schedule)
+             #$schedule)
+         (command #$(borg-backup-job-command name "backup"
+                                             #:home-service? home-service?)
+                  #$@(if home-service? '() (list #:user user))
+                  #$@(if home-service? '() (list #:group group))
+                  #$@(if home-service?
+                         '()
+                         (list #:environment-variables
+                               #~(list (string-append
+                                        "HOME="
+                                        (passwd:dir (getpwnam #$user))))))
+                  #:log-file #$log-file
+                  #:wait-for-termination? #$wait-for-termination?
+                  #:max-duration #$(and (maybe-value-set? max-duration)
+                                        max-duration))))
+     (stop #~(make-timer-destructor))
+     (actions
+      (list (shepherd-action
+             (inherit shepherd-trigger-action)
+             (documentation
+              "Manually trigger a backup without waiting for the schedule.")))))))
 
 (define* (borg-check-job->shepherd-service config
                                            #:key (home-service? #f))
@@ -1082,54 +1067,36 @@ repository-only checks.")
         (requirement (borg-job-requirement config
                                            #:home-service? home-service?)))
     (and (maybe-value-set? schedule)
-         (shepherd-service (provision (list (borg-backup-job-service-symbol
-                                             name "check")))
-                           (requirement requirement)
-                           (documentation
-                            "Run Borg integrity checks on a regular basis.")
-                           (modules (borg-backup-job-modules #:home-service?
-                                                             home-service?))
-                           (start #~(make-timer-constructor (if (string? #$schedule)
-                                                                (cron-string->calendar-event #$schedule)
-                                                                #$schedule)
-                                                            (command #$(borg-backup-job-command
-                                                                        name
-                                                                        "check"
-                                                                        #:home-service?
-                                                                        home-service?)
-                                                                     #$@(if
-                                                                         home-service?
-                                                                         '()
-                                                                         (list
-                                                                          #:user
-                                                                          user))
-                                                                     #$@(if
-                                                                         home-service?
-                                                                         '()
-                                                                         (list
-                                                                          #:group
-                                                                          group))
-                                                                     #$@(if
-                                                                         home-service?
-                                                                         '()
-                                                                         (list
-                                                                          #:environment-variables #~
-                                                                          (list
-                                                                           (string-append
-                                                                            "HOME="
-                                                                            (passwd:dir
-                                                                             (getpwnam #$user))))))
-                                                                     #:log-file #$log-file
-                                                                     #:wait-for-termination? #$wait-for-termination?
-                                                                     #:max-duration #$
-                                                                     (and (maybe-value-set?
-                                                                           max-duration)
-                                                                      max-duration))))
-                           (stop #~(make-timer-destructor))
-                           (actions (list (shepherd-action (inherit
-                                                            shepherd-trigger-action)
-                                                           (documentation
-                                                            "Manually trigger a Borg integrity check."))))))))
+         (shepherd-service
+          (provision (list (borg-backup-job-service-symbol name "check")))
+          (requirement requirement)
+          (documentation "Run Borg integrity checks on a regular basis.")
+          (modules (borg-backup-job-modules #:home-service? home-service?))
+          (start
+           #~(make-timer-constructor
+              (if (string? #$schedule)
+                  (cron-string->calendar-event #$schedule)
+                  #$schedule)
+              (command #$(borg-backup-job-command name "check"
+                                                  #:home-service? home-service?)
+                       #$@(if home-service? '() (list #:user user))
+                       #$@(if home-service? '() (list #:group group))
+                       #$@(if home-service?
+                              '()
+                              (list #:environment-variables
+                                    #~(list (string-append
+                                             "HOME="
+                                             (passwd:dir (getpwnam #$user))))))
+                       #:log-file #$log-file
+                       #:wait-for-termination? #$wait-for-termination?
+                       #:max-duration #$(and (maybe-value-set? max-duration)
+                                             max-duration))))
+          (stop #~(make-timer-destructor))
+          (actions
+           (list (shepherd-action
+                  (inherit shepherd-trigger-action)
+                  (documentation
+                   "Manually trigger a Borg integrity check."))))))))
 
 (define (borg-guix-wrapper-package jobs)
   (package
@@ -1160,33 +1127,30 @@ arbitrary Borg commands with the job's repository and authentication settings.")
 
 (define borg-backup-service-type
   (service-type (name 'borg-backup)
-                (extensions (list (service-extension profile-service-type
-                                   borg-backup-service-profile)
-                                  (service-extension
-                                   shepherd-root-service-type
-                                   (match-record-lambda <borg-backup-configuration>
-                                     (jobs home-service?)
-                                     (append-map (lambda (job)
-                                                   (let ((check-service (borg-check-job->shepherd-service
-                                                                         job
-                                                                         #:home-service?
-                                                                         home-service?)))
-                                                     (append (list (borg-backup-job->shepherd-service
-                                                                    job
-                                                                    #:home-service?
-                                                                    home-service?))
-                                                             (if check-service
-                                                              (list
-                                                               check-service)
-                                                              '()))))
-                                                 (validate-borg-backup-jobs
-                                                  jobs))))))
+                (extensions
+                 (list (service-extension profile-service-type
+                                          borg-backup-service-profile)
+                       (service-extension
+                        shepherd-root-service-type
+                        (match-record-lambda <borg-backup-configuration>
+                          (jobs home-service?)
+                          (append-map
+                           (lambda (job)
+                             (let ((check-service
+                                    (borg-check-job->shepherd-service
+                                     job #:home-service? home-service?)))
+                               (append (list (borg-backup-job->shepherd-service
+                                              job #:home-service? home-service?))
+                                       (if check-service
+                                           (list check-service)
+                                           '()))))
+                           (validate-borg-backup-jobs jobs))))))
                 (compose concatenate)
                 (extend (lambda (config jobs)
-                          (borg-backup-configuration (inherit config)
-                                                     (jobs (append (borg-backup-configuration-jobs
-                                                                    config)
-                                                                   jobs)))))
+                          (borg-backup-configuration
+                           (inherit config)
+                           (jobs (append (borg-backup-configuration-jobs config)
+                                         jobs)))))
                 (default-value (borg-backup-configuration))
                 (description
                  "This service configures Shepherd timers for production-oriented Borg

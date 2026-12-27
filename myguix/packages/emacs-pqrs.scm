@@ -4,7 +4,6 @@
   #:use-module (guix build-system cargo)
   #:use-module (guix packages)
   #:use-module (guix download)
-  #:use-module (gnu packages emacs)
   #:use-module (gnu packages emacs-build)
   #:use-module ((gnu packages emacs-xyz)
                 #:hide (emacs-sly emacs-sly-asdf emacs-sly-quicklisp))
@@ -14,14 +13,11 @@
   #:use-module (gnu packages linux)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages sqlite)
-  #:use-module (guix build-system glib-or-gtk)
   #:use-module (guix gexp)
   #:use-module (guix utils)
   #:use-module (guix git-download)
   #:use-module (guix build-system emacs)
-  #:use-module (myguix packages rust-crates-pqrs)
-  #:use-module (gnu packages llvm-meta)
-  #:use-module (gnu packages llvm))
+  #:use-module (myguix packages rust-crates-pqrs))
 
 (define-public emacs-mjolnir-mode
   (package
@@ -45,7 +41,11 @@
     (synopsis
      "Whosoever holds this hammer, if he be worthy, shall possess the power of Thor.")
     (description
-     "When wielding Mjölnir, nothing shall come in the way of your buffers as they thunder through your windows. Instead of moving over to the window holding the buffer worthy of your attention, summon it into the window you're already in. However, you deem not all buffers as worthy - let be them smitten under the might of Mjölnir - and they shall stay their ground.")
+     "When wielding Mjölnir, nothing shall come in the way of your buffers as
+they thunder through your windows.  Instead of moving over to the window
+holding the buffer worthy of your attention, summon it into the window you're
+already in.  However, you deem not all buffers as worthy - let be them smitten
+under the might of Mjölnir - and they shall stay their ground.")
     (license license:gpl3+)))
 
 (define-public emacs-org-fast-latex-preview
@@ -93,7 +93,9 @@ preview configuration by default.")
     (home-page "https://github.com/LuigiPiucco/nerd-icons-corfu")
     (synopsis "Nerd Fonts integration with Emacs Corfu completion framework")
     (description
-     "Adds Nerd Font icons to the Corfu completion framework in Emacs, enhancing the visual experience by decorating completions with contextually relevant icons.")
+     "Adds Nerd Font icons to the Corfu completion framework in Emacs,
+enhancing the visual experience by decorating completions with contextually
+relevant icons.")
     (license license:gpl3+)))
 
 (define-public emacs-flycheck-inline
@@ -114,7 +116,8 @@ preview configuration by default.")
     (home-page "https://github.com/flycheck/flycheck-inline")
     (synopsis "Flycheck errors using overlays.")
     (description
-     "An extension for Flycheck. It implements a minor-mode for displaying errors from Flycheck right below their reporting location, using overlays.")
+     "An extension for Flycheck.  It implements a minor-mode for displaying
+errors from Flycheck right below their reporting location, using overlays.")
     (license license:gpl3+)))
 
 (define-public emacs-lsp-jedi
@@ -134,9 +137,10 @@ preview configuration by default.")
     (inputs (list emacs-lsp-mode))
     (home-page "https://github.com/fredcamps/lsp-jedi")
     (synopsis
-     "A Emacs client for Python Jedi Language Server (LSP client plugin for lsp-mode Emacs extension).")
+     "A Emacs client for Python Jedi Language Server (LSP client plugin for
+lsp-mode Emacs extension).")
     (description
-     "A Emacs client for Python Jedi Language Server. Supported features:
+     "A Emacs client for Python Jedi Language Server.  Supported features:
 @itemize
 @item Renaming/Refactoring
 @item Auto-completion
@@ -169,7 +173,9 @@ preview configuration by default.")
     (home-page "https://github.com/emacs-lsp/lsp-haskell")
     (synopsis "A Emacs client for @code{haskell-language-server}.")
     (description
-     "An Emacs Lisp library for interacting with a Haskell language server such as @code{haskell-language-server} using Microsoft's Language Server Protocol. The library acts as a client for @code{lsp-mode}.")
+     "An Emacs Lisp library for interacting with a Haskell language server
+such as @code{haskell-language-server} using Microsoft's Language Server
+Protocol.  The library acts as a client for @code{lsp-mode}.")
     (license license:gpl3+)))
 
 (define-public emacs-arxiv-mode
@@ -191,13 +197,28 @@ preview configuration by default.")
     (synopsis
      "arxiv-mode is an Emacs major mode for viewing updates on arXiv.org.")
     (description
-     "@code{arxiv-mode} provides many functions for accessing arXiv.org. To browse the daily new submissions list in a category, run @code{M-x arxiv-read-new}. To browse the recent (weekly) submissions, run @code{M-x arxiv-read-recent}. Use @{M-x arxiv-read-author} to search for specific author(s). Use @code{M-x arxiv-search} to perform a simple search on the arXiv database.
+     "@code{arxiv-mode} provides many functions for accessing arXiv.org.  To
+browse the daily new submissions list in a category, run
+@code{M-x arxiv-read-new}.  To browse the recent (weekly) submissions, run
+@code{M-x arxiv-read-recent}.  Use @code{M-x arxiv-read-author} to search for
+specific author(s).  Use @code{M-x arxiv-search} to perform a simple search on
+the arXiv database.
 
-For more complicated searches, use @code{M-x arxiv-complex-search}. This command allows user to dynamically refine and modify search conditions. You can also use `r' to refine search condition in the abstract list obtained from a search.
+For more complicated searches, use @code{M-x arxiv-complex-search}.  This
+command allows user to dynamically refine and modify search conditions.  You
+can also use @code{r} to refine search condition in the abstract list obtained
+from a search.
 
-In the article list, use `n' and `p' to navigate the article list. Press `SPC' to toggle visibility of the abstract window. Press `RET' to open the entry in a web browser. Press `d' to download the pdf. Press `b' to export the bibtex entry of current paper to your specified .bib file. Press B to export the bibtex entry to a new buffer. Press `e' to download pdf and add a bibtex entry with a link to the actual pdf file.
+In the article list, use @code{n} and @code{p} to navigate the article list.
+Press @code{SPC} to toggle visibility of the abstract window.  Press
+@code{RET} to open the entry in a web browser.  Press @code{d} to download the
+pdf.  Press @code{b} to export the bibtex entry of current paper to your
+specified .bib file.  Press B to export the bibtex entry to a new buffer.
+Press @code{e} to download pdf and add a bibtex entry with a link to the
+actual pdf file.
 
-All available commands are listed in a hydra help menu accessible by pressing `?' whenever you are in the article list.")
+All available commands are listed in a hydra help menu accessible by pressing
+@code{?} whenever you are in the article list.")
     (license license:gpl3+)))
 
 (define-public emacs-org-roam-ui
@@ -217,9 +238,15 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (inputs (list emacs-org-roam emacs-simple-httpd emacs-websocket))
     (home-page "https://github.com/org-roam/org-roam-ui")
     (synopsis
-     "a graphical frontend for your @url{https://github.com/org-roam/org-roam, org-roam} Zettelkasten.")
+     "A graphical frontend for your @url{https://github.com/org-roam/org-roam,
+org-roam} Zettelkasten.")
     (description
-     "Org-Roam-UI is a frontend for exploring and interacting with your @url{https://github.com/org-roam/org-roam, org-roam} notes. It is meant to be a successor of @url{https://github.com/org-roam/org-roam-server, org-roam-server} that extends functionality of org-roam with a Web app that runs side-by-side with Emacs.")
+     "Org-Roam-UI is a frontend for exploring and interacting with your
+@url{https://github.com/org-roam/org-roam, org-roam} notes.  It is meant to be
+a successor of
+@url{https://github.com/org-roam/org-roam-server, org-roam-server} that
+extends functionality of org-roam with a Web app that runs side-by-side with
+Emacs.")
     (license license:gpl3+)))
 
 (define-public emacs-latex-snippets
@@ -253,31 +280,35 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/b-vitamins/latex-snippets")
     (synopsis "LaTeX YASnippet collection")
     (description
-     "LaTeX YASnippet collection (not only) following the 'Short Math Guide for LaTeX' by Michael Downes and Barbara Beeton.")
+     "LaTeX YASnippet collection (not only) following the 'Short Math Guide
+for LaTeX' by Michael Downes and Barbara Beeton.")
     (license license:gpl3+)))
 
 
 (define-public emacs-sly
-  (package
-    (inherit upstream:emacs-sly)
-    (arguments
-     (substitute-keyword-arguments (package-arguments upstream:emacs-sly)
-       ;; Both suites compile Slynk into the same HOME/.sly/fasl cache.
-       ((#:parallel-tests? _ #t) #f)))))
+  (hidden-package
+   (package
+     (inherit upstream:emacs-sly)
+     (arguments
+      (substitute-keyword-arguments (package-arguments upstream:emacs-sly)
+        ;; Both suites compile Slynk into the same HOME/.sly/fasl cache.
+        ((#:parallel-tests? _ #t) #f))))))
 
 (define-public emacs-sly-asdf
-  (package
-    (inherit upstream:emacs-sly-asdf)
-    (propagated-inputs
-     (modify-inputs (package-propagated-inputs upstream:emacs-sly-asdf)
-       (replace "emacs-sly" emacs-sly)))))
+  (hidden-package
+   (package
+     (inherit upstream:emacs-sly-asdf)
+     (propagated-inputs
+      (modify-inputs (package-propagated-inputs upstream:emacs-sly-asdf)
+        (replace "emacs-sly" emacs-sly))))))
 
 (define-public emacs-sly-quicklisp
-  (package
-    (inherit upstream:emacs-sly-quicklisp)
-    (propagated-inputs
-     (modify-inputs (package-propagated-inputs upstream:emacs-sly-quicklisp)
-       (replace "emacs-sly" emacs-sly)))))
+  (hidden-package
+   (package
+     (inherit upstream:emacs-sly-quicklisp)
+     (propagated-inputs
+      (modify-inputs (package-propagated-inputs upstream:emacs-sly-quicklisp)
+        (replace "emacs-sly" emacs-sly))))))
 
 (define-public emacs-sly-repl-ansi-color
   (package
@@ -297,7 +328,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/PuercoPop/sly-repl-ansi-color")
     (synopsis "ANSI color support for SLY REPL")
     (description
-     "This package adds ANSI color support to the SLY REPL, making output from Common Lisp programs that use ANSI escape sequences display with proper colors.")
+     "This package adds ANSI color support to the SLY REPL, making output from
+Common Lisp programs that use ANSI escape sequences display with proper
+colors.")
     (license license:gpl3+)))
 
 (define-public emacs-python-test
@@ -319,7 +352,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/emacs-pe/python-test.el")
     (synopsis "Python testing integration for Emacs")
     (description
-     "This package provides a unified interface for running Python tests using various testing frameworks including pytest, unittest, and nose from within Emacs.")
+     "This package provides a unified interface for running Python tests using
+various testing frameworks including pytest, unittest, and nose from within
+Emacs.")
     (license license:gpl3+)))
 
 (define-public emacs-pytest
@@ -340,7 +375,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/ionrock/pytest-el")
     (synopsis "Run pytest from Emacs")
     (description
-     "This package provides a convenient interface for running pytest tests from within Emacs, with support for running specific tests, test modules, and viewing test output.")
+     "This package provides a convenient interface for running pytest tests
+from within Emacs, with support for running specific tests, test modules, and
+viewing test output.")
     (license license:gpl3+)))
 
 (define-public emacs-pyenv-mode
@@ -361,7 +398,8 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/pythonic-emacs/pyenv-mode")
     (synopsis "Integrate pyenv with python-mode")
     (description
-     "This package provides integration between pyenv and Emacs, allowing you to automatically activate pyenv python versions and virtualenvs within Emacs.")
+     "This package provides integration between pyenv and Emacs, allowing you
+to automatically activate pyenv python versions and virtualenvs within Emacs.")
     (license license:gpl3+)))
 
 (define-public emacs-pomidor
@@ -382,7 +420,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/TatriX/pomidor")
     (synopsis "Pomodoro technique timer for Emacs")
     (description
-     "Pomidor is a simple and cool Pomodoro technique timer for Emacs. It provides a clean interface for managing work sessions and breaks using the Pomodoro technique.")
+     "Pomidor is a simple and cool Pomodoro technique timer for Emacs.  It
+provides a clean interface for managing work sessions and breaks using the
+Pomodoro technique.")
     (license license:gpl3+)))
 
 (define-public emacs-poetry
@@ -413,7 +453,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/cybniv/poetry.el")
     (synopsis "Python Poetry integration for Emacs")
     (description
-     "This package provides integration with Python Poetry, allowing you to manage Poetry projects, virtual environments, and dependencies from within Emacs.")
+     "This package provides integration with Python Poetry, allowing you to
+manage Poetry projects, virtual environments, and dependencies from within
+Emacs.")
     (license license:gpl3+)))
 
 (define-public emacs-markdown-toc
@@ -436,7 +478,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/ardumont/markdown-toc")
     (synopsis "Generate and update table of contents for Markdown files")
     (description
-     "This package provides functionality to generate and update a table of contents for Markdown files within Emacs, making it easy to navigate large documents.")
+     "This package provides functionality to generate and update a table of
+contents for Markdown files within Emacs, making it easy to navigate large
+documents.")
     (license license:gpl3+)))
 
 (define-public emacs-justify-kp
@@ -457,7 +501,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/Fuco1/justify-kp")
     (synopsis "Text justification using Knuth & Plass algorithm")
     (description
-     "This package provides text justification using the Knuth & Plass line breaking algorithm, which produces better-looking justified text than the standard Emacs fill commands.")
+     "This package provides text justification using the Knuth & Plass line
+breaking algorithm, which produces better-looking justified text than the
+standard Emacs fill commands.")
     (license license:gpl3+)))
 
 (define-public emacs-info+
@@ -483,7 +529,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://www.emacswiki.org/emacs/InfoPlus")
     (synopsis "Extensions to Emacs' Info mode")
     (description
-     "Info+ extends the standard Emacs Info mode with many additional features including better navigation, enhanced display, and additional commands for working with Info documentation.")
+     "Info+ extends the standard Emacs Info mode with many additional features
+including better navigation, enhanced display, and additional commands for
+working with Info documentation.")
     (license license:gpl3+)))
 
 (define-public emacs-flyspell-correct-ivy
@@ -506,7 +554,8 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/d12frosted/flyspell-correct")
     (synopsis "Ivy interface for flyspell-correct")
     (description
-     "This package provides an Ivy interface for flyspell-correct, allowing you to correct spelling errors using Ivy's completion interface.")
+     "This package provides an Ivy interface for flyspell-correct, allowing
+you to correct spelling errors using Ivy's completion interface.")
     (license license:gpl3+)))
 
 (define-public emacs-embark-consult
@@ -529,7 +578,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/oantolin/embark")
     (synopsis "Consult integration for Embark")
     (description
-     "This package provides integration between Embark and Consult, including exporters for Consult async search commands and support for Consult preview with Embark collect buffers.")
+     "This package provides integration between Embark and Consult, including
+exporters for Consult async search commands and support for Consult preview
+with Embark collect buffers.")
     (license license:gpl3+)))
 
 (define-public emacs-citar-embark
@@ -553,7 +604,8 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/emacs-citar/citar")
     (synopsis "Embark integration for Citar")
     (description
-     "This package provides Embark actions for Citar, enabling contextual actions on citations and bibliography entries through Embark's interface.")
+     "This package provides Embark actions for Citar, enabling contextual
+actions on citations and bibliography entries through Embark's interface.")
     (license license:gpl3+)))
 
 (define-public emacs-chronos
@@ -573,7 +625,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/dxknight/chronos")
     (synopsis "Multiple simultaneous countdown/countup timers for Emacs")
     (description
-     "Chronos provides multiple simultaneous countdown/countup timers, with an easy-to-use interface and notifications. It's useful for time management, pomodoro technique, or any timing needs.")
+     "Chronos provides multiple simultaneous countdown/countup timers, with an
+easy-to-use interface and notifications.  It's useful for time management,
+pomodoro technique, or any timing needs.")
     (license license:gpl3+)))
 
 (define-public emacs-auctex-latexmk
@@ -607,7 +661,9 @@ All available commands are listed in a hydra help menu accessible by pressing `?
     (home-page "https://github.com/tom-tan/auctex-latexmk")
     (synopsis "Add LatexMk support to AUCTeX")
     (description
-     "This package adds LatexMk support to AUCTeX. LatexMk is a perl script that runs LaTeX the correct number of times to resolve cross references, etc. It can also run bibtex, makeindex, and other tools automatically.")
+     "This package adds LatexMk support to AUCTeX. LatexMk is a perl script
+that runs LaTeX the correct number of times to resolve cross references, etc.
+It can also run bibtex, makeindex, and other tools automatically.")
     (license license:gpl3+)))
 
 (define-public emacs-python-pytest
@@ -658,7 +714,8 @@ within Emacs.  It offers:
       (build-system emacs-build-system)
       (synopsis "Fix current file using ESLint --fix")
       (description
-       "This packages provides `eslint-fix', which fixes the current file using ESLint.")
+       "This package provides @code{eslint-fix}, which fixes the current file
+using ESLint.")
       (license license:gpl3+))))
 
 (define-public emacs-flymake-eslint
@@ -707,29 +764,31 @@ parser.")
       (license license:gpl3+))))
 
 (define-public emacs-hide-header-line
-  (package
-    (inherit emacs-hide-mode-line)
-    (arguments
-     `(#:phases (modify-phases %standard-phases
-                  (add-after 'unpack 'make-it-update-header-line
-                    (lambda* (#:key outputs #:allow-other-keys)
-                      (substitute* "hide-mode-line.el"
-                        ((" mode-line-format")
-                         " header-line-format")) #t)))))))
+  (hidden-package
+   (package
+     (inherit emacs-hide-mode-line)
+     (arguments
+      `(#:phases (modify-phases %standard-phases
+                   (add-after 'unpack 'make-it-update-header-line
+                     (lambda* (#:key outputs #:allow-other-keys)
+                       (substitute* "hide-mode-line.el"
+                         ((" mode-line-format")
+                          " header-line-format")) #t))))))))
 
 (define-public emacs-header-minions
-  (package
-    (inherit emacs-minions)
-    (arguments
-     (substitute-keyword-arguments (package-arguments emacs-minions)
-       ((#:phases phases
-         #~%standard-phases)
-        #~(modify-phases #$phases
-            (add-after 'unpack 'make-it-update-header-line
-              (lambda* (#:key outputs #:allow-other-keys)
-                (substitute* "minions.el"
-                  (("mode-line-format")
-                   "header-line-format"))))))))))
+  (hidden-package
+   (package
+     (inherit emacs-minions)
+     (arguments
+      (substitute-keyword-arguments (package-arguments emacs-minions)
+        ((#:phases phases
+          #~%standard-phases)
+         #~(modify-phases #$phases
+             (add-after 'unpack 'make-it-update-header-line
+               (lambda* (#:key outputs #:allow-other-keys)
+                 (substitute* "minions.el"
+                   (("mode-line-format")
+                    "header-line-format")))))))))))
 
 (define-public emacs-clojure-ts-mode
   (package
@@ -773,11 +832,12 @@ programming language, powered by the tree-sitter-clojure tree-sitter grammar."))
     (home-page "https://github.com/b-vitamins/latex-templates")
     (synopsis "Fast LaTeX input using tempel")
     (description
-     "Type LaTeX math fast. Really fast. This package provides a comprehensive
-set of templates for rapid LaTeX math input using the tempel template system.
-It includes templates for Greek letters, fractions, integrals, mathematical
-operators, relations, symbols, environments, and more. The templates work in
-both LaTeX and Org modes and support context-aware expansions.")
+     "Type LaTeX math fast.  Really fast.  This package provides a
+comprehensive set of templates for rapid LaTeX math input using the tempel
+template system.  It includes templates for Greek letters, fractions,
+integrals, mathematical operators, relations, symbols, environments, and more.
+The templates work in both LaTeX and Org modes and support context-aware
+expansions.")
     (license license:gpl3+)))
 
 (define-public refbox

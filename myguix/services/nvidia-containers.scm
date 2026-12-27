@@ -6,7 +6,6 @@
                 #:select (containerd docker docker-cli docker-libnetwork-cmd-proxy))
   #:use-module (gnu packages base)
   #:use-module (gnu services)
-  #:use-module (gnu services base)
   #:use-module (gnu services shepherd)
   #:use-module (gnu system shadow)
   #:use-module (guix gexp)

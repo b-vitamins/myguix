@@ -8,7 +8,6 @@
   #:use-module (gnu packages crypto)
   #:use-module (gnu packages curl)
   #:use-module (gnu packages elf)
-  #:use-module (gnu packages fontutils)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages ghostscript)
@@ -25,8 +24,6 @@
   #:use-module (gnu packages node)
   #:use-module (gnu packages pciutils)
   #:use-module (gnu packages photo)
-  #:use-module (gnu packages polkit)
-  #:use-module (gnu packages pulseaudio)
   #:use-module (gnu packages python)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages version-control)
@@ -41,7 +38,6 @@
   #:use-module (guix utils)
   #:use-module (ice-9 match)
   #:use-module (myguix build-system chromium-binary)
-  #:use-module (myguix build-system binary)
   #:use-module ((gnu packages admin)
                 #:select (libcap-ng))
   #:use-module ((gnu packages firmware)
@@ -143,8 +139,8 @@
     (synopsis "Productivity and note-taking app")
     (supported-systems '("x86_64-linux"))
     (description
-     "Anytype is an E2E encrypted, cross-platform, productivity and
-note taking app. It stores all the data locally and allows for peer-to-peer
+     "Anytype is an E2E encrypted, cross-platform, productivity and note
+taking app.  It stores all the data locally and allows for peer-to-peer
 synchronization.")
     (home-page "https://anytype.io")
     (license (license:nonfree
@@ -1311,37 +1307,38 @@ additionally needs QEMU in @env{PATH} and access to @file{/dev/kvm}.")
                          (string-append bin "/zotero")))))
           (add-after 'install 'create-desktop-file
             (lambda _
-              (make-desktop-entry-file (string-append #$output
-                                        "/share/applications/zotero.desktop")
-                                       #:name "Zotero"
-                                       #:type "Application"
-                                       #:generic-name "Reference Management"
-                                       #:exec (string-append #$output
-                                               "/bin/zotero -url %U")
-                                       #:icon "zotero"
-                                       #:keywords '("zotero")
-                                       #:categories '("Office" "Database")
-                                       #:terminal #f
-                                       #:startup-notify #t
-                                       #:startup-w-m-class "zotero"
-                                       ;; MIME-type list taken from Zotero's shipped .desktop file
-                                       #:mime-type '("x-scheme-handler/zotero"
-                                                     "text/plain"
-                                                     "application/x-research-info-systems"
-                                                     "text/x-research-info-systems"
-                                                     "text/ris"
-                                                     "application/x-endnote-refer"
-                                                     "application/x-inst-for-Scientific-info"
-                                                     "application/mods+xml"
-                                                     "application/rdf+xml"
-                                                     "application/x-bibtex"
-                                                     "text/x-bibtex"
-                                                     "application/marc"
-                                                     "application/vnd.citationstyles.style+xml")
-                                       #:comment '(("en"
-                                                    "Collect, organize, cite, and share your research sources")
-                                                   (#f
-                                                    "Collect, organize, cite, and share your research sources")))))
+              (make-desktop-entry-file
+               (string-append #$output "/share/applications/zotero.desktop")
+               #:name "Zotero"
+               #:type "Application"
+               #:generic-name "Reference Management"
+               #:exec (string-append #$output "/bin/zotero -url %U")
+               #:icon "zotero"
+               #:keywords '("zotero")
+               #:categories '("Office" "Database")
+               #:terminal #f
+               #:startup-notify #t
+               #:startup-w-m-class "zotero"
+               ;; MIME-type list taken from Zotero's shipped .desktop
+               ;; file.
+               #:mime-type '("x-scheme-handler/zotero"
+                             "text/plain"
+                             "application/x-research-info-systems"
+                             "text/x-research-info-systems"
+                             "text/ris"
+                             "application/x-endnote-refer"
+                             "application/x-inst-for-Scientific-info"
+                             "application/mods+xml"
+                             "application/rdf+xml"
+                             "application/x-bibtex"
+                             "text/x-bibtex"
+                             "application/marc"
+                             "application/vnd.citationstyles.style+xml")
+               #:comment
+               '(("en"
+                  "Collect, organize, cite, and share your research sources")
+                 (#f
+                  "Collect, organize, cite, and share your research sources")))))
           (add-after 'install 'install-icons
             (lambda _
               (let* ((icon-map (if (file-exists?

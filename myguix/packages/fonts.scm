@@ -6,13 +6,11 @@
 (define-module (myguix packages fonts)
   #:use-module (ice-9 string-fun)
   #:use-module (gnu packages compression)
-  #:use-module (guix deprecation)
   #:use-module (guix download)
   #:use-module (guix git-download)
   #:use-module (guix gexp)
   #:use-module (guix packages)
   #:use-module (guix build-system font)
-  #:use-module (guix build-system copy)
   #:use-module (myguix licenses))
 
 (define mscorefont
@@ -153,7 +151,8 @@ Included fonts:
                          ("font-microsoft-couirer-new" ,font-microsoft-couirer-new)
                          ("font-microsoft-georgia" ,font-microsoft-georgia)
                          ("font-microsoft-impact" ,font-microsoft-impact)
-                         ("font-microsoft-times-new-roman" ,font-microsoft-times-new-roman)
+                         ("font-microsoft-times-new-roman"
+                          ,font-microsoft-times-new-roman)
                          ("font-microsoft-trebuchet-ms" ,font-microsoft-trebuchet-ms)
                          ("font-microsoft-verdana" ,font-microsoft-verdana)
                          ("font-microsoft-webdings" ,font-microsoft-webdings)))))

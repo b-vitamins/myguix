@@ -5,7 +5,6 @@
 ;;; Copyright © 2025 Anderson Torres <anderson.torres.8519@gmail.com>
 
 (define-module (myguix packages chrome)
-  #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages curl)
   #:use-module (gnu packages fonts)
@@ -24,7 +23,6 @@
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix packages)
-  #:use-module (guix build-system gnu)
   #:use-module (myguix build-system chromium-binary)
   #:use-module (myguix licenses))
 

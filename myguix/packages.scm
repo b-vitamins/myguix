@@ -3,11 +3,8 @@
 ;;; Copyright © 2025 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 
 (define-module (myguix packages)
-  #:use-module (gnu packages)
   #:use-module (guix diagnostics)
   #:use-module (guix i18n)
-  #:use-module (ice-9 match)
-  #:use-module (srfi srfi-34)
   #:replace (%patch-path search-patch)
   #:export (myguix-patches))
 

@@ -7,9 +7,10 @@
                 #:prefix upstream:))
 
 (define-public guile-ares-rs
-  (package
-    (inherit upstream:guile-ares-rs)
-    ;; Match Shepherd's Fibers version in system profiles.
-    (propagated-inputs
-     (modify-inputs (package-propagated-inputs upstream:guile-ares-rs)
-       (replace "guile-fibers" upstream:guile-fibers-1.4)))))
+  (hidden-package
+   (package
+     (inherit upstream:guile-ares-rs)
+     ;; Match Shepherd's Fibers version in system profiles.
+     (propagated-inputs
+      (modify-inputs (package-propagated-inputs upstream:guile-ares-rs)
+        (replace "guile-fibers" upstream:guile-fibers-1.4))))))

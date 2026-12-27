@@ -10,8 +10,6 @@
   #:use-module (myguix packages emacs-pqrs)
   #:use-module (gnu home services)
   #:use-module (gnu services)
-  #:use-module (gnu services configuration)
-  #:use-module (guix gexp)
   #:export (%my-home-emacs-package
             my-home-emacs-service-type))
 

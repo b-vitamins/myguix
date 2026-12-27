@@ -7,13 +7,11 @@
   #:use-module (guix utils)
   #:use-module (guix gexp)
   #:use-module (guix monads)
-  #:use-module (guix derivations)
   #:use-module (guix search-paths)
   #:use-module (guix build-system)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system copy)
   #:use-module (guix packages)
-  #:use-module (ice-9 match)
   #:use-module (srfi srfi-1)
   #:use-module (myguix utils)
   #:export (%binary-build-system-modules default-patchelf default-glibc lower
@@ -111,28 +109,26 @@
 provides its own binaries."
   (define builder
     (with-imported-modules imported-modules
-                           #~(begin
-                               (use-modules #$@modules)
+      #~(begin
+          (use-modules #$@modules)
 
-                               #$(with-build-variables inputs outputs
-                                                       #~(binary-build
-                                                          #:source #+source
-                                                          #:system #$system
-                                                          #:outputs %outputs
-                                                          #:inputs
-                                                          %build-inputs
-                                                          #:patchelf-plan #$patchelf-plan
-                                                          #:install-plan #$install-plan
-                                                          #:search-paths '#$(map
-                                                                             search-path-specification->sexp
-                                                                             search-paths)
-                                                          #:phases #$phases
-                                                          #:out-of-source? #$out-of-source?
-                                                          #:validate-runpath? #$validate-runpath?
-                                                          #:patch-shebangs? #$patch-shebangs?
-                                                          #:strip-binaries? #$strip-binaries?
-                                                          #:strip-flags #$strip-flags
-                                                          #:strip-directories #$strip-directories)))))
+          #$(with-build-variables inputs outputs
+              #~(binary-build
+                 #:source #+source
+                 #:system #$system
+                 #:outputs %outputs
+                 #:inputs %build-inputs
+                 #:patchelf-plan #$patchelf-plan
+                 #:install-plan #$install-plan
+                 #:search-paths
+                 '#$(map search-path-specification->sexp search-paths)
+                 #:phases #$phases
+                 #:out-of-source? #$out-of-source?
+                 #:validate-runpath? #$validate-runpath?
+                 #:patch-shebangs? #$patch-shebangs?
+                 #:strip-binaries? #$strip-binaries?
+                 #:strip-flags #$strip-flags
+                 #:strip-directories #$strip-directories)))))
 
   (mlet %store-monad
         ((guile (package->derivation (or guile

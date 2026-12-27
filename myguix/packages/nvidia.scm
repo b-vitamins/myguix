@@ -10,7 +10,6 @@
 ;;; Copyright © 2024 Nicolas Graves <ngraves@ngraves.fr>
 
 (define-module (myguix packages nvidia)
-  #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages bootstrap)
@@ -19,23 +18,17 @@
   #:use-module (gnu packages commencement)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages cpp)
-  #:use-module (gnu packages curl)
   #:use-module (gnu packages elf)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages fontutils)
-  #:use-module (gnu packages gawk)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages gl)
   #:use-module (gnu packages glib)
-  #:use-module (gnu packages golang)
   #:use-module (gnu packages graphviz)
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages linux)
-  #:use-module (gnu packages multiprecision)
   #:use-module (gnu packages m4)
   #:use-module (gnu packages nss)
-  #:use-module (gnu packages onc-rpc)
-  #:use-module (gnu packages lsof)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
@@ -52,19 +45,13 @@
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xml)
   #:use-module (gnu packages xorg)
-  #:use-module ((guix build utils)
-                #:hide (which delete))
-  #:use-module (guix build-system go)
   #:use-module (guix build-system linux-module)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system meson)
   #:use-module (guix build-system pyproject)
-  #:use-module ((guix build-system python)
-                #:hide (pypi-uri))
   #:use-module (guix build-system trivial)
-  #:use-module (guix deprecation)
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix git-download)
@@ -79,7 +66,6 @@
   #:use-module ((myguix utils)
                 #:select (package-input-grafting with-transformation/myguix))
   #:use-module (myguix packages linux)
-  #:use-module (myguix packages python-pqrs)
   #:use-module (ice-9 match)
   #:export (replace-mesa))
 
@@ -261,7 +247,8 @@
 
                       (main (cdr (command-line)))))))
 
-;; Adapted from <https://github.com/Frogging-Family/nvidia-all/blob/master/60-nvidia.rules>
+;; Adapted from
+;; <https://github.com/Frogging-Family/nvidia-all/blob/master/60-nvidia.rules>
 (define %nvidia-udev-rules
   (mixed-text-file "90-nvidia.rules"
    "# Make sure device nodes are present even when the DDX is not started for the Wayland/EGLStream case\n"
@@ -633,13 +620,13 @@ support XWayland via xlib (using @code{EGL_KHR_platform_x11}) or xcb (using
                             (when (string? lib-soname)
                               (let* ((soname (string-append (dirname lib) "/"
                                                             lib-soname))
-                                     (base (string-append (regexp-substitute
-                                                                             #f
-                                                                             (string-match
-                                                                              "(.*)\\.so.*"
-                                                                              soname)
-                                                                             1)
-                                                          ".so"))
+                                     (base (string-append
+                                            (regexp-substitute
+                                             #f
+                                             (string-match "(.*)\\.so.*"
+                                                           soname)
+                                             1)
+                                            ".so"))
                                      (source (basename lib)))
                                 (for-each (lambda (target)
                                             (unless (file-exists? target)
@@ -1196,7 +1183,8 @@ configuration, creating application profiles, gpu monitoring and more.")
                                               "/share/glvnd/egl_vendor.d/50_mesa.json")
                                   (("libEGL_mesa\\.so\\.." all)
                                    (string-append #$output "/lib/" all)))))
-                            (add-after 'set-layer-path-in-manifests 'add-architecture-to-filename
+                            (add-after 'set-layer-path-in-manifests
+                                'add-architecture-to-filename
                               (lambda _
                                 (for-each (lambda (path)
                                             (let* ((out #$output)
@@ -1212,7 +1200,8 @@ configuration, creating application profiles, gpu monitoring and more.")
                                                    (base (string-take path dot))
                                                    (ext (string-drop path
                                                                      (+ 1 dot))))
-                                              ;; <...>/50_mesa.json -> <...>/50_mesa.x86_64.json
+                                              ;; <...>/50_mesa.json ->
+                                              ;; <...>/50_mesa.x86_64.json
                                               (rename-file (string-append out
                                                             path)
                                                            (string-append out
@@ -1253,7 +1242,8 @@ configuration, creating application profiles, gpu monitoring and more.")
     (synopsis
      "FFmpeg version of headers required to interface with NVIDIA codec APIs")
     (description
-     "NV Codec headers are required for FFmpeg and other multimedia frameworks to interface with NVIDIA's hardware-accelerated video encoding and decoding.")
+     "NV Codec headers are required for FFmpeg and other multimedia frameworks
+to interface with NVIDIA's hardware-accelerated video encoding and decoding.")
     (license license-gnu:expat)))
 
 (define* (make-ffmpeg-nvidia ffmpeg-package
@@ -1472,7 +1462,9 @@ variables @code{__GLX_VENDOR_LIBRARY_NAME=nvidia} and
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://gitlab.archlinux.org/archlinux/packaging/packages/nvidia-prime.git")
+             (url
+               (string-append "https://gitlab.archlinux.org/archlinux/packaging/"
+                              "packages/nvidia-prime.git"))
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
@@ -1691,7 +1683,8 @@ NVIDIA.")
      (origin
        (method url-fetch)
        (uri
-        "https://developer.download.nvidia.com/compute/cuda/13.0.0/local_installers/cuda_13.0.0_580.65.06_linux.run")
+        (string-append "https://developer.download.nvidia.com/compute/cuda/13.0.0/"
+                       "local_installers/cuda_13.0.0_580.65.06_linux.run"))
        (sha256
         (base32 "19jvnslh11kpafl1dk3sl1n0q5am4g9f7f5cx3wz76yrbbrnjjf6"))))
     (supported-systems '("x86_64-linux"))
@@ -1819,26 +1812,32 @@ NVIDIA.")
                   (let ((nsight-compute-dir "nsight_compute")
                         (nsight-systems-dir "nsight_systems"))
                     (set! nsight-compute-version
-                          (or (extract-version (string-append
-                                                nsight-compute-dir
-                                                "/host/linux-desktop-glibc_2_11_3-x64/ncu-ui")
+                          (or (extract-version
+                               (string-append
+                                nsight-compute-dir
+                                "/host/linux-desktop-glibc_2_11_3-x64/ncu-ui")
                                "([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)")
-                              (extract-version (string-append
-                                                nsight-compute-dir
-                                                "/host/linux-desktop-glibc_2_11_3-x64/ncu-ui")
-                                               "([0-9]+\\.[0-9]+\\.[0-9]+)")
-                              (extract-version (string-append
-                                                nsight-compute-dir
-                                                "/docs/index.html")
-                                               "v([0-9.]+)") #f))
+                              (extract-version
+                               (string-append
+                                nsight-compute-dir
+                                "/host/linux-desktop-glibc_2_11_3-x64/ncu-ui")
+                               "([0-9]+\\.[0-9]+\\.[0-9]+)")
+                              (extract-version
+                               (string-append
+                                nsight-compute-dir
+                                "/docs/index.html")
+                               "v([0-9.]+)")
+                              #f))
                     (set! nsight-systems-version
                           (or (extract-version
                                "integration/nsight-systems/nsys"
                                "nsight-systems-([0-9.]+)/target")
-                              (extract-version (string-append
-                                                nsight-systems-dir
-                                                "/host-linux-x64/nsys-ui.desktop.template")
-                                               "Nsight Systems ([0-9.]+)") #f))
+                              (extract-version
+                               (string-append
+                                nsight-systems-dir
+                                "/host-linux-x64/nsys-ui.desktop.template")
+                               "Nsight Systems ([0-9.]+)")
+                              #f))
                     (when nsight-compute-version
                       (copy-recursively nsight-compute-dir
                                         (string-append #$output
@@ -1908,8 +1907,10 @@ NVIDIA.")
                   (when nsight-compute-version
                     (let* ((prefix (string-append #$output "/nsight-compute-"
                                                   nsight-compute-version))
-                           (icon-source (string-append prefix
-                                         "/host/linux-desktop-glibc_2_11_3-x64/ncu-ui.png")))
+                           (icon-source
+                            (string-append
+                             prefix
+                             "/host/linux-desktop-glibc_2_11_3-x64/ncu-ui.png")))
                       (install-icon icon-source "nsight-compute")
                       (install-desktop-entry (string-append applications
                                               "/nsight-compute.desktop")
@@ -2187,7 +2188,8 @@ libraries, plugins, examples, and performance test binaries.")
      (origin
        (method url-fetch)
        (uri
-        "https://developer.download.nvidia.com/compute/cuda/11.8.0/local_installers/cuda_11.8.0_520.61.05_linux.run")
+        (string-append "https://developer.download.nvidia.com/compute/cuda/11.8.0/"
+                       "local_installers/cuda_11.8.0_520.61.05_linux.run"))
        (sha256
         (base32 "05jskb06lw0v1m52pg2zhm5v78837cb9pgcsxnxsgr7b7apw88wj"))))))
 
@@ -2198,7 +2200,8 @@ libraries, plugins, examples, and performance test binaries.")
     (source
      (origin
        (uri (string-append
-             "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-"
+             "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/"
+             "linux-x86_64/cudnn-linux-x86_64-"
              version "_cuda13-archive.tar.xz"))
        (sha256
         (base32 "17jhbf5n22ifrg0mdvybazjgg9iz1w9fdajhi0d2mj4kah3iaps5"))
@@ -2270,7 +2273,8 @@ libraries, plugins, examples, and performance test binaries.")
     (source
      (origin
        (uri (string-append
-             "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-"
+             "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/"
+             "linux-x86_64/cudnn-linux-x86_64-"
              version "_cuda11-archive.tar.xz"))
        (sha256
         (base32 "0p286gnjslz06z9vff136pq8srkax75nbklmvg4r11g2cxr8ind6"))
@@ -2283,7 +2287,8 @@ libraries, plugins, examples, and performance test binaries.")
     (source
      (origin
        (uri (string-append
-             "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-"
+             "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/"
+             "linux-x86_64/cudnn-linux-x86_64-"
              version "_cuda11-archive.tar.xz"))
        (sha256
         (base32 "0p286gnjslz06z9vff136pq8srkax75nbklmvg4r11g2cxr8ind6"))
@@ -2614,7 +2619,10 @@ like vLLM that import CUTLASS' Python tooling during their build.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/b2/75/cb52e7d8c44ef4bf1313251685adc0c6568d51b9790edf7a1ecdf0135394/cuda_core-0.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/b2/75/"
+                       "cb52e7d8c44ef4bf1313251685adc0c6568d51b9790edf7a1ecdf0135394/"
+                       "cuda_core-0.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_"
+                       "2_28_x86_64.whl"))
        (sha256
         (base32 "0klyi5wgjvg3n4ym7md0dzkp8vndf4js3i13wv6szcr99lranf0k"))
        (file-name (string-append name "-" version ".whl"))))
@@ -2682,7 +2690,9 @@ wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/63/7a/bcbcb783bb07bfbdc3e9c4ed28da9603d6a1c71f59e79ac25e974ec3d7e2/cuda_tile-1.0.1-cp312-cp312-manylinux2014_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/63/7a/"
+                       "bcbcb783bb07bfbdc3e9c4ed28da9603d6a1c71f59e79ac25e974ec3d7e2/"
+                       "cuda_tile-1.0.1-cp312-cp312-manylinux2014_x86_64.whl"))
        (sha256
         (base32 "1kb6by7i4yf66d3qf13icinhwr6dkr7c8i5hqs57j0bb1gchh5vx"))
        (file-name (string-append name "-" version ".whl"))))
@@ -2771,7 +2781,10 @@ Tile programming model, installed from the pre-built wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/81/94/b37d634fef8677ce525b5bfd2886737ea2c064bc3576fc84423973ff5b97/nvtx-0.2.14-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/81/94/"
+                       "b37d634fef8677ce525b5bfd2886737ea2c064bc3576fc84423973ff5b97/"
+                       "nvtx-0.2.14-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_"
+                       "x86_64.whl"))
        (sha256
         (base32 "1n5b3apsbhlfknyj6nc9xvkvwrlvza0awb51r2qcwswr0gcybvqp"))
        (file-name (string-append name "-" version ".whl"))))
@@ -2804,7 +2817,9 @@ pre-built wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/ab/cc/c6c6962ef799168571ef816e46662a31f0d39b4db4f79ab52d375dd975ac/ncu_report-2025.3.1-cp37-abi3-manylinux_2_25_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/ab/cc/"
+                       "c6c6962ef799168571ef816e46662a31f0d39b4db4f79ab52d375dd975ac/"
+                       "ncu_report-2025.3.1-cp37-abi3-manylinux_2_25_x86_64.whl"))
        (sha256
         (base32 "0yjr488c696z4aba0pzywa9pndlinn10rz5yrm38wrajhxi9hm3n"))
        (file-name (string-append name "-" version ".whl"))))
@@ -2884,7 +2899,9 @@ wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/83/ad/7fc6b4d3f0e9f66e2f4f674fbfc723065e871ae11d3b62517ace5a6db659/nsight_python-0.9.5-py3-none-any.whl")
+        (string-append "https://files.pythonhosted.org/packages/83/ad/"
+                       "7fc6b4d3f0e9f66e2f4f674fbfc723065e871ae11d3b62517ace5a6db659/"
+                       "nsight_python-0.9.5-py3-none-any.whl"))
        (sha256
         (base32 "0a2py7rjhalm38c962m8sg957rzczsygx2b3wn24nqzp9d2a3jn2"))
        (file-name (string-append name "-" version ".whl"))))
@@ -2924,7 +2941,10 @@ kernel profiling and performance analysis across multiple configurations.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/5b/03/8ac5665795e995ab37e0be132a2ea32088c6a6294da709039b11a9029c25/cupti_python-13.0.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/5b/03/"
+                       "8ac5665795e995ab37e0be132a2ea32088c6a6294da709039b11a9029c25/"
+                       "cupti_python-13.0.1-cp312-cp312-manylinux2014_x86_64."
+                       "manylinux_2_17_x86_64.whl"))
        (sha256
         (base32 "0vmrfbwg450dnaa0q9cai0b6famq9nj9jwsflahix2y4kb8h0sc6"))
        (file-name (string-append name "-" version ".whl"))))
@@ -2987,7 +3007,9 @@ Interface), installed from the pre-built wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/0b/02/4dbe7568a42e46582248942f54dc64ad094769532adbe21e525e4edf7bc4/cuda_pathfinder-1.3.3-py3-none-any.whl")
+        (string-append "https://files.pythonhosted.org/packages/0b/02/"
+                       "4dbe7568a42e46582248942f54dc64ad094769532adbe21e525e4edf7bc4/"
+                       "cuda_pathfinder-1.3.3-py3-none-any.whl"))
        (sha256
         (base32 "1cdvv42vxm1pb95fy6hyxa063zaxfzl1nxsajlsc3xq4wijbd14r"))
        (file-name (string-append name "-" version ".whl"))))
@@ -3021,7 +3043,10 @@ components installed in the user's Python environment.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/4a/8e/368295623ee43fba622909d780fbb6863efc1638dff55f67a0f04eac6470/cuda_bindings-13.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/4a/8e/"
+                       "368295623ee43fba622909d780fbb6863efc1638dff55f67a0f04eac6470/"
+                       "cuda_bindings-13.1.1-cp312-cp312-manylinux_2_24_x86_64."
+                       "manylinux_2_28_x86_64.whl"))
        (sha256
         (base32 "126l94bj8ad9wbg1g8i0cyd322an0bymxza028aqznfw7hd5sy15"))
        (file-name (string-append "cuda-bindings-" version ".whl"))))
@@ -3088,7 +3113,9 @@ the CUDA Driver, Runtime, NVRTC, nvJitLink, NVVM and other CUDA APIs.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/cd/08/b5e3b9822662d72d540d830531e3ab6a7cabbda3dd56175696aabccfeb76/cuda_python-13.1.1-py3-none-any.whl")
+        (string-append "https://files.pythonhosted.org/packages/cd/08/"
+                       "b5e3b9822662d72d540d830531e3ab6a7cabbda3dd56175696aabccfeb76/"
+                       "cuda_python-13.1.1-py3-none-any.whl"))
        (sha256
         (base32 "1nahf17vxsfi5bx2i4vkd0b5m520i2i9fmslvll3srw2ckzc8k4l"))
        (file-name (string-append "cuda-python-" version ".whl"))))
@@ -3141,7 +3168,10 @@ environments just as it would be when installed with pip.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/70/ef/5402da5d37f5270fd88ea0348acca78dba9be8bdbf6c2bcae0935eb03ef1/apache_tvm_ffi-0.1.9-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/70/ef/"
+                       "5402da5d37f5270fd88ea0348acca78dba9be8bdbf6c2bcae0935eb03ef1/"
+                       "apache_tvm_ffi-0.1.9-cp312-abi3-manylinux_2_24_x86_64."
+                       "manylinux_2_28_x86_64.whl"))
        (sha256
         (base32 "0rac1cfdanffavyl1manjsv2gjnky87lymlkdkzlbb5ck4sb8ppl"))
        (file-name (string-append name "-" version ".whl"))))
@@ -3192,7 +3222,10 @@ is installed from the pre-built PyPI wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/b4/c1/acca814bc209562ef6cefbdec2ca36520f9a0380cdc7c6feaa69874bb50d/nvidia_cutlass_dsl_libs_base-4.4.1-cp312-cp312-manylinux_2_28_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/b4/c1/"
+                       "acca814bc209562ef6cefbdec2ca36520f9a0380cdc7c6feaa69874bb50d/"
+                       "nvidia_cutlass_dsl_libs_base-4.4.1-cp312-cp312-manylinux_2_"
+                       "28_x86_64.whl"))
        (sha256
         (base32 "0092av7j68fsjqnxvpvb171d34672g1m7d1wpc8jk27p91qkspms"))
        (file-name (string-append name "-" version ".whl"))))
@@ -3261,7 +3294,10 @@ wheel.")
      (origin
        (method url-fetch)
        (uri
-        "https://files.pythonhosted.org/packages/81/36/a8ea89547d3a7a73e1bde28010e744b10f4c866f43532b286b1e62ac50d5/nvidia_cutlass_dsl_libs_cu13-4.4.1-cp312-cp312-manylinux_2_28_x86_64.whl")
+        (string-append "https://files.pythonhosted.org/packages/81/36/"
+                       "a8ea89547d3a7a73e1bde28010e744b10f4c866f43532b286b1e62ac50d5/"
+                       "nvidia_cutlass_dsl_libs_cu13-4.4.1-cp312-cp312-manylinux_2_"
+                       "28_x86_64.whl"))
        (sha256
         (base32 "1iya07jn6zla0701r4idfqnvs7q9kl0d397cggz0m5lkq8ayvzir"))
        (file-name (string-append name "-" version ".whl"))))
@@ -3377,14 +3413,13 @@ works out of the box.")))
 NVIDIA GPUs")
     (description
      "NCCL (pronounced \"Nickel\") is a stand-alone library of standard
-communication routines for NVIDIA GPUs, implementing all-reduce,
-all-gather, reduce, broadcast, reduce-scatter, as well as any
-send/receive based communication pattern. It has been optimized to
-achieve high bandwidth on platforms using PCIe, NVLink, NVswitch, as
-well as networking using InfiniBand Verbs or TCP/IP sockets. NCCL
-supports an arbitrary number of GPUs installed in a single node or
-across multiple nodes, and can be used in either single- or
-multi-process (e.g., MPI) applications.")
+communication routines for NVIDIA GPUs, implementing all-reduce, all-gather,
+reduce, broadcast, reduce-scatter, as well as any send/receive based
+communication pattern.  It has been optimized to achieve high bandwidth on
+platforms using PCIe, NVLink, NVswitch, as well as networking using InfiniBand
+Verbs or TCP/IP sockets.  NCCL supports an arbitrary number of GPUs installed
+in a single node or across multiple nodes, and can be used in either single-
+or multi-process (e.g., MPI) applications.")
     (license license-gnu:bsd-3)))
 
 (define-public cutensor
@@ -3396,7 +3431,8 @@ multi-process (e.g., MPI) applications.")
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://developer.download.nvidia.com/compute/cutensor/redist/libcutensor/linux-x86_64/libcutensor-linux-x86_64-"
+             "https://developer.download.nvidia.com/compute/cutensor/redist/"
+             "libcutensor/linux-x86_64/libcutensor-linux-x86_64-"
              version "_cuda13-archive.tar.xz"))
        (sha256
         (base32 "1zii7z1xjmjgkl7ylpwp3jkf8m0wmgr8gdb76qi66rkv7fd0myr1"))))
@@ -3447,7 +3483,8 @@ library for NVIDIA GPUs.")
     (description
      "This package provides a @file{<bits/floatn.h>} header to override that
 of glibc and disable float128 support.  This is required allow the use of
-@command{nvcc} with CUDA 8.0 and glibc 2.26+.  Otherwise, @command{nvcc} fails like this:
+@command{nvcc} with CUDA 8.0 and glibc 2.26+.  Otherwise, @command{nvcc} fails
+like this:
 
 @example
 /gnu/store/…-glibc-2.26.105-g0890d5379c/include/bits/floatn.h(61): error: invalid argument to attribute \"__mode__\"
@@ -3468,7 +3505,8 @@ See also
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://developer.download.nvidia.com/compute/cusparselt/redist/libcusparse_lt/linux-x86_64/libcusparse_lt-linux-x86_64-"
+             "https://developer.download.nvidia.com/compute/cusparselt/redist/"
+             "libcusparse_lt/linux-x86_64/libcusparse_lt-linux-x86_64-"
              version "_cuda13-archive.tar.xz"))
        (sha256
         (base32 "16mqbl8i6kixpa325arllsxpfpl2rn07m1aq3w0jg6hrpig3xpc2"))))
@@ -3484,7 +3522,11 @@ See also
     (synopsis
      "A High-Performance CUDA Library for Sparse Matrix-Matrix Multiplication")
     (description
-     "NVIDIA cuSPARSELt is a high-performance CUDA library dedicated to general matrix-matrix operations in which at least one operand is a sparse matrix. The cuSPARSELt APIs allow flexibility in the algorithm/operation selection, epilogue, and matrix characteristics, including memory layout, alignment, and data types.")
+     "NVIDIA cuSPARSELt is a high-performance CUDA library dedicated to
+general matrix-matrix operations in which at least one operand is a sparse
+matrix.  The cuSPARSELt APIs allow flexibility in the algorithm/operation
+selection, epilogue, and matrix characteristics, including memory layout,
+alignment, and data types.")
     (license (license:nonfree
               "https://docs.nvidia.com/cuda/cusparselt/license.html"))))
 
@@ -3497,7 +3539,8 @@ See also
      (origin
        (method url-fetch)
        (uri (string-append
-             "https://developer.download.nvidia.com/compute/cudss/redist/libcudss/linux-x86_64/libcudss-linux-x86_64-"
+             "https://developer.download.nvidia.com/compute/cudss/redist/libcudss/"
+             "linux-x86_64/libcudss-linux-x86_64-"
              version "_cuda13-archive.tar.xz"))
        (sha256
         (base32 "0iv34lbp7b5wwsisvqqnrvc0n1xncdx9bcmay88fqh5dgyz4xcw4"))))
@@ -3512,7 +3555,12 @@ See also
                         ("LICENSE" "LICENSE"))))
     (synopsis "A high-performance CUDA Library for Direct Sparse Solvers")
     (description
-     "NVIDIA cuDSS (Preview) is a library of GPU-accelerated linear solvers with sparse matrices. It provides algorithms for solving linear systems of the following type: AX = B with a sparse matrix A, right-hand side B, and unknown solution X (could be a matrix or a vector). The cuDSS functionality allows flexibility in matrix properties and solver configuration, as well as execution parameters like CUDA streams.")
+     "NVIDIA cuDSS (Preview) is a library of GPU-accelerated linear solvers
+with sparse matrices.  It provides algorithms for solving linear systems of
+the following type: AX = B with a sparse matrix A, right-hand side B, and
+unknown solution X (could be a matrix or a vector).  The cuDSS functionality
+allows flexibility in matrix properties and solver configuration, as well as
+execution parameters like CUDA streams.")
     (license (license:nonfree
               "https://docs.nvidia.com/cuda/cudss/license.html"))))
 
@@ -3559,14 +3607,15 @@ See also
                       (assoc-ref %outputs "out"))
               (copy-recursively "modprobe-utils/"
                                 (string-append (assoc-ref %outputs "out")
-                                               "/include")) #t) ;must return true for success
-            ))
+                                               "/include"))
+              ;; Must return true for success.
+              #t)))
       #:tests? #f))
     (native-inputs (list gcc-toolchain m4))
     (synopsis
      "Load the NVIDIA kernel module and create NVIDIA character device files")
     (description
-     "Load the NVIDIA kernel module and create NVIDIA character device files")
+     "Load the NVIDIA kernel module and create NVIDIA character device files.")
     (home-page "https://github.com/NVIDIA/nvidia-modprobe")
     (license license-gnu:gpl2)))
 
@@ -3784,7 +3833,7 @@ Nsight Compute.")
     (synopsis "NVIDIA Isaac Sim (Standalone Workstation Build)")
     (description
      "NVIDIA Isaac Sim provides a robotics simulation and synthetic data
-generation environment built on Omniverse Kit. This package installs the
+generation environment built on Omniverse Kit.  This package installs the
 standalone workstation build and provides launch wrappers that integrate with
 the NVIDIA driver stack packaged in this channel (nvda).")
     (license (license:nonfree "https://developer.nvidia.com/omniverse/eula"))))
@@ -3883,9 +3932,9 @@ the NVIDIA driver stack packaged in this channel (nvda).")
     (home-page "https://developer.nvidia.com/isaac-sim")
     (synopsis "NVIDIA Isaac Sim WebRTC Streaming Client")
     (description
-     "A desktop client to view Isaac Sim remotely over WebRTC without requiring
-local high-end GPU resources. This package extracts the AppImage at build time
-and provides a wrapper executable.")
+     "A desktop client to view Isaac Sim remotely over WebRTC without
+requiring local high-end GPU resources.  This package extracts the AppImage at
+build time and provides a wrapper executable.")
     (license (license:nonfree "https://developer.nvidia.com/omniverse/eula"))))
 
 ;;;

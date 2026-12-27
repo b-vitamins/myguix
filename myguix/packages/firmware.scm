@@ -128,8 +128,8 @@ HDMI to USB Type-C Bridge in the PinePhone.")
        (origin
          (method git-fetch)
          (uri (git-reference
-               (url
-                "https://gitlab.manjaro.org/manjaro-arm/packages/community/ap6256-firmware")
+               (url (string-append "https://gitlab.manjaro.org/manjaro-arm/"
+                                   "packages/community/ap6256-firmware"))
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
@@ -137,17 +137,18 @@ HDMI to USB Type-C Bridge in the PinePhone.")
       (build-system copy-build-system)
       (arguments
        `(#:substitutable? #f
-         #:install-plan '( ;Bluetooth firmware
-                           ("BCM4345C5.hcd" "/lib/firmware/brcm/")
-                          ;; WiFi firmware
-                          ("fw_bcm43456c5_ag.bin" "/lib/firmware/brcm/")
-                          ("fw_bcm43456c5_ag.bin"
-                           "/lib/firmware/brcm/brcmfmac43456-sdio.bin")
-                          ("brcmfmac43456-sdio.clm_blob" "/lib/firmware/brcm/")
-                          ("brcmfmac43456-sdio.AP6256.txt"
-                           "/lib/firmware/brcm/")
-                          ("brcmfmac43456-sdio.AP6256.txt"
-                           "/lib/firmware/brcm/brcmfmac43456-sdio.pine64,pinebook-pro.txt"))))
+         #:install-plan
+         '(;; Bluetooth firmware
+           ("BCM4345C5.hcd" "/lib/firmware/brcm/")
+           ;; WiFi firmware
+           ("fw_bcm43456c5_ag.bin" "/lib/firmware/brcm/")
+           ("fw_bcm43456c5_ag.bin"
+            "/lib/firmware/brcm/brcmfmac43456-sdio.bin")
+           ("brcmfmac43456-sdio.clm_blob" "/lib/firmware/brcm/")
+           ("brcmfmac43456-sdio.AP6256.txt"
+            "/lib/firmware/brcm/")
+           ("brcmfmac43456-sdio.AP6256.txt"
+            "/lib/firmware/brcm/brcmfmac43456-sdio.pine64,pinebook-pro.txt"))))
       (synopsis "Firmware for the wifi/bt module AP6256")
       (description
        "This package provides Firmware for the wifi/bt module AP6256,
@@ -217,42 +218,43 @@ and STLC2300 Bluetooth chips.")
       #:substitutable? #f
       #:install-plan
       #~'(("firmware.bin" "/lib/firmware/facetimehd/"))
-      #:phases (let ((dmg-subset-size 207733123)
-                     (dmg-subset-offset 204909802)
-                     (firmware-size 603715)
-                     (firmware-offset 81920))
-                 #~(modify-phases %standard-phases
-                     (add-before 'install 'extract
-                       (lambda* (#:key inputs #:allow-other-keys)
-                         (let ((firmware-in (string-append
-                                             "System/Library/Extensions/AppleCameraInterface.kext"
-                                             "/Contents/MacOS/AppleCameraInterface")))
-                           (let ((dmg-subset "dmg-subset"))
-                             (#$dump-file-chunk
-                              #$source dmg-subset
-                              #$dmg-subset-size
-                              #$dmg-subset-offset)
-                             (system (string-join (list (search-input-file
-                                                         inputs "/bin/xz")
-                                                        "--decompress"
-                                                        "--stdout"
-                                                        dmg-subset
-                                                        "|"
-                                                        (search-input-file
-                                                         inputs "/bin/cpio")
-                                                        "--format=odc"
-                                                        "--extract"
-                                                        "--make-directories"
-                                                        (string-append "./"
-                                                         firmware-in)))))
-                           (let ((firmware-out "firmware.bin.gz"))
-                             (#$dump-file-chunk
-                              firmware-in firmware-out
-                              #$firmware-size
-                              #$firmware-offset)
-                             (invoke (search-input-file inputs "/bin/gzip")
-                                     "--decompress"
-                                     (string-append firmware-out))))))))))
+      #:phases
+      (let ((dmg-subset-size 207733123)
+            (dmg-subset-offset 204909802)
+            (firmware-size 603715)
+            (firmware-offset 81920))
+        #~(modify-phases %standard-phases
+            (add-before 'install 'extract
+              (lambda* (#:key inputs #:allow-other-keys)
+                (let ((firmware-in (string-append
+                                    "System/Library/Extensions/AppleCameraInterface.kext"
+                                    "/Contents/MacOS/AppleCameraInterface")))
+                  (let ((dmg-subset "dmg-subset"))
+                    (#$dump-file-chunk
+                     #$source dmg-subset
+                     #$dmg-subset-size
+                     #$dmg-subset-offset)
+                    (system (string-join (list (search-input-file
+                                                inputs "/bin/xz")
+                                               "--decompress"
+                                               "--stdout"
+                                               dmg-subset
+                                               "|"
+                                               (search-input-file
+                                                inputs "/bin/cpio")
+                                               "--format=odc"
+                                               "--extract"
+                                               "--make-directories"
+                                               (string-append "./"
+                                                firmware-in)))))
+                  (let ((firmware-out "firmware.bin.gz"))
+                    (#$dump-file-chunk
+                     firmware-in firmware-out
+                     #$firmware-size
+                     #$firmware-offset)
+                    (invoke (search-input-file inputs "/bin/gzip")
+                            "--decompress"
+                            (string-append firmware-out))))))))))
     (native-inputs (list cpio gzip xz))
     (synopsis "Firmware for the FacetimeHD (Broadcom 1570) PCIe webcam")
     (description
