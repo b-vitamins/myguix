@@ -29,7 +29,7 @@ jobs:
           df -h /
 
       - name: Restore channel checkouts
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/guix
           key: guix-checkouts-${{ github.run_id }}
@@ -50,21 +50,39 @@ jobs:
                 %default-channels)
           EOF
 
-      - name: Install Guix with this commit of myguix
+      - name: Install Guix
         uses: PromyLOPh/guix-install-action@40615e98e5c16a451aec10fe01c214ed07cbaa77 # v1.6
         with:
-          channels: |
-            (cons (channel
-                   (name 'myguix)
-                   (url "https://github.com/${{ github.repository }}.git")
-                   (branch "master")
-                   (commit "${{ github.sha }}")
-                   (introduction
-                    (make-channel-introduction
-                     "85d58b09dc71e9dc9834b666b658f79d2e212d65"
-                     (openpgp-fingerprint
-                      "883B CA6B D275 A5F2 673C  C5DD 2AD3 2FC0 2A50 01F7"))))
-                  %default-channels)
+          pullAfterInstall: false
+
+      - name: Pull this commit of myguix
+        run: |
+          cat > pull-channels.scm <<'EOF'
+          (cons (channel
+                 (name 'myguix)
+                 (url "https://github.com/${{ github.repository }}.git")
+                 (branch "master")
+                 (commit "${{ github.sha }}")
+                 (introduction
+                  (make-channel-introduction
+                   "85d58b09dc71e9dc9834b666b658f79d2e212d65"
+                   (openpgp-fingerprint
+                    "883B CA6B D275 A5F2 673C  C5DD 2AD3 2FC0 2A50 01F7"))))
+                %default-channels)
+          EOF
+          # Git hosts time out now and then; try again before giving up.
+          for attempt in 1 2 3 4; do
+            guix pull --fallback --channels=pull-channels.scm && break
+            [ "$attempt" -lt 4 ] || exit 1
+            sleep $((attempt * 120))
+          done
+          echo "$HOME/.config/guix/current/bin" >> "$GITHUB_PATH"
+
+      - name: Save channel checkouts
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/guix
+          key: guix-checkouts-${{ github.run_id }}
 
       - name: Pin the channels
         run: |
