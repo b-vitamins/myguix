@@ -1,4 +1,5 @@
 (define-module (myguix packages python-pqrs)
+  #:use-module ((gnu packages regex) #:select (oniguruma))
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (gnu packages)
@@ -66,24 +67,6 @@
   #:use-module ((myguix utils)
                 #:select (myguix-cargo-inputs))
   #:use-module (myguix build-system binary))
-
-(define (%package-from modules name)
-  (if (null? modules)
-      (error "package not found" name)
-      (let ((variable (module-variable (resolve-interface (car modules)) name)))
-        (if variable
-            (variable-ref variable)
-            (%package-from (cdr modules) name)))))
-
-(define maturin
-  (%package-from '((gnu packages build-tools)
-                   (gnu packages rust-apps))
-                 'maturin))
-
-(define oniguruma
-  (%package-from '((gnu packages regex)
-                   (gnu packages textutils))
-                 'oniguruma))
 
 (define (decord-package)
   (module-ref (resolve-interface '(myguix packages video))
@@ -1264,26 +1247,6 @@ Some features:
 @item packed with helpers and utility methods for most used and important operations
 @end itemize")
       (license license:agpl3))))
-
-(define-public python-pyemd
-  (package
-    (name "python-pyemd")
-    (version "0.5.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "pyemd" version))
-       (sha256
-        (base32 "0w3yw014760ncm09ymbh0wnw4wwz7ph773dvvxcyaww5dw8w50gw"))))
-    (build-system python-build-system)
-    (propagated-inputs (list python-numpy))
-    (home-page "http://github.com/wmayner/pyemd")
-    (synopsis
-     "Wrapper for Pele and Werman's implementation of the Earth Mover's Distance")
-    (description
-     "This package provides a Python wrapper for Ofir Pele and Michael Werman's
-implementation of the Earth Mover's Distance.")
-    (license license:expat)))
 
 (define-public python-pyemd
   (package

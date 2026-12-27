@@ -1,4 +1,6 @@
 (define-module (myguix packages huggingface)
+  #:use-module ((gnu packages build-tools) #:select (maturin))
+  #:use-module ((gnu packages regex) #:select (oniguruma))
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (gnu packages)
@@ -35,26 +37,7 @@
   #:use-module ((myguix packages rust-crates-pqrs)
                 #:select (lookup-myguix-cargo-inputs))
   #:use-module ((myguix utils)
-                #:select (myguix-cargo-inputs))
-  #:use-module (myguix packages machine-learning))
-
-(define (%package-from modules name)
-  (if (null? modules)
-      (error "package not found" name)
-      (let ((variable (module-variable (resolve-interface (car modules)) name)))
-        (if variable
-            (variable-ref variable)
-            (%package-from (cdr modules) name)))))
-
-(define maturin
-  (%package-from '((gnu packages build-tools)
-                   (gnu packages rust-apps))
-                 'maturin))
-
-(define oniguruma
-  (%package-from '((gnu packages regex)
-                   (gnu packages textutils))
-                 'oniguruma))
+                #:select (myguix-cargo-inputs)))
 
 ;; Helper function to use myguix cargo inputs
 (define (myguix-cargo-inputs name)
@@ -255,7 +238,7 @@ datasets and other repos on the @url{huggingface.co} hub.")
                              python-pyyaml
                              python-setuptools
                              python-safetensors
-                             python-pytorch-cuda))
+                             (@ (myguix packages machine-learning) python-pytorch-cuda)))
     (native-inputs (list python-black
                          python-parameterized
                          python-pytest
@@ -456,7 +439,7 @@ with a focus on performance and versatility.")
     (arguments
      '(#:tests? #f))
     (propagated-inputs (list python-huggingface-hub python-numpy
-                             python-packaging python-pytorch-cuda
+                             python-packaging (@ (myguix packages machine-learning) python-pytorch-cuda)
                              python-transformers))
     (native-inputs (list python-black
                          python-einops
@@ -468,7 +451,7 @@ with a focus on performance and versatility.")
                          python-scikit-learn
                          python-sentencepiece
                          python-setuptools
-                         python-torchvision-cuda
+                         (@ (myguix packages machine-learning) python-torchvision-cuda)
                          python-wheel))
     (home-page "https://github.com/huggingface/optimum")
     (synopsis
@@ -493,8 +476,8 @@ and interface with their specific functionality.")
     (arguments
      '(#:tests? #f))
     (propagated-inputs (list python-huggingface-hub python-pyyaml
-                             python-safetensors python-pytorch-cuda
-                             python-torchvision-cuda))
+                             python-safetensors (@ (myguix packages machine-learning) python-pytorch-cuda)
+                             (@ (myguix packages machine-learning) python-torchvision-cuda)))
     (native-inputs (list python-pdm-backend))
     (home-page "https://github.com/huggingface/pytorch-image-models")
     (synopsis "PyTorch Image Models")
@@ -523,7 +506,7 @@ and interface with their specific functionality.")
                              python-psutil
                              python-pyyaml
                              python-safetensors
-                             python-pytorch-cuda
+                             (@ (myguix packages machine-learning) python-pytorch-cuda)
                              python-tqdm
                              python-transformers))
     (native-inputs (list python-black
@@ -561,7 +544,7 @@ and interface with their specific functionality.")
                              python-huggingface-hub
                              python-numpy
                              python-packaging
-                             python-pytorch-cuda
+                             (@ (myguix packages machine-learning) python-pytorch-cuda)
                              python-pyyaml
                              python-regex
                              python-requests

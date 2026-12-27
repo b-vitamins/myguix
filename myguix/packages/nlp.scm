@@ -1,4 +1,5 @@
 (define-module (myguix packages nlp)
+  #:use-module ((gnu packages regex) #:select (oniguruma))
   #:use-module (gnu packages base)
   #:use-module ((gnu packages bioinformatics)
                 #:select (python-pyahocorasick))
@@ -53,19 +54,6 @@
   #:use-module (gnu packages audio)
   #:use-module (myguix packages machine-learning)
   #:use-module (myguix packages huggingface))
-
-(define (%package-from modules name)
-  (if (null? modules)
-      (error "package not found" name)
-      (let ((variable (module-variable (resolve-interface (car modules)) name)))
-        (if variable
-            (variable-ref variable)
-            (%package-from (cdr modules) name)))))
-
-(define oniguruma
-  (%package-from '((gnu packages regex)
-                   (gnu packages textutils))
-                 'oniguruma))
 
 ;; Helper function to use myguix cargo inputs
 (define (myguix-cargo-inputs name)

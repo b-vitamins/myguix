@@ -15,7 +15,7 @@
                 #:hide (miniz-for-pytorch))
   #:use-module (gnu packages curl)
   #:use-module (gnu packages databases)
-  #:use-module (gnu packages docker)
+  #:use-module ((gnu packages containers) #:select (python-docker-pycreds))
   #:use-module (gnu packages documentation)
   #:use-module (gnu packages elf)
   #:use-module (gnu packages gcc)
@@ -92,7 +92,6 @@
   #:use-module (myguix build-system bazel)
   #:use-module (myguix packages)
   #:use-module (myguix packages compression)
-  #:use-module (myguix packages llm)
   #:use-module (myguix packages llvm-pqrs)
   #:use-module (myguix packages maths)
   #:use-module (myguix packages python-pqrs)
@@ -102,19 +101,6 @@
   #:use-module ((myguix utils)
                 #:select (myguix-cargo-inputs))
   #:use-module (ice-9 match))
-
-(define (%package-from modules name)
-  (if (null? modules)
-      (error "package not found" name)
-      (let ((variable (module-variable (resolve-interface (car modules)) name)))
-        (if variable
-            (variable-ref variable)
-            (%package-from (cdr modules) name)))))
-
-(define maturin
-  (%package-from '((gnu packages build-tools)
-                   (gnu packages rust-apps))
-                 'maturin))
 
 (define-public static-protobuf
   (package

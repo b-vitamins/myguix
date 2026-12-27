@@ -21,9 +21,10 @@
   #:use-module (gnu packages curl)
   #:use-module (gnu packages disk)
   #:use-module (gnu packages file-systems)
+  #:use-module ((gnu packages ssh) #:select (sshfs))
   #:use-module (gnu packages emacs)
   #:use-module (gnu packages gnupg)
-  #:use-module (gnu packages linux)
+  #:use-module ((gnu packages linux) #:hide (sshfs))
   #:use-module (gnu packages package-management)
   #:use-module (gnu packages tmux)
   #:use-module (gnu packages version-control)
@@ -38,7 +39,6 @@
   #:use-module (guix channels)
   #:use-module (guix gexp)
   #:use-module (myguix packages base)
-  #:use-module (myguix packages linux)
   #:export (%my-channels 
             my-installation-os))
 

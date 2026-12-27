@@ -2,7 +2,8 @@
 ;;; Copyright © 2026 Ayan Das <bvits@riseup.net>
 
 (define-module (myguix services nvidia-containers)
-  #:use-module (gnu packages docker)
+  #:use-module ((gnu packages containers)
+                #:select (containerd docker docker-cli docker-libnetwork-cmd-proxy))
   #:use-module (gnu packages base)
   #:use-module (gnu services)
   #:use-module (gnu services base)
