@@ -12681,10 +12681,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                      (lib (string-append out "/lib/node_modules/openai")))
                 (mkdir-p lib)
                 (copy-recursively "." lib)
-                (let ((bin (string-append out "/bin")))
-                  (mkdir-p bin)
-                  (symlink (string-append lib "/bin/cli")
-                           (string-append bin "/openai"))) #t)))
+                #t)))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("ws" "zod"))))))))
@@ -12699,7 +12696,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-ws))
     (home-page "https://www.npmjs.com/package/node-openai")
     (synopsis "The official TypeScript library for the OpenAI API")
-    (description "The official TypeScript library for the OpenAI API")
+    (description "The official TypeScript library for the OpenAI API.")
     (license license:asl2.0)))
 
 (define-public node-vary
@@ -15092,8 +15089,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-5.0.10.tgz")
+       (uri "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-5.0.10.tgz")
        (sha256
         (base32 "12hjjrqm7r8fk87wlln4yzn9c58vhzz6jnqwzh1pcadccds81q3j"))))
     (build-system node-build-system)
@@ -15103,14 +15099,21 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
       #:phases
       #~(modify-phases %standard-phases
           (delete 'build)
+          (add-after 'unpack 'delete-prebuilds
+            (lambda _
+              (delete-file-recursively "prebuilds")))
+          (add-before 'build-addon 'set-compiler
+            (lambda _
+              (setenv "CC" "gcc")))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("mocha" "node-gyp"
                                                   "prebuildify"))))))))
+    (native-inputs (list python-minimal))
     (inputs (list node-node-gyp-build))
     (home-page "https://github.com/websockets/utf-8-validate")
     (synopsis "Check if a buffer contains valid UTF-8")
-    (description "Check if a buffer contains valid UTF-8")
+    (description "Check if a buffer contains valid UTF-8.")
     (license license:expat)))
 
 (define-public node-ws-7
@@ -16287,8 +16290,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-6.0.5.tgz")
+       (uri "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-6.0.5.tgz")
        (sha256
         (base32 "068499ci706d117rk8fda9pqn5kf9k8ci4gjbgngcghli8iyrv5l"))))
     (build-system node-build-system)
@@ -16298,15 +16300,19 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
       #:phases
       #~(modify-phases %standard-phases
           (delete 'build)
+          (add-after 'unpack 'delete-prebuilds
+            (lambda _
+              (delete-file-recursively "prebuilds")))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("mocha" "node-gyp"
                                                   "prebuildify"
                                                   "prebuildify-cross"))))))))
+    (native-inputs (list python-minimal))
     (inputs (list node-node-gyp-build))
     (home-page "https://github.com/websockets/utf-8-validate")
     (synopsis "Check if a buffer contains valid UTF-8")
-    (description "Check if a buffer contains valid UTF-8")
+    (description "Check if a buffer contains valid UTF-8.")
     (license license:expat)))
 
 (define-public node-ws
@@ -17835,8 +17841,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz")
+       (uri "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz")
        (sha256
         (base32 "018imjlbdcnkc7j4s510h1vkzi8gyqkajfay88i3nmq4wvr4ch4r"))))
     (build-system node-build-system)
@@ -17846,42 +17851,42 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
       #:phases
       #~(modify-phases %standard-phases
           (delete 'build)
+          (add-after 'unpack 'delete-scripts
+            (lambda _
+              (modify-json
+               (lambda (pkg-meta)
+                 (filter (lambda (field)
+                           (not (equal? (car field) "scripts")))
+                         pkg-meta)))))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
-              (modify-json (delete-dependencies '("c8" "gts"
-                                                  "chai"
-                                                  "mocha"
-                                                  "serve"
-                                                  "eslint"
-                                                  "rimraf"
-                                                  "rollup"
-                                                  "cross-env"
-                                                  "puppeteer"
-                                                  "standardx"
-                                                  "typescript"
-                                                  "@types/chai"
-                                                  "@types/node"
-                                                  "@types/mocha"
-                                                  "eslint-plugin-node"
-                                                  "eslint-plugin-import"
-                                                  "rollup-plugin-cleanup"
-                                                  "start-server-and-test"
-                                                  "@typescript-eslint/parser"
-                                                  "@wessberg/rollup-plugin-ts"
-                                                  "ts-transform-default-export"
-                                                  "@typescript-eslint/eslint-plugin")))))
-          (add-after 'delete-dev-dependencies 'remove-scripts
-            (lambda _
-              (substitute* "package.json"
-                (("\"scripts\":[[:space:]]*\\{[^}]*\\},?")
-                 "\"scripts\": {},")
-                (("\"postinstall\":[[:space:]]*\"[^\"]*\",?")
-                 "")
-                (("\"prepare\":[[:space:]]*\"[^\"]*\",?")
-                 "")))))))
+              (modify-json
+               (delete-dependencies
+                '("c8" "gts"
+                  "chai"
+                  "mocha"
+                  "serve"
+                  "eslint"
+                  "rimraf"
+                  "rollup"
+                  "cross-env"
+                  "puppeteer"
+                  "standardx"
+                  "typescript"
+                  "@types/chai"
+                  "@types/node"
+                  "@types/mocha"
+                  "eslint-plugin-node"
+                  "eslint-plugin-import"
+                  "rollup-plugin-cleanup"
+                  "start-server-and-test"
+                  "@typescript-eslint/parser"
+                  "@wessberg/rollup-plugin-ts"
+                  "ts-transform-default-export"
+                  "@typescript-eslint/eslint-plugin"))))))))
     (home-page "https://github.com/yargs/yargs-parser")
     (synopsis "the mighty option parser used by yargs")
-    (description "the mighty option parser used by yargs")
+    (description "The mighty option parser used by yargs.")
     (license license:isc)))
 
 (define-public node-get-caller-file
@@ -18021,8 +18026,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
     (source
      (origin
        (method url-fetch)
-       (uri
-        "https://registry.npmjs.org/cli-highlight/-/cli-highlight-2.1.11.tgz")
+       (uri "https://registry.npmjs.org/cli-highlight/-/cli-highlight-2.1.11.tgz")
        (sha256
         (base32 "07sqbbapkdy0dhk6pwk6r8axbncbwd4m3k1xa94mmkcgpfifcy3v"))))
     (build-system node-build-system)
@@ -18041,10 +18045,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                      (lib (string-append out "/lib/node_modules/cli-highlight")))
                 (mkdir-p lib)
                 (copy-recursively "." lib)
-                (let ((bin (string-append out "/bin")))
-                  (mkdir-p bin)
-                  (symlink (string-append lib "/bin/highlight")
-                           (string-append bin "/highlight"))) #t)))
+                #t)))
           (add-after 'patch-dependencies 'delete-dev-dependencies
             (lambda _
               (modify-json (delete-dependencies '("@commitlint/cli"
@@ -18074,7 +18075,7 @@ bundle identifier.  For example, it converts 'com.apple.Safari' to 'Safari'.")
                   node-chalk-4))
     (home-page "https://github.com/felixfbecker/cli-highlight")
     (synopsis "Syntax highlighting in your terminal")
-    (description "Syntax highlighting in your terminal")
+    (description "Syntax highlighting in your terminal.")
     (license license:isc)))
 
 (define-public node-ansi-regex-5
