@@ -153,7 +153,7 @@ synchronization.")
 (define-public obsidian
   (package
     (name "obsidian")
-    (version "1.15.1")
+    (version "1.16.2")
     (source
      (let-system system
        (define (archive suffix hash)
@@ -167,10 +167,10 @@ synchronization.")
        (match system
          ("x86_64-linux"
           (archive ""
-                   "06c5xghfrki6879scvf6pjh8f6n00vn0z3c0glq6dwzc6l34y1q9"))
+                   "1g97hls5lj1iq4pbiz89590f98f2dwywr1q00c79cz6f8wkzpj92"))
          ("aarch64-linux"
           (archive "-arm64"
-                   "0w2f5c3ssj694n66zrn20bm6f8dnf9ji4mbnds9w8c16gvjikhmc")))))
+                   "1f70p8r4vrvbcbqd9q8gj4nxzjhrlhzdssvfj7wgc6ci2w66636p")))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -263,7 +263,7 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
                                      "0wzdxxdzw2hhcrvny3rmay7711m8l0mgj7bs1k6j6771bn0a2fqr")))))
     (package
       (name "google-antigravity")
-      (version "2.42.0")
+      (version "2.43.1")
       (source
        (let-system system
          (define (archive platform hash)
@@ -271,17 +271,17 @@ files.  Obsidian also has a plugin system to expand its capabilities.")
              (method url-fetch)
              (uri (string-append
                    "https://storage.googleapis.com/antigravity-public/"
-                   "antigravity-hub/" version "-6194469217894400/"
+                   "antigravity-hub/" version "-4643048328658944/"
                    platform "/Antigravity.tar.gz"))
              (file-name (string-append name "-" version ".tar.gz"))
              (sha256 (base32 hash))))
          (match system
            ("x86_64-linux"
             (archive "linux-x64"
-                     "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx"))
+                     "0jp4riqijkz5gkl0d1l0gpbwqgc7kfkhnl5pngv0vig8bfy5kv9a"))
            ("aarch64-linux"
             (archive "linux-arm"
-                     "0xciv14xan28zs1fy3fpwc9ms5yr196rdw40y1fmpidfpnxhh4hc")))))
+                     "04fk1cbzrp4allq8c5vpnlzbysfz197542q0ri3rq83lc5vkd9vq")))))
       (supported-systems '("x86_64-linux" "aarch64-linux"))
       (build-system chromium-binary-build-system)
       (arguments
@@ -573,14 +573,14 @@ projects in it.")
 (define-public chatgpt-desktop
   (package
     (name "chatgpt-desktop")
-    (version "26.1215.61830")
+    (version "26.1218.51550")
     (source
      (desktop-deb-source
       name version
       (string-append "https://persistent.oaistatic.com/codex-app-prod/linux/deb/"
                      "pool/main/c/chatgpt/chatgpt_")
-      (base32 "1z7sxkqmymqv5z2s58mpgjb7zj5h9mfxfb9z966irx48v98gipqf")
-      (base32 "0gnix6a9f1x4aps8481nypy9b9d1xhk0acbd4m665x6lf4b8s61w")))
+      (base32 "00a28h09m29nsgzl3jb97v9f3mdypvqwbwvva3sp2z2fz2cn68yb")
+      (base32 "09pcxcp5x2k8fybsnd0yimp14jhyvxbcg8g1fg2kps3aamxbgvmm")))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
@@ -1056,14 +1056,14 @@ ChatGPT, including local Codex integration for software development workflows.")
 (define-public claude-desktop
   (package
     (name "claude-desktop")
-    (version "19.39161.7")
+    (version "20.3155.1")
     (source
      (desktop-deb-source
       name version
       (string-append "https://downloads.claude.ai/claude-desktop/apt/stable/"
                      "pool/main/c/claude-desktop/claude-desktop_")
-      (base32 "1fkd1irq6s2j6c7x30l3yz0jymxhms7nss0wcdprgqhlp5ykcvp1")
-      (base32 "1isask3knxrd15mm3mrygmhsxrmgm427vqhi73mlyrm0bpdn7j3b")))
+      (base32 "10ka4z20xvl76h55kp7rjilyr5xglps7img0925s964alcvjq65l")
+      (base32 "0j59kja0gwlzvgwmnxqja6kvvrg9pbd3b8mgjl5g4hg5ibmph2bj")))
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
