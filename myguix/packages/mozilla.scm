@@ -24,25 +24,18 @@
 ;;; Copyright © 2025 Nicolas Graves <ngraves@ngraves.fr>
 
 (define-module (myguix packages mozilla)
-  #:use-module (srfi srfi-26)
-
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system cargo)
-  #:use-module (guix build-system trivial)
   #:use-module (guix download)
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (guix gexp)
   #:use-module (guix packages)
   #:use-module (guix utils)
-  #:use-module ((guix build utils)
-                #:select (alist-replace))
 
-  #:use-module (gnu packages)
   #:use-module (gnu packages assembly)
   #:use-module (gnu packages autotools)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages cups)
   #:use-module (gnu packages fontutils)
@@ -571,20 +564,20 @@ Release (ESR) version.")
 ;; Update this id with every firefox update to its release date.
 ;; It's used for cache validation and therefore can lead to strange bugs.
 (define %firefox-build-id
-  "20261215003857")
+  "20261221121328")
 
 (define-public firefox
   (package
     (inherit firefox-esr)
     (name "firefox")
-    (version "162.0.1")
+    (version "162.0.2")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://archive.mozilla.org/pub/firefox/releases/"
              version "/source/firefox-" version ".source.tar.xz"))
        (sha256
-        (base32 "0vy712hqicyxsmawwcahnrcskz9rjxvxa8xkn8dxspmhmm1xvl3z"))
+        (base32 "1s9kzmvdf6j9f3wfs9sznhsf36b7hhfwvxv6yxiw6njm04h6x7qp"))
        (patches (myguix-patches
                  "firefox-add-store-to-rdd-allowlist.patch"
                  "firefox-compare-paths.patch"
