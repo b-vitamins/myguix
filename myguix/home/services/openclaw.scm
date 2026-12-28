@@ -420,6 +420,13 @@ The default matches OpenClaw's service shutdown and drain budget."))
                  (srfi srfi-13)))
       (auto-start? auto-start?)
       (respawn? respawn?)
+      ;; The gateway takes a few seconds to fail, for instance with exit
+      ;; code 78 when its state needs 'openclaw doctor --fix'.  That is too
+      ;; slow for Shepherd's default limit of 5 respawns in 7 seconds, so it
+      ;; would respawn forever, filling its log.  Retry slowly instead, and
+      ;; give up after 5 respawns in 5 minutes.
+      (respawn-delay 10)
+      (respawn-limit #~'(5 . 300))
       (start #~(let* ((home (or (getenv "HOME") "/tmp"))
                       (xdg-state-home
                        (or (getenv "XDG_STATE_HOME")
