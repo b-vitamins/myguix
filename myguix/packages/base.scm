@@ -513,8 +513,6 @@
         python-av-cuda
         python-pytorch-cuda
         python-torchvision-cuda
-        python-jax-cuda
-        python-flax-cuda
         python-torchaudio-cuda
         nlp:python-chatterbox-tts-cuda
         python-torchcodec-cuda
