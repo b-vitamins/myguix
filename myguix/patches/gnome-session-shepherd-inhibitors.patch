@@ -1,0 +1,1299 @@
+Implement inhibitors, the session's presence status and SessionIsActive.
+
+Without them, nothing could keep the screen awake, and nothing dimmed,
+blanked, locked or suspended the session when idle: gnome-settings-daemon
+waits for the InhibitedActions property before setting up its idle
+timers, and GNOME Shell locks the screen when the Presence status becomes
+idle.  This follows gnome-session's gsm-manager.c and gsm-presence.c.
+
+Upstream status: not yet submitted.
+
+diff --git a/README.md b/README.md
+index 8cccbd1..8cff789 100644
+--- a/README.md
++++ b/README.md
+@@ -49,7 +49,6 @@ ## Current status
+ 
+ Some features have not been implemented and may or may not be
+ implemented in the future:
+-- Inhibitors
+ - Session restore
+ - Clients
+ 
+diff --git a/dbus-service/gnome-session/dbus-service.c b/dbus-service/gnome-session/dbus-service.c
+index c1f87ea..f5b2119 100644
+--- a/dbus-service/gnome-session/dbus-service.c
++++ b/dbus-service/gnome-session/dbus-service.c
+@@ -3,6 +3,7 @@
+  * SPDX-FileCopyrightText: 2008 William Jon McCann <jmccann@redhat.com>
+  * SPDX-FileCopyrightText: 2014 Cosimo Cecchi <cosimoc@gnome.org>
+  * SPDX-FileCopyrightText: 2026 Noé Lopez <noelopez@free.fr>
++ * SPDX-FileCopyrightText: 2026 Ayan Das <bvits@riseup.net>
+  *
+  * SPDX-License-Identifier: GPL-3.0-or-later
+  *
+@@ -20,8 +21,22 @@
+ #include "libguile/scm.h"
+ #include "libguile/strings.h"
+ #include "org.gnome.SessionManager.h"
++#include "org.gnome.SessionManager.Presence.h"
++#include "org.gnome.SessionManager.Inhibitor.h"
+ 
+ #define GSM_MANAGER_DBUS_PATH "/org/gnome/SessionManager"
++#define GSM_PRESENCE_DBUS_PATH "/org/gnome/SessionManager/Presence"
++#define GSM_MANAGER_DBUS_ERROR "org.gnome.SessionManager.GeneralError"
++
++static GsmExportedManager *manager_skeleton;
++static GsmExportedPresence *presence_skeleton;
++static GDBusConnection *bus_connection;
++
++/* Object path -> GsmExportedInhibitor.  */
++static GHashTable *inhibitor_skeletons;
++
++/* The method invocation being handled by a Scheme callback, if any.  */
++static GDBusMethodInvocation *current_invocation;
+ 
+ static SCM gvariant_type;
+ static SCM value_kwd;
+@@ -64,7 +79,21 @@ handle_dbus_signal (SCM callback,
+ 	g_info ("Method %s called", method_name);
+ 	g_info ("parameters of type %s", g_variant_get_type_string (parameters));
+ 
++	current_invocation = invocation;
+ 	return_value = scm_apply_0 (callback, scm_list_from_gvariant_tuple (parameters));
++	current_invocation = NULL;
++
++	/* A string is an error message for the caller.  */
++	if (scm_is_string (return_value)) {
++		char *message = scm_to_utf8_string (return_value);
++
++		g_dbus_method_invocation_return_dbus_error (invocation,
++							    GSM_MANAGER_DBUS_ERROR,
++							    message);
++		free (message);
++		return TRUE;
++	}
++
+ 	SCM_ASSERT_TYPE (SCM_POINTER_P (return_value), return_value, SCM_ARGn, "handle_dbus_signal", "pointer");
+ 
+ 	g_dbus_method_invocation_return_value (invocation, scm_to_pointer (return_value));
+@@ -77,7 +106,7 @@ handle_dbus_signal (SCM callback,
+  * CALLBACKS is a list of pairs in form ("signal-name" (lambda ())).
+  */
+ gboolean
+-connect_signals (SCM callbacks, GsmExportedManager *skeleton)
++connect_signals (SCM callbacks, gpointer skeleton)
+ {
+ 	SCM signal;
+ 	const char *signal_name;
+@@ -102,37 +131,29 @@ connect_signals (SCM callbacks, GsmExportedManager *skeleton)
+ 	return connect_signals (SCM_CDR (callbacks), skeleton);
+ }
+ 
+-gboolean
+-register_manager (SCM callbacks)
++static gboolean
++export_skeleton (gpointer skeleton, GDBusConnection *connection, const char *path)
+ {
+-	GDBusConnection *connection = NULL;
+-	GsmExportedManager *skeleton = NULL;
+ 	GError *error = NULL;
+ 
+-	connection = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, &error);
+-
++	g_dbus_interface_skeleton_export (G_DBUS_INTERFACE_SKELETON (skeleton),
++					  connection,
++					  path,
++					  &error);
+ 	if (error != NULL) {
+-		g_critical ("error getting session bus: %s", error->message);
++		g_critical ("error exporting %s on session bus: %s", path, error->message);
+ 		g_error_free (error);
+-
+ 		return FALSE;
+ 	}
++	return TRUE;
++}
+ 
+-	skeleton = gsm_exported_manager_skeleton_new();
+-	g_dbus_interface_skeleton_export(
+-		G_DBUS_INTERFACE_SKELETON(skeleton),
+-		connection,
+-		GSM_MANAGER_DBUS_PATH,
+-		&error);
+-
+-	if (error != NULL) {
+-		g_critical ("error exporting manager on session bus: %s", error->message);
+-		g_error_free(error);
+-
+-		return FALSE;
+-	}
+-
+-	return connect_signals(callbacks, skeleton);
++gboolean
++register_manager (GDBusConnection *connection)
++{
++	bus_connection = g_object_ref (connection);
++	return export_skeleton (manager_skeleton, connection, GSM_MANAGER_DBUS_PATH)
++		&& export_skeleton (presence_skeleton, connection, GSM_PRESENCE_DBUS_PATH);
+ }
+ 
+ static void
+@@ -148,16 +169,32 @@ on_name_acquired (GDBusConnection *connection,
+                   gpointer data)
+ {
+ 	g_info ("name acquired");
+-	register_manager (data);
++	register_manager (connection);
+ 	notify_ready ();
+ }
+ 
++/**
++ * Create the manager and presence objects, connect their D-Bus methods to
++ * MANAGER_CALLBACKS and PRESENCE_CALLBACKS, and export them once the
++ * org.gnome.SessionManager name is ours.  Their properties can be set
++ * right away.
++ */
+ SCM
+-register_dbus_service (SCM callbacks)
++register_dbus_service (SCM manager_callbacks, SCM presence_callbacks)
+ {
+ 	guint name_owner_id;
+ 
+-	SCM_ASSERT_TYPE (scm_list_p (callbacks), callbacks, SCM_ARG1, "register-dbus-service", "list");
++	SCM_ASSERT_TYPE (scm_is_true (scm_list_p (manager_callbacks)), manager_callbacks, SCM_ARG1, "register-dbus-service", "list");
++	SCM_ASSERT_TYPE (scm_is_true (scm_list_p (presence_callbacks)), presence_callbacks, SCM_ARG2, "register-dbus-service", "list");
++
++	/* The callbacks are referenced from C signal handlers only.  */
++	scm_gc_protect_object (manager_callbacks);
++	scm_gc_protect_object (presence_callbacks);
++
++	manager_skeleton = gsm_exported_manager_skeleton_new ();
++	presence_skeleton = gsm_exported_presence_skeleton_new ();
++	connect_signals (manager_callbacks, manager_skeleton);
++	connect_signals (presence_callbacks, presence_skeleton);
+ 
+ 	name_owner_id = g_bus_own_name (G_BUS_TYPE_SESSION,
+                                         "org.gnome.SessionManager",
+@@ -165,11 +202,181 @@ register_dbus_service (SCM callbacks)
+                                         NULL, // on-bus-acquired
+                                         on_name_acquired,
+                                         NULL, // on-name-lost
+-                                        callbacks,
++                                        NULL,
+ 					NULL);
+ 	return scm_from_uint (name_owner_id);
+ }
+ 
++/* Return the unique bus name of the caller of the method being handled, or
++   #f outside of a method call.  */
++static SCM
++dbus_sender (void)
++{
++	const char *sender;
++
++	if (current_invocation == NULL)
++		return SCM_BOOL_F;
++	sender = g_dbus_method_invocation_get_sender (current_invocation);
++	return sender == NULL ? SCM_BOOL_F : scm_from_utf8_string (sender);
++}
++
++static SCM
++set_session_active (SCM active)
++{
++	gsm_exported_manager_set_session_is_active (manager_skeleton,
++						    scm_is_true (active));
++	return SCM_UNSPECIFIED;
++}
++
++static SCM
++set_inhibited_actions (SCM flags)
++{
++	gsm_exported_manager_set_inhibited_actions (manager_skeleton,
++						    scm_to_uint32 (flags));
++	return SCM_UNSPECIFIED;
++}
++
++static SCM
++set_presence_status (SCM status)
++{
++	guint32 value = scm_to_uint32 (status);
++
++	gsm_exported_presence_set_status (presence_skeleton, value);
++	gsm_exported_presence_emit_status_changed (presence_skeleton, value);
++	return SCM_UNSPECIFIED;
++}
++
++static SCM
++emit_inhibitor_added (SCM path)
++{
++	char *c_path = scm_to_utf8_string (path);
++
++	gsm_exported_manager_emit_inhibitor_added (manager_skeleton, c_path);
++	free (c_path);
++	return SCM_UNSPECIFIED;
++}
++
++static SCM
++emit_inhibitor_removed (SCM path)
++{
++	char *c_path = scm_to_utf8_string (path);
++
++	gsm_exported_manager_emit_inhibitor_removed (manager_skeleton, c_path);
++	free (c_path);
++	return SCM_UNSPECIFIED;
++}
++
++static gboolean
++handle_get_app_id (GsmExportedInhibitor *skeleton,
++		   GDBusMethodInvocation *invocation,
++		   gpointer user_data)
++{
++	gsm_exported_inhibitor_complete_get_app_id (
++		skeleton, invocation,
++		g_object_get_data (G_OBJECT (skeleton), "app-id"));
++	return TRUE;
++}
++
++static gboolean
++handle_get_client_id (GsmExportedInhibitor *skeleton,
++		      GDBusMethodInvocation *invocation,
++		      gpointer user_data)
++{
++	gsm_exported_inhibitor_complete_get_client_id (skeleton, invocation, "/");
++	return TRUE;
++}
++
++static gboolean
++handle_get_reason (GsmExportedInhibitor *skeleton,
++		   GDBusMethodInvocation *invocation,
++		   gpointer user_data)
++{
++	gsm_exported_inhibitor_complete_get_reason (
++		skeleton, invocation,
++		g_object_get_data (G_OBJECT (skeleton), "reason"));
++	return TRUE;
++}
++
++static gboolean
++handle_get_flags (GsmExportedInhibitor *skeleton,
++		  GDBusMethodInvocation *invocation,
++		  gpointer user_data)
++{
++	gsm_exported_inhibitor_complete_get_flags (
++		skeleton, invocation,
++		GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (skeleton), "flags")));
++	return TRUE;
++}
++
++static gboolean
++handle_get_toplevel_xid (GsmExportedInhibitor *skeleton,
++			 GDBusMethodInvocation *invocation,
++			 gpointer user_data)
++{
++	gsm_exported_inhibitor_complete_get_toplevel_xid (
++		skeleton, invocation,
++		GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (skeleton), "toplevel-xid")));
++	return TRUE;
++}
++
++/* Export an org.gnome.SessionManager.Inhibitor object at PATH.  Return #t on
++   success.  */
++static SCM
++export_inhibitor (SCM path, SCM app_id, SCM reason, SCM flags, SCM toplevel_xid)
++{
++	GsmExportedInhibitor *skeleton;
++	char *c_path;
++
++	if (bus_connection == NULL)
++		return SCM_BOOL_F;
++
++	c_path = scm_to_utf8_string (path);
++	skeleton = gsm_exported_inhibitor_skeleton_new ();
++	g_object_set_data_full (G_OBJECT (skeleton), "app-id",
++				scm_to_utf8_string (app_id), free);
++	g_object_set_data_full (G_OBJECT (skeleton), "reason",
++				scm_to_utf8_string (reason), free);
++	g_object_set_data (G_OBJECT (skeleton), "flags",
++			   GUINT_TO_POINTER (scm_to_uint32 (flags)));
++	g_object_set_data (G_OBJECT (skeleton), "toplevel-xid",
++			   GUINT_TO_POINTER (scm_to_uint32 (toplevel_xid)));
++	g_signal_connect (skeleton, "handle-get-app-id",
++			  G_CALLBACK (handle_get_app_id), NULL);
++	g_signal_connect (skeleton, "handle-get-client-id",
++			  G_CALLBACK (handle_get_client_id), NULL);
++	g_signal_connect (skeleton, "handle-get-reason",
++			  G_CALLBACK (handle_get_reason), NULL);
++	g_signal_connect (skeleton, "handle-get-flags",
++			  G_CALLBACK (handle_get_flags), NULL);
++	g_signal_connect (skeleton, "handle-get-toplevel-xid",
++			  G_CALLBACK (handle_get_toplevel_xid), NULL);
++
++	if (!export_skeleton (skeleton, bus_connection, c_path)) {
++		g_object_unref (skeleton);
++		free (c_path);
++		return SCM_BOOL_F;
++	}
++
++	/* The table owns C_PATH and SKELETON.  */
++	g_hash_table_replace (inhibitor_skeletons, c_path, skeleton);
++	return SCM_BOOL_T;
++}
++
++/* Remove the inhibitor object at PATH from the bus.  */
++static SCM
++unexport_inhibitor (SCM path)
++{
++	char *c_path = scm_to_utf8_string (path);
++	gpointer skeleton = g_hash_table_lookup (inhibitor_skeletons, c_path);
++
++	if (skeleton != NULL) {
++		g_dbus_interface_skeleton_unexport (G_DBUS_INTERFACE_SKELETON (skeleton));
++		g_hash_table_remove (inhibitor_skeletons, c_path);
++	}
++	free (c_path);
++	return scm_from_bool (skeleton != NULL);
++}
++
+ SCM
+ close_dbus_service (SCM name_owner_id)
+ {
+@@ -181,7 +388,18 @@ void
+ init_manager_dbus (void)
+ {
+ 	g_log_set_debug_enabled (TRUE);
+-	scm_c_define_gsubr ("register-dbus-service", 1, 0, 0, &register_dbus_service);
++	inhibitor_skeletons = g_hash_table_new_full (g_str_hash, g_str_equal,
++						     free, g_object_unref);
++
++	scm_c_define_gsubr ("register-dbus-service", 2, 0, 0, &register_dbus_service);
++	scm_c_define_gsubr ("dbus-sender", 0, 0, 0, &dbus_sender);
++	scm_c_define_gsubr ("set-session-active!", 1, 0, 0, &set_session_active);
++	scm_c_define_gsubr ("set-inhibited-actions!", 1, 0, 0, &set_inhibited_actions);
++	scm_c_define_gsubr ("publish-presence-status", 1, 0, 0, &set_presence_status);
++	scm_c_define_gsubr ("emit-inhibitor-added", 1, 0, 0, &emit_inhibitor_added);
++	scm_c_define_gsubr ("emit-inhibitor-removed", 1, 0, 0, &emit_inhibitor_removed);
++	scm_c_define_gsubr ("export-inhibitor", 5, 0, 0, &export_inhibitor);
++	scm_c_define_gsubr ("unexport-inhibitor", 1, 0, 0, &unexport_inhibitor);
+ 
+ 	gvariant_type = scm_c_public_ref("gi types", "<GVariant>");
+ 	value_kwd = scm_from_utf8_keyword("value");
+diff --git a/dbus-service/gnome-session/dbus-service.scm b/dbus-service/gnome-session/dbus-service.scm
+index 1c923b0..a66a359 100755
+--- a/dbus-service/gnome-session/dbus-service.scm
++++ b/dbus-service/gnome-session/dbus-service.scm
+@@ -3,6 +3,7 @@
+ ;;; dbus-service.scm --- D-Bus service
+ 
+ ;;; Copyright © 2026 Noé Lopez <noelopez@free.fr>
++;;; Copyright © 2026 Ayan Das <bvits@riseup.net>
+ 
+ ;;; SPDX-License-Identifier: GPL-3.0-or-later
+ 
+@@ -14,8 +15,13 @@ (define-module (gnome-session dbus-service)
+   #:use-module (gnome-session logind)
+   #:use-module (gnome-session shell)
+   #:use-module (gnome-session environment)
++  #:use-module (gnome-session inhibitors)
++  #:use-module (gnome-session presence)
++  #:use-module ((gnome-session gi gio) #:prefix g-)
+   #:use-module ((gnome-session gi glib) #:prefix g-)
+-  #:use-module ((oop goops) #:select (is-a?))
++  #:use-module ((gi) #:prefix gi:)
++  #:use-module ((gi types) #:select (<GVariant>))
++  #:use-module ((oop goops) #:select (is-a? make))
+   #:export (main))
+ 
+ (load-extension "libgsm-exported-manager" "init_manager_dbus")
+@@ -27,9 +33,23 @@ (define* (dbus-return #:optional (value '()))
+      (cond
+       ((boolean? value)
+        (vector (g-variant:new-boolean value)))
++      ((is-a? value <GVariant>)
++       (vector value))
+       (else
+        (vector))))))
+ 
++(define (guard-handler name handler)
++  "Return a method handler that calls HANDLER and turns the exceptions it
++raises into a D-Bus error for the caller, instead of letting them unwind
++into GLib."
++  (lambda args
++    (catch #t
++      (lambda ()
++        (apply handler args))
++      (lambda (key . rest)
++        (format #t "~a failed: ~a ~s~%" name key rest)
++        (string-append name " failed")))))
++
+ (define (setenv *name *value)
+   (define name (g-variant:get-string *name))
+   (define value (g-variant:get-string *value))
+@@ -92,13 +112,113 @@ (define (perform-logout)
+           (format #t "Unexpected end-session-dialog response: ~s~%" other)))))
+   (dbus-return '()))
+ 
++(define (inhibitors-changed!)
++  (let ((actions (inhibited-actions)))
++    (set-inhibited-actions! actions)
++    (set-idle-enabled! (zero? (logand actions INHIBIT_IDLE)))))
++
++(define (inhibit *app-id *toplevel-xid *reason *flags)
++  (define app-id (g-variant:get-string *app-id))
++  (define toplevel-xid (g-variant:get-uint32 *toplevel-xid))
++  (define reason (g-variant:get-string *reason))
++  (define flags (g-variant:get-uint32 *flags))
++
++  (if (zero? flags)
++      "Invalid inhibit flags"
++      (let* ((inhibitor (add-inhibitor! app-id toplevel-xid reason flags
++                                        (dbus-sender)))
++             (path (inhibitor-path inhibitor)))
++        (format #t "Inhibitor ~a added by ~a (~s): ~s, flags ~a~%"
++                path (inhibitor-sender inhibitor) app-id reason flags)
++        (export-inhibitor path app-id reason flags toplevel-xid)
++        (inhibitors-changed!)
++        (emit-inhibitor-added path)
++        (dbus-return (g-variant:new-uint32 (inhibitor-cookie inhibitor))))))
++
++(define (forget-inhibitor inhibitor)
++  (define path (inhibitor-path inhibitor))
++
++  (format #t "Inhibitor ~a removed~%" path)
++  (unexport-inhibitor path)
++  (inhibitors-changed!)
++  (emit-inhibitor-removed path))
++
++(define (uninhibit *cookie)
++  (match (remove-inhibitor! (g-variant:get-uint32 *cookie))
++    (#f "Unable to uninhibit: Invalid cookie")
++    (inhibitor
++     (forget-inhibitor inhibitor)
++     (dbus-return))))
++
++(define (inhibited? *flags)
++  (dbus-return
++   (not (zero? (logand (g-variant:get-uint32 *flags)
++                       (inhibited-actions))))))
++
++(define (get-inhibitors)
++  (dbus-return
++   (g-variant:new-objv (list->vector (map inhibitor-path (inhibitor-list))))))
++
++(define (set-status *status)
++  (define status (g-variant:get-uint32 *status))
++
++  (if (<= PRESENCE_AVAILABLE status PRESENCE_IDLE)
++      (begin
++        (request-presence-status! status)
++        (dbus-return))
++      "Invalid presence status"))
++
++;; Referenced here so that it lives as long as the process.
++(define %bus-proxy #f)
++
++(define (watch-vanished-bus-names proc)
++  "Call PROC with each unique bus name that leaves the session bus."
++  (set! %bus-proxy
++        (g-dbus-proxy:new-for-bus-sync
++         (g-symbol->bus-type 'session)
++         (g-list->dbus-proxy-flags '(do-not-load-properties))
++         #f
++         "org.freedesktop.DBus"
++         "/org/freedesktop/DBus"
++         "org.freedesktop.DBus"
++         #f))
++  (gi:connect %bus-proxy (make gi:<signal> #:name "g-signal")
++              (match-lambda*
++                ((_ _ "NameOwnerChanged" parameters)
++                 (let ((name (g-variant:get-string
++                              (g-variant:get-child-value parameters 0)))
++                       (new-owner (g-variant:get-string
++                                   (g-variant:get-child-value parameters 2))))
++                   (when (and (string-prefix? ":" name)
++                              (string-null? new-owner))
++                     (catch #t
++                       (lambda ()
++                         (proc name))
++                       (lambda (key . rest)
++                         (format #t "Cleaning up after ~a failed: ~a ~s~%"
++                                 name key rest))))))
++                (_ #f))))
++
++(define (forget-sender-inhibitors! sender)
++  ;; Inhibitors last until their application leaves the bus.
++  (for-each forget-inhibitor (remove-sender-inhibitors! sender)))
++
+ (define (run-dbus-service)
+   (register-dbus-service
+    `(("handle-setenv" . ,setenv)
+      ("handle-can-shutdown" . ,can-shutdown?)
+      ("handle-shutdown" . ,(shutdown #f))
+      ("handle-reboot" . ,(shutdown #t))
+-     ("handle-logout" . ,logout)))
++     ("handle-logout" . ,logout)
++     ("handle-inhibit" . ,(guard-handler "Inhibit" inhibit))
++     ("handle-uninhibit" . ,(guard-handler "Uninhibit" uninhibit))
++     ("handle-is-inhibited" . ,(guard-handler "IsInhibited" inhibited?))
++     ("handle-get-inhibitors" . ,(guard-handler "GetInhibitors"
++                                                get-inhibitors)))
++   `(("handle-set-status" . ,(guard-handler "SetStatus" set-status))))
++  (watch-logind-session-active set-session-active!)
++  (watch-vanished-bus-names forget-sender-inhibitors!)
++  (start-presence #:on-status-change publish-presence-status)
+   (define loop (g-main-loop:new #f #f))
+   (g-main-loop:run loop))
+ 
+diff --git a/dbus-service/gnome-session/inhibitors.scm b/dbus-service/gnome-session/inhibitors.scm
+new file mode 100644
+index 0000000..9596a12
+--- /dev/null
++++ b/dbus-service/gnome-session/inhibitors.scm
+@@ -0,0 +1,120 @@
++;;; inhibitors.scm --- Inhibitors added with Inhibit()
++
++;;; Copyright © 2026 Ayan Das <bvits@riseup.net>
++
++;;; SPDX-License-Identifier: GPL-3.0-or-later
++
++;;; Commentary:
++;;;
++;;; Applications call org.gnome.SessionManager.Inhibit() to keep the session
++;;; from going idle, suspending or logging out while they do something that
++;;; should not be interrupted, such as a video call.  This module keeps track
++;;; of those requests; (gnome-session dbus-service) exposes them on the bus.
++;;;
++;;; Code:
++
++(define-module (gnome-session inhibitors)
++  #:use-module (srfi srfi-1)
++  #:use-module (srfi srfi-9)
++  #:export (INHIBIT_LOGOUT
++            INHIBIT_SWITCH_USER
++            INHIBIT_SUSPEND
++            INHIBIT_IDLE
++            INHIBIT_AUTOMOUNT
++
++            inhibitor?
++            inhibitor-cookie
++            inhibitor-path
++            inhibitor-app-id
++            inhibitor-toplevel-xid
++            inhibitor-reason
++            inhibitor-flags
++            inhibitor-sender
++
++            add-inhibitor!
++            remove-inhibitor!
++            remove-sender-inhibitors!
++            inhibitor-list
++            inhibited-actions))
++
++;; Flags accepted by Inhibit(), as in gnome-session.
++(define INHIBIT_LOGOUT 1)
++(define INHIBIT_SWITCH_USER 2)
++(define INHIBIT_SUSPEND 4)
++(define INHIBIT_IDLE 8)
++(define INHIBIT_AUTOMOUNT 16)
++
++(define-record-type <inhibitor>
++  (make-inhibitor serial cookie path app-id toplevel-xid reason flags sender)
++  inhibitor?
++  (serial inhibitor-serial)             ;integer, in order of creation
++  (cookie inhibitor-cookie)             ;integer, returned to the caller
++  (path inhibitor-path)                 ;string, D-Bus object path
++  (app-id inhibitor-app-id)             ;string
++  (toplevel-xid inhibitor-toplevel-xid) ;integer
++  (reason inhibitor-reason)             ;string
++  (flags inhibitor-flags)               ;integer, INHIBIT_* flags
++  (sender inhibitor-sender))            ;string, unique bus name of the caller
++
++;; Cookie -> <inhibitor>.
++(define %inhibitors (make-hash-table))
++
++(define %last-cookie 0)
++(define %last-serial 0)
++
++(define (next-cookie)
++  "Return a cookie that is not in use, between 1 and 2^32 - 1."
++  (let loop ((cookie (+ 1 (modulo %last-cookie #xfffffffe))))
++    (if (hashv-ref %inhibitors cookie)
++        (loop (+ 1 (modulo cookie #xfffffffe)))
++        (begin
++          (set! %last-cookie cookie)
++          cookie))))
++
++(define (next-serial)
++  (set! %last-serial (+ 1 %last-serial))
++  %last-serial)
++
++(define (add-inhibitor! app-id toplevel-xid reason flags sender)
++  "Record an inhibitor for SENDER and return it."
++  (let* ((serial (next-serial))
++         (path (string-append "/org/gnome/SessionManager/Inhibitor"
++                              (number->string serial)))
++         (inhibitor (make-inhibitor serial (next-cookie) path
++                                    app-id toplevel-xid reason flags
++                                    sender)))
++    (hashv-set! %inhibitors (inhibitor-cookie inhibitor) inhibitor)
++    inhibitor))
++
++(define (remove-inhibitor! cookie)
++  "Forget the inhibitor identified by COOKIE and return it, or return #f if
++there is no such inhibitor."
++  (let ((inhibitor (hashv-ref %inhibitors cookie)))
++    (when inhibitor
++      (hashv-remove! %inhibitors cookie))
++    inhibitor))
++
++(define (remove-sender-inhibitors! sender)
++  "Forget the inhibitors added by SENDER, a unique bus name, and return
++them."
++  (let ((removed (filter (lambda (inhibitor)
++                           (equal? sender (inhibitor-sender inhibitor)))
++                         (inhibitor-list))))
++    (for-each (lambda (inhibitor)
++                (hashv-remove! %inhibitors (inhibitor-cookie inhibitor)))
++              removed)
++    removed))
++
++(define (inhibitor-list)
++  "Return the current inhibitors, oldest first."
++  (sort (hash-map->list (lambda (cookie inhibitor) inhibitor) %inhibitors)
++        (lambda (a b)
++          (< (inhibitor-serial a) (inhibitor-serial b)))))
++
++(define (inhibited-actions)
++  "Return the INHIBIT_* flags of all the current inhibitors, or'ed
++together."
++  (hash-fold (lambda (cookie inhibitor flags)
++               (logior flags (inhibitor-flags inhibitor)))
++             0
++             %inhibitors))
+diff --git a/dbus-service/gnome-session/logind.scm b/dbus-service/gnome-session/logind.scm
+index a07253a..1415d5d 100644
+--- a/dbus-service/gnome-session/logind.scm
++++ b/dbus-service/gnome-session/logind.scm
+@@ -1,6 +1,7 @@
+ ;;; logind.scm --- Interface to elogind
+ 
+ ;;; Copyright © 2026 Noé Lopez <noelopez@free.fr>
++;;; Copyright © 2026 Ayan Das <bvits@riseup.net>
+ 
+ ;;; SPDX-License-Identifier: GPL-3.0-or-later
+ 
+@@ -8,16 +9,20 @@ (define-module (gnome-session logind)
+   #:use-module (srfi srfi-45)
+   #:use-module ((gnome-session gi gio) #:prefix g-)
+   #:use-module ((gnome-session gi glib) #:prefix g-)
++  #:use-module ((gi) #:prefix gi:)
++  #:use-module ((oop goops) #:select (make))
+   #:export (logind-can-power-off?
+             logind-can-reboot?
+             logind-can-suspend?
+             logind-can-hibernate?
+             logind-delay-shutdown
+-            logind-shutdown))
++            logind-shutdown
++            watch-logind-session-active))
+ 
+ (define SD_NAME "org.freedesktop.login1")
+ (define SD_PATH "/org/freedesktop/login1")
+ (define SD_INTERFACE "org.freedesktop.login1.Manager")
++(define SD_SESSION_INTERFACE "org.freedesktop.login1.Session")
+ 
+ (define logind-proxy
+   (delay
+@@ -94,3 +99,53 @@ (define (logind-shutdown reboot?)
+    #f
+    (lambda () (format #t "Shutdown failed~%")) ;TODO
+    #f))
++
++(define (logind-session-proxy)
++  "Return a proxy for the logind session of this process, or #f if there is
++none."
++  (catch #t
++    (lambda ()
++      (let* ((reply (g-dbus-proxy:call-sync
++                     (force logind-proxy)
++                     "GetSessionByPID"
++                     (g-variant:new-tuple
++                      (vector (g-variant:new-uint32 (getpid))))
++                     (g-list->dbus-call-flags '(none))
++                     -1                 ;max_int
++                     #f))
++             (path (g-variant:get-string
++                    (g-variant:get-child-value reply 0))))
++        (g-dbus-proxy:new-for-bus-sync
++         (g-symbol->bus-type 'system)
++         (g-list->dbus-proxy-flags '(none))
++         #f
++         SD_NAME
++         path
++         SD_SESSION_INTERFACE
++         #f)))
++    (lambda (key . args)
++      (format #t "Could not find the logind session: ~a ~s~%" key args)
++      #f)))
++
++;; Referenced here so that it lives as long as the process.
++(define %session-proxy #f)
++
++(define (watch-logind-session-active proc)
++  "Call PROC with #t if the logind session of this process is active, in the
++foreground, and #f otherwise, now and each time that changes.  Assume that
++the session is active when that cannot be determined."
++  (define (active? proxy)
++    (let ((value (g-dbus-proxy:get-cached-property proxy "Active")))
++      (if value
++          (g-variant:get-boolean? value)
++          #t)))
++
++  (let ((proxy (logind-session-proxy)))
++    (if proxy
++        (begin
++          (set! %session-proxy proxy)
++          (gi:connect proxy (make gi:<signal> #:name "g-properties-changed")
++                      (lambda _
++                        (proc (active? proxy))))
++          (proc (active? proxy)))
++        (proc #t))))
+diff --git a/dbus-service/gnome-session/meson.build b/dbus-service/gnome-session/meson.build
+index d1d7bad..44b75eb 100644
+--- a/dbus-service/gnome-session/meson.build
++++ b/dbus-service/gnome-session/meson.build
+@@ -1,6 +1,7 @@
+ # SPDX-FileCopyrightText: 2017 Iñigo Martínez <inigomartinez@gmail.com>
+ # SPDX-FileCopyrightText: 2025 Adrian Vovk <adrianvovk@gmail.com>
+ # SPDX-FileCopyrightText: 2026 Noé Lopez <noelopez@free.fr>
++# SPDX-FileCopyrightText: 2026 Ayan Das <bvits@riseup.net>
+ #
+ # SPDX-License-Identifier: GPL-3.0-or-later
+ #
+@@ -13,6 +14,8 @@ gio = dependency('gio-2.0')
+ 
+ dbus_ifaces = [
+   'org.gnome.SessionManager',
++  'org.gnome.SessionManager.Presence',
++  'org.gnome.SessionManager.Inhibitor',
+ ]
+ 
+ xml_dbus_docs = []
+@@ -42,7 +45,9 @@ module_sources = [
+   'dbus-service.scm',
+   'shell.scm',
+   'logind.scm',
+-  'environment.scm'
++  'environment.scm',
++  'inhibitors.scm',
++  'presence.scm'
+ ]
+ 
+ install_data(module_sources, install_dir : guile_output / 'gnome-session')
+diff --git a/dbus-service/gnome-session/org.gnome.SessionManager.Inhibitor.xml b/dbus-service/gnome-session/org.gnome.SessionManager.Inhibitor.xml
+new file mode 100644
+index 0000000..a68bb1a
+--- /dev/null
++++ b/dbus-service/gnome-session/org.gnome.SessionManager.Inhibitor.xml
+@@ -0,0 +1,71 @@
++<?xml version="1.0" encoding="UTF-8" ?>
++
++<!--
++SPDX-FileCopyrightText: 2008 William Jon McCann
++SPDX-FileCopyrightText: 2026 Ayan Das
++
++SPDX-License-Identifier: GPL-3.0-or-later
++-->
++
++<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
++
++<!--
++  org.gnome.SessionManager.Inhibitor:
++  @short_description: An inhibitor added with Inhibit()
++-->
++<node>
++  <interface name="org.gnome.SessionManager.Inhibitor">
++    <annotation name="org.gtk.GDBus.C.Name" value="ExportedInhibitor"/>
++
++    <!--
++      GetAppId:
++      @app_id: The application identifier
++
++      Return the application identifier that was given to Inhibit().
++    -->
++    <method name="GetAppId">
++      <arg type="s" name="app_id" direction="out"/>
++    </method>
++
++    <!--
++      GetClientId:
++      @client_id: The client identifier
++
++      Return the object path of the client that added the inhibitor.
++      Clients are not implemented, so this is always "/".
++    -->
++    <method name="GetClientId">
++      <arg type="o" name="client_id" direction="out"/>
++    </method>
++
++    <!--
++      GetReason:
++      @reason: The reason for the inhibit
++
++      Return the reason that was given to Inhibit().
++    -->
++    <method name="GetReason">
++      <arg type="s" name="reason" direction="out"/>
++    </method>
++
++    <!--
++      GetFlags:
++      @flags: The flags that specify what is inhibited
++
++      Return the flags that were given to Inhibit().
++    -->
++    <method name="GetFlags">
++      <arg type="u" name="flags" direction="out"/>
++    </method>
++
++    <!--
++      GetToplevelXid:
++      @xid: The toplevel X window identifier
++
++      Return the toplevel X window identifier that was given to Inhibit().
++    -->
++    <method name="GetToplevelXid">
++      <arg type="u" name="xid" direction="out"/>
++    </method>
++  </interface>
++</node>
+diff --git a/dbus-service/gnome-session/org.gnome.SessionManager.Presence.xml b/dbus-service/gnome-session/org.gnome.SessionManager.Presence.xml
+new file mode 100644
+index 0000000..406f8f3
+--- /dev/null
++++ b/dbus-service/gnome-session/org.gnome.SessionManager.Presence.xml
+@@ -0,0 +1,54 @@
++<?xml version="1.0" encoding="UTF-8" ?>
++
++<!--
++SPDX-FileCopyrightText: 2008 William Jon McCann
++SPDX-FileCopyrightText: 2026 Ayan Das
++
++SPDX-License-Identifier: GPL-3.0-or-later
++-->
++
++<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
++
++<!--
++  org.gnome.SessionManager.Presence:
++  @short_description: The session's presence status
++-->
++<node>
++  <interface name="org.gnome.SessionManager.Presence">
++    <annotation name="org.gtk.GDBus.C.Name" value="ExportedPresence"/>
++
++    <!--
++      SetStatus:
++      @status: The new status
++
++      Set the presence status of the session.
++    -->
++    <method name="SetStatus">
++      <arg type="u" name="status" direction="in"/>
++    </method>
++
++    <!--
++      StatusChanged:
++      @status: The new status
++
++      Emitted when the presence status changes.
++    -->
++    <signal name="StatusChanged">
++      <arg name="status" type="u"/>
++    </signal>
++
++    <!--
++      status:
++
++      The presence status of the session, one of:
++
++      <itemizedlist>
++      <listitem><para><emphasis>0</emphasis>: Available</para></listitem>
++      <listitem><para><emphasis>1</emphasis>: Invisible</para></listitem>
++      <listitem><para><emphasis>2</emphasis>: Busy</para></listitem>
++      <listitem><para><emphasis>3</emphasis>: Idle</para></listitem>
++      </itemizedlist>
++    -->
++    <property name="status" type="u" access="read"/>
++  </interface>
++</node>
+diff --git a/dbus-service/gnome-session/org.gnome.SessionManager.xml b/dbus-service/gnome-session/org.gnome.SessionManager.xml
+index 51e2ddf..ec89dc2 100644
+--- a/dbus-service/gnome-session/org.gnome.SessionManager.xml
++++ b/dbus-service/gnome-session/org.gnome.SessionManager.xml
+@@ -94,5 +94,119 @@ SPDX-License-Identifier: GPL-3.0-or-later
+     <method name="Logout">
+       <arg name="mode" type="u" direction="in"/>
+     </method>
++
++    <!--
++      Inhibit:
++      @app_id: The application identifier
++      @toplevel_xid: The toplevel X window identifier
++      @reason: The reason for the inhibit
++      @flags: Flags that specify what should be inhibited
++      @inhibit_cookie: The cookie
++
++      Proactively indicates that the calling application is performing an
++      action that should not be interrupted and sets a reason to be displayed
++      to the user when an interruption is about to take place.
++
++      Applications should invoke this method when they begin an operation
++      that should not be interrupted, such as creating a CD or DVD.  The types
++      of actions that may be blocked are specified by the flags parameter.
++      When the application completes the operation it should call Uninhibit()
++      or disconnect from the session bus.
++
++      The flags parameter must include at least one of the following, and
++      they can be bitwise or'ed together:
++
++      <itemizedlist>
++      <listitem><para><emphasis>1</emphasis>: Inhibit logging out</para></listitem>
++      <listitem><para><emphasis>2</emphasis>: Inhibit user switching</para></listitem>
++      <listitem><para><emphasis>4</emphasis>: Inhibit suspending the session or computer</para></listitem>
++      <listitem><para><emphasis>8</emphasis>: Inhibit the session being marked as idle</para></listitem>
++      <listitem><para><emphasis>16</emphasis>: Inhibit auto-mounting removable media for the session</para></listitem>
++      </itemizedlist>
++
++      The returned cookie is used to uniquely identify this request.  It
++      should be used as an argument to Uninhibit() in order to remove the
++      request.
++    -->
++    <method name="Inhibit">
++      <arg type="s" name="app_id" direction="in"/>
++      <arg type="u" name="toplevel_xid" direction="in"/>
++      <arg type="s" name="reason" direction="in"/>
++      <arg type="u" name="flags" direction="in"/>
++      <arg type="u" name="inhibit_cookie" direction="out"/>
++    </method>
++
++    <!--
++      Uninhibit:
++      @inhibit_cookie: The cookie
++
++      Cancel a previous call to Inhibit() identified by the cookie.
++    -->
++    <method name="Uninhibit">
++      <arg type="u" name="inhibit_cookie" direction="in"/>
++    </method>
++
++    <!--
++      IsInhibited:
++      @flags: Flags that specify what should be inhibited
++      @is_inhibited: True if any of the operations in the bitfield flags are
++      inhibited
++
++      Determine if operation(s) specified by the flags are currently
++      inhibited.  Flags are same as those accepted by the Inhibit() method.
++    -->
++    <method name="IsInhibited">
++      <arg type="u" name="flags" direction="in"/>
++      <arg type="b" name="is_inhibited" direction="out"/>
++    </method>
++
++    <!--
++      GetInhibitors:
++      @inhibitors: An array of inhibitor IDs
++
++      This gets a list of all the inhibitors that are currently known to the
++      session manager.  Each inhibitor ID is a D-Bus object path for the
++      object that implements the org.gnome.SessionManager.Inhibitor
++      interface.
++    -->
++    <method name="GetInhibitors">
++      <arg name="inhibitors" direction="out" type="ao"/>
++    </method>
++
++    <!--
++      InhibitorAdded:
++      @id: The object path for the added inhibitor
++
++      Emitted when an inhibitor has been added to the session manager.
++    -->
++    <signal name="InhibitorAdded">
++      <arg name="id" type="o"/>
++    </signal>
++
++    <!--
++      InhibitorRemoved:
++      @id: The object path for the removed inhibitor
++
++      Emitted when an inhibitor has been removed from the session manager.
++    -->
++    <signal name="InhibitorRemoved">
++      <arg name="id" type="o"/>
++    </signal>
++
++    <!--
++      SessionIsActive:
++
++      If true, the session is currently in the foreground and available for
++      user input.
++    -->
++    <property name="SessionIsActive" type="b" access="read"/>
++
++    <!--
++      InhibitedActions:
++
++      A bitmask of flags to indicate which actions are inhibited.  See the
++      Inhibit() function's description for a list of possible values.
++    -->
++    <property name="InhibitedActions" type="u" access="read"/>
+   </interface>
+ </node>
+diff --git a/dbus-service/gnome-session/presence.scm b/dbus-service/gnome-session/presence.scm
+new file mode 100644
+index 0000000..13d0311
+--- /dev/null
++++ b/dbus-service/gnome-session/presence.scm
+@@ -0,0 +1,240 @@
++;;; presence.scm --- Presence status of the session
++
++;;; Copyright © 2026 Ayan Das <bvits@riseup.net>
++
++;;; SPDX-License-Identifier: GPL-3.0-or-later
++
++;;; Commentary:
++;;;
++;;; The session is idle once the user has been inactive for the
++;;; org.gnome.desktop.session idle-delay, unless an inhibitor keeps it from
++;;; going idle.  GNOME Shell locks the screen when the status becomes idle,
++;;; which is how idle-delay takes effect.  This follows gnome-session's
++;;; gsm-presence.c: inactivity is measured by Mutter's idle monitor, and the
++;;; screen shield coming on or off also makes the session idle or not.
++;;;
++;;; Code:
++
++(define-module (gnome-session presence)
++  #:use-module (ice-9 match)
++  #:use-module ((gnome-session gi gio) #:prefix g-)
++  #:use-module ((gnome-session gi glib) #:prefix g-)
++  #:use-module ((gi) #:prefix gi:)
++  #:use-module ((oop goops) #:select (make))
++  #:export (PRESENCE_AVAILABLE
++            PRESENCE_INVISIBLE
++            PRESENCE_BUSY
++            PRESENCE_IDLE
++
++            start-presence
++            presence-status
++            request-presence-status!
++            set-idle-enabled!))
++
++(define PRESENCE_AVAILABLE 0)
++(define PRESENCE_INVISIBLE 1)
++(define PRESENCE_BUSY 2)
++(define PRESENCE_IDLE 3)
++
++(define IDLE_MONITOR_NAME "org.gnome.Mutter.IdleMonitor")
++(define IDLE_MONITOR_PATH "/org/gnome/Mutter/IdleMonitor/Core")
++(define IDLE_MONITOR_INTERFACE "org.gnome.Mutter.IdleMonitor")
++
++(define SCREENSAVER_NAME "org.gnome.ScreenSaver")
++(define SCREENSAVER_PATH "/org/gnome/ScreenSaver")
++(define SCREENSAVER_INTERFACE "org.gnome.ScreenSaver")
++
++(define g-signal (make gi:<signal> #:name "g-signal"))
++(define notify (make gi:<signal> #:name "notify"))
++(define changed (make gi:<signal> #:name "changed"))
++
++;; Called with the new status each time it changes.
++(define %publish (const #t))
++
++(define %status PRESENCE_AVAILABLE)
++
++;; The status to return to when the session is no longer idle.
++(define %saved-status PRESENCE_AVAILABLE)
++
++;; False while an inhibitor keeps the session from going idle.
++(define %idle-enabled? #t)
++
++;; Seconds of inactivity after which the session is idle, or 0 for never.
++(define %idle-delay 0)
++
++;; Idle monitor watches, or 0 for none.
++(define %idle-watch 0)
++(define %active-watch 0)
++
++;; Referenced here so that they live as long as the process.
++(define %settings #f)
++(define %idle-monitor #f)
++(define %screensaver #f)
++
++(define (log-errors name proc)
++  "Return a procedure that calls PROC and logs the exceptions it raises
++instead of letting them unwind into GLib."
++  (lambda args
++    (catch #t
++      (lambda ()
++        (apply proc args))
++      (lambda (key . rest)
++        (format #t "~a failed: ~a ~s~%" name key rest)
++        #f))))
++
++(define (presence-status)
++  %status)
++
++(define (set-status! status)
++  (unless (= status %status)
++    (format #t "Presence status changed from ~a to ~a~%" %status status)
++    (set! %status status)
++    (%publish status)))
++
++(define (set-session-idle! idle?)
++  (cond
++   ((and idle? (not (= %status PRESENCE_IDLE)))
++    (set! %saved-status %status)
++    (set-status! PRESENCE_IDLE))
++   ((and (not idle?) (= %status PRESENCE_IDLE))
++    (set-status! %saved-status)
++    (set! %saved-status PRESENCE_AVAILABLE))))
++
++(define (request-presence-status! status)
++  "Set the status to STATUS, as requested with SetStatus()."
++  (set-status! status))
++
++(define (idle-monitor-available?)
++  (and %idle-monitor
++       (g-dbus-proxy:get-name-owner %idle-monitor)
++       #t))
++
++(define (idle-monitor-call method . arguments)
++  "Call METHOD on the idle monitor with ARGUMENTS, a list of GVariants.
++Return the first value of the reply, or #f if the call failed or returned
++nothing."
++  (catch #t
++    (lambda ()
++      (let ((reply (g-dbus-proxy:call-sync
++                    %idle-monitor
++                    method
++                    (g-variant:new-tuple (list->vector arguments))
++                    (g-list->dbus-call-flags '(none))
++                    5000                ;milliseconds
++                    #f)))
++        (and (> (g-variant:n-children reply) 0)
++             (g-variant:get-child-value reply 0))))
++    (lambda (key . rest)
++      (format #t "Idle monitor ~a failed: ~a ~s~%" method key rest)
++      #f)))
++
++(define (watch-id value)
++  (if value (g-variant:get-uint32 value) 0))
++
++(define (reset-idle-watch!)
++  "Ask the idle monitor to tell us when the user has been inactive for the
++idle delay, unless the session may not go idle."
++  (when (and (> %idle-watch 0) (idle-monitor-available?))
++    (idle-monitor-call "RemoveWatch" (g-variant:new-uint32 %idle-watch)))
++  (set! %idle-watch 0)
++  (when (and %idle-enabled?
++             (> %idle-delay 0)
++             (idle-monitor-available?))
++    (set! %idle-watch
++          (watch-id (idle-monitor-call "AddIdleWatch"
++                                       (g-variant:new-uint64
++                                        (* 1000 %idle-delay)))))))
++
++(define (add-active-watch!)
++  "Ask the idle monitor to tell us when the user is active again."
++  (when (and (= %active-watch 0) (idle-monitor-available?))
++    (set! %active-watch
++          (watch-id (idle-monitor-call "AddUserActiveWatch")))))
++
++(define (watch-fired id)
++  (cond
++   ((= id 0) #f)
++   ((= id %idle-watch)
++    (set-session-idle! #t)
++    (add-active-watch!))
++   ((= id %active-watch)
++    ;; User active watches only fire once.
++    (set! %active-watch 0)
++    (set-session-idle! #f))))
++
++(define (idle-monitor-owner-changed)
++  ;; Watches belong to the idle monitor that added them: start over with the
++  ;; new one, if any.
++  (set! %idle-watch 0)
++  (set! %active-watch 0)
++  (set-session-idle! #f)
++  (reset-idle-watch!))
++
++(define (set-idle-enabled! enabled?)
++  "Allow the session to go idle if ENABLED? is true, prevent it otherwise."
++  (unless (eq? enabled? %idle-enabled?)
++    (set! %idle-enabled? enabled?)
++    (reset-idle-watch!)))
++
++(define (read-idle-delay)
++  (g-settings:get-uint %settings "idle-delay"))
++
++(define (proxy-for-name name path interface)
++  ;; These services are not D-Bus activated: wait for them to appear.
++  (g-dbus-proxy:new-for-bus-sync
++   (g-symbol->bus-type 'session)
++   (g-list->dbus-proxy-flags '(do-not-auto-start do-not-load-properties))
++   #f
++   name
++   path
++   interface
++   #f))
++
++(define (first-value parameters)
++  (g-variant:get-child-value parameters 0))
++
++(define* (start-presence #:key (on-status-change (const #t)))
++  "Start tracking the presence status of the session, calling
++ON-STATUS-CHANGE with the new status each time it changes."
++  (set! %publish on-status-change)
++
++  (set! %settings (g-settings:new "org.gnome.desktop.session"))
++  (set! %idle-delay (read-idle-delay))
++  (gi:connect %settings changed 'idle-delay
++              (log-errors
++               "idle-delay change"
++               (lambda _
++                 (set! %idle-delay (read-idle-delay))
++                 (format #t "Idle delay set to ~a seconds~%" %idle-delay)
++                 (reset-idle-watch!))))
++
++  (set! %idle-monitor
++        (proxy-for-name IDLE_MONITOR_NAME IDLE_MONITOR_PATH
++                        IDLE_MONITOR_INTERFACE))
++  (gi:connect %idle-monitor g-signal
++              (log-errors
++               "Idle monitor signal"
++               (match-lambda*
++                 ((_ _ "WatchFired" parameters)
++                  (watch-fired (g-variant:get-uint32
++                                (first-value parameters))))
++                 (_ #f))))
++  (gi:connect %idle-monitor notify 'g-name-owner
++              (log-errors "Idle monitor change"
++                          (lambda _
++                            (idle-monitor-owner-changed))))
++
++  (set! %screensaver
++        (proxy-for-name SCREENSAVER_NAME SCREENSAVER_PATH
++                        SCREENSAVER_INTERFACE))
++  (gi:connect %screensaver g-signal
++              (log-errors
++               "Screensaver signal"
++               (match-lambda*
++                 ((_ _ "ActiveChanged" parameters)
++                  (set-session-idle! (g-variant:get-boolean?
++                                      (first-value parameters))))
++                 (_ #f))))
++
++  ;; The idle monitor may already be there.
++  (reset-idle-watch!))
