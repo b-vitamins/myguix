@@ -13,10 +13,6 @@
   #:use-module (gnu packages shells)
   #:export (%my-base-services))
 
-(define %my-keyboard-layout
-  (keyboard-layout "us" "altgr-intl"
-                   #:options '("ctrl:nocaps")))
-
 (define %my-base-services
   (list
    ;; Core services matching upstream order
@@ -42,33 +38,27 @@
    (service kmscon-service-type
             (kmscon-configuration (virtual-terminal "tty1")
                                   (hardware-acceleration? #t)
-                                  (font-size 14)
-                                  (keyboard-layout %my-keyboard-layout)))
+                                  (font-size 14)))
    (service kmscon-service-type
             (kmscon-configuration (virtual-terminal "tty2")
                                   (hardware-acceleration? #t)
-                                  (font-size 14)
-                                  (keyboard-layout %my-keyboard-layout)))
+                                  (font-size 14)))
    (service kmscon-service-type
             (kmscon-configuration (virtual-terminal "tty3")
                                   (hardware-acceleration? #t)
-                                  (font-size 14)
-                                  (keyboard-layout %my-keyboard-layout)))
+                                  (font-size 14)))
    (service kmscon-service-type
             (kmscon-configuration (virtual-terminal "tty4")
                                   (hardware-acceleration? #t)
-                                  (font-size 14)
-                                  (keyboard-layout %my-keyboard-layout)))
+                                  (font-size 14)))
    (service kmscon-service-type
             (kmscon-configuration (virtual-terminal "tty5")
                                   (hardware-acceleration? #t)
-                                  (font-size 14)
-                                  (keyboard-layout %my-keyboard-layout)))
+                                  (font-size 14)))
    (service kmscon-service-type
             (kmscon-configuration (virtual-terminal "tty6")
                                   (hardware-acceleration? #t)
-                                  (font-size 14)
-                                  (keyboard-layout %my-keyboard-layout)))
+                                  (font-size 14)))
 
    ;; Extra Bash configuration including Bash completion and aliases.
    (service etc-bashrc-d-service-type)
