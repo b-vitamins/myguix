@@ -86,9 +86,7 @@
     (firmware (cons installer-firmware
                     (operating-system-firmware installation-os-base)))
     (keyboard-layout (keyboard-layout "us" "altgr-intl"
-                                      #:model "thinkpad"
-                                      #:options '("ctrl:nocaps"
-                                                  "altwin:swap_alt_win")))
+                                      #:options '("ctrl:nocaps")))
     (packages (append (list curl git neovim tmux)
                       (operating-system-packages installation-os-base)))
     (services
