@@ -3,7 +3,12 @@
   #:use-module (gnu home services)
   #:use-module (gnu home services desktop)
   #:use-module (gnu home services sound)
+  #:use-module ((gnu packages glib) #:select (glib))
+  #:use-module ((gnu system keyboard) #:select (keyboard-layout-name
+                                                keyboard-layout-variant
+                                                keyboard-layout-options))
   #:use-module (guix gexp)
+  #:use-module (ice-9 match)
   #:use-module (myguix home services base)
   #:export (;; Environment variables
             %wayland-environment-variables
@@ -18,6 +23,9 @@
             home-mimeapps-service
             %gnome-mimeapps
             %kde-mimeapps
+
+            ;; Keyboard layout
+            home-gnome-keyboard-layout-service-type
 
             ;; Main service bundle
             %my-desktop-home-services))
@@ -246,3 +254,50 @@ from DEFAULTS, ADDED-ASSOCIATIONS, and REMOVED-ASSOCIATIONS."
     (simple-service 'wayland-environment
                     home-environment-variables-service-type
                     %wayland-environment-variables))))
+
+;;; Keyboard layout
+
+(define (gnome-keyboard-layout-desktop-file layout)
+  "Return an autostart entry giving the GNOME session LAYOUT, since GNOME
+ignores the system keyboard layout."
+  (define source
+    (string-append "[('xkb', '"
+                   (keyboard-layout-name layout)
+                   (match (keyboard-layout-variant layout)
+                     (#f "")
+                     (variant (string-append "+" variant)))
+                   "')]"))
+  (define options
+    (string-append "["
+                   (string-join (map (lambda (option)
+                                       (string-append "'" option "'"))
+                                     (keyboard-layout-options layout))
+                                ", ")
+                   "]"))
+  (mixed-text-file "gnome-keyboard-layout.desktop"
+                   "[Desktop Entry]\nType=Application\nName=Keyboard layout\nExec="
+                   (program-file "gnome-keyboard-layout"
+                                 #~(let ((gsettings (string-append #$glib:bin
+                                                                   "/bin/gsettings")))
+                                     (system* gsettings "set"
+                                              "org.gnome.desktop.input-sources"
+                                              "sources" #$source)
+                                     (system* gsettings "set"
+                                              "org.gnome.desktop.input-sources"
+                                              "xkb-options" #$options)))
+                   "\nOnlyShowIn=GNOME;\nNoDisplay=true\n"
+                   "X-GNOME-Autostart-Phase=Initialization\n"))
+
+(define home-gnome-keyboard-layout-service-type
+  (service-type
+   (name 'home-gnome-keyboard-layout)
+   (extensions
+    (list (service-extension home-xdg-configuration-files-service-type
+                             (lambda (layout)
+                               `(("autostart/keyboard-layout.desktop"
+                                  ,(gnome-keyboard-layout-desktop-file
+                                    layout)))))))
+   (description
+    "Apply a keyboard layout, as a @code{<keyboard-layout>} record, to the
+GNOME session at login.  GNOME takes its layout from its own settings rather
+than from the operating system's @code{keyboard-layout} field.")))
